@@ -1,6 +1,6 @@
 import { GH } from './projects';
-export type Shot = { id: string; project: string; slug: string; caption: string; w: number; h: number; source: string };
-const S = (project: string, slug: string, source: string) => (id: string, caption: string, w: number, h: number): Shot => ({ id, project, slug, caption, w, h, source });
+export type Shot = { id: string; project: string; slug: string; caption: string; w: number; h: number; source?: string };
+const S = (project: string, slug: string, source?: string) => (id: string, caption: string, w: number, h: number): Shot => ({ id, project, slug, caption, w, h, source });
 const repo = (project: string, slug: string, name: string) => (path: string) => S(project, slug, GH + '/' + name + '/' + path);
 const rail = repo('RailwayLink', 'railwaylink', 'railwaylink'), border = repo('BorderLink', 'borderlink', 'borderlink'), pod = repo('PodBahn', 'podbahn', 'PodBahn');
 // a folder in the repository, at the commit the picture was taken from
@@ -10,7 +10,9 @@ const C = repo('Colony Caretaker', 'colony-caretaker', 'colony-caretaker')('tree
 const N = repo('Controller Sidecar', 'controller-sidecar', 'controller-sidecar')('tree/137ec7029f6ffd10acb9259117e26771867f1703/docs/images');
 const L = repo('LanAudit', 'lanaudit', 'LanAudit')('pull/3'), X = repo('CXEdit', 'cxedit', 'aoscx-automation-toolkit')('pull/4');
 const F = repo('PeerForum', 'peerforum', 'PeerForum')('pull/2'), M = repo('MealSplit', 'mealsplit', 'MealSplit')('pull/2');
-/** Real captures only, some trimmed to the part that matters. `source` is the public change or folder each one came from. */
+// supplied by Alex, from the real setup
+const mine = (project: string, slug: string) => S(project, slug);
+/** Real captures only, some trimmed to the part that matters. `source` is the public change or folder it came from. Alex's own pictures have none. */
 export const shots: Shot[] = [
     R('rail-desk', 'The three-screen control desk, seated in the game', 1600, 900),
     R('rail-map', 'Choosing a live train on the desk’s map', 1600, 900),
@@ -20,6 +22,7 @@ export const shots: Shot[] = [
     RS('rail-inside', 'Looking around inside the same train', 1600, 900),
     evidence('staffed-booth')('border-booth', 'An immigration officer approves a passport at a staffed booth', 1280, 720),
     evidence('operations-console')('border-console', 'The operations console while someone tries another player’s passport', 1280, 779),
+    mine('BorderLink', 'borderlink')('border-hall', 'A border hall in the game, with e-gates and staffed booths', 1600, 900),
     G('border-checkpoint', 'A passport checkpoint with gates and ceiling lights', 1280, 720),
     G('border-alarm', 'The same checkpoint with its alarm set off', 1280, 720),
     evidence('booklet-stays')('border-stamps', 'Entry and exit stamps in a passport booklet', 866, 516),
@@ -35,6 +38,7 @@ export const shots: Shot[] = [
     N('side-topology', 'UniFi’s topology view with an emulated switch, access point and example clients', 1600, 907),
     N('side-switch', 'The switch’s ports, link speeds and clients in UniFi. The data is an example', 780, 1660),
     N('side-ap', 'The access point’s radios and channels in UniFi. The data is an example', 780, 1660),
+    mine('Controller Sidecar', 'controller-sidecar')('side-doctor', 'Its self-check passing on my own controller. Real output, with one address hidden', 1600, 405),
     L('lan-serial', 'The serial console recognising a device by its prompt. The device is simulated', 1600, 865),
     L('lan-diagnostics', 'Link, gateway, DNS and HTTPS checks', 1400, 730),
     L('lan-lldp', 'A neighbour found over LLDP, on a virtual link', 1500, 440),
@@ -50,10 +54,12 @@ export const shots: Shot[] = [
     F('peer-front', 'The front page, with example rooms and threads', 1600, 983),
     F('peer-admin', 'Accounts, credentials and private groups', 1600, 1650),
     M('meal-upload', 'A receipt chosen and ready to upload', 1600, 900),
-    M('meal-receipts', 'The receipt after processing. Its contents were prepared for the test', 1600, 900)
+    M('meal-receipts', 'The receipt after processing. Its contents were prepared for the test', 1600, 900),
+    mine('Infrastructure', 'lab')('lab-viaduct', 'Two trains on a viaduct at night, on my Minecraft server', 1600, 900),
+    mine('Infrastructure', 'lab')('lab-htop', 'One virtual machine running Satisfactory next to the Minecraft train server. Real output from htop', 1600, 1185)
 ];
 /** The homepage strip: a few from each project. The rest are on /screenshots/. */
-export const strip = ['rail-desk', 'border-booth', 'rail-studio', 'pod-coverflow', 'colony-fields', 'border-console', 'peer-review', 'rail-map', 'border-stamps', 'lan-serial', 'cx-vlan', 'border-boards'];
+export const strip = ['rail-desk', 'border-booth', 'rail-studio', 'pod-coverflow', 'colony-fields', 'border-console', 'peer-review', 'border-hall', 'lab-viaduct', 'lan-serial', 'cx-vlan', 'border-boards'];
 /** Details cut from the full captures, shown on their own and opened at full size. */
 export const crops: Record<string, [number, number]> = { 'bd-dep': [390, 195], 'bd-dot': [390, 196], 'bd-voie': [352, 236], 'st-canc': [695, 262] };
 export const shotById = (id: string) => shots.find(s => s.id === id)!;

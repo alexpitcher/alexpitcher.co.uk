@@ -37,7 +37,7 @@ export const groups: Group[] = [
             summary: 'Shows Aruba CX switches and Juniper Mist access points in UniFi as adopted devices',
             lead: 'See an Aruba CX switch and Juniper Mist access points in your UniFi controller, next to everything else you run.',
             facts: [['Version', '0.3.0'], ['Runs on', 'Linux with Docker, amd64 or arm64'], ['Checked with', 'UniFi Network 11.1.61'], ['Licence', 'MIT'], ['State', 'Experimental']],
-            shots: ['side-topology', 'side-switch', 'side-ap'],
+            shots: ['side-topology', 'side-doctor', 'side-switch', 'side-ap'],
             sections: [
                 { h: 'Why it exists', p: ['Networks rarely come from one manufacturer. A single view of all of it is useful, even when the equipment underneath speaks very different management protocols.'] },
                 { h: 'How it works', p: ['One small container reads each device through its vendor’s own API, then speaks UniFi’s inform protocol to your controller as a virtual switch and access point. You get the real ports, PoE, radios and clients.', 'Nothing is flashed or installed on the devices, and no user traffic passes through the container.'] },
@@ -139,7 +139,7 @@ export const groups: Group[] = [
             summary: 'Passports, e-gates, visas and station boards for transport worlds',
             lead: 'Passport control for Minecraft railways, airports and ports. Make up the countries, set their rules and let the gates deal with the queue.',
             facts: [['Version', '0.1.0'], ['Minecraft', '1.20.1'], ['Loader', 'Forge 47.4.28'], ['Needs', 'Java 17'], ['Works with', 'RailwayLink', '/projects/railwaylink/'], ['Optional', 'MTR 4.0.5', MTR], ['Licence', 'MIT']],
-            shots: ['border-booth', 'border-console', 'border-stamps', 'border-map', 'border-records', 'border-checkpoint', 'border-alarm', 'border-boards', 'border-state', 'border-distance', 'border-screen'],
+            shots: ['border-booth', 'border-hall', 'border-console', 'border-stamps', 'border-map', 'border-records', 'border-checkpoint', 'border-alarm', 'border-boards', 'border-state', 'border-distance', 'border-screen'],
             sections: [
                 { h: 'Passports and kiosks', p: ['Players carry a passport booklet that fills up with visas and stamps. Kiosks issue, renew and replace them.'] },
                 { h: 'E-gates', p: ['A two-door lane checks the passport while the player stands inside. They’re let through, or sent safely back the way they came. A second person in the gate sets off the alarm.'] },

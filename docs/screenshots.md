@@ -1,6 +1,6 @@
 # Where the screenshots came from
 
-`public/media` holds WebP copies of public repository and CI evidence. The site links each one to its source (`src/site/media.ts`). Never add a mock-up, a private infrastructure screenshot, or employer or customer material.
+`public/media` holds WebP copies of public repository and CI evidence. The site links each one to its source (`src/site/media.ts`). Never add a mock-up, an unredacted infrastructure screenshot, or employer or customer material.
 
 - RailwayLink PR 216, Actions run 50694068735, artifact 17393712646: seated console, live train map, network overview, selected train.
 - BorderLink PR 273, commit-pinned screenshots in docs/evidence/station-board-blocks: contact sheet, held/released/cancelled, placement settings.
@@ -13,6 +13,8 @@
 - Colony Caretaker at commit 0daff76, docs/images: a test colony built in CI.
 - Controller Sidecar at commit 137ec70, docs/images: a real UniFi controller with example devices.
 - LanAudit PR 3, CXEdit PR 4, PeerForum PR 2, MealSplit PR 2: captured in CI with example data.
+
+- `border-hall`, `side-doctor`, `lab-viaduct`, `lab-htop`: supplied by Alex, checked and redacted on 2026-12-29 before use. The two text ones are real captured output drawn in a terminal font.
 
 Some are trimmed to the part that matters: `border-stamps`, `side-*`, `lan-*`, `cx-desktop` and `peer-*`.
 

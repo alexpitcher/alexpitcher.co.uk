@@ -39,7 +39,7 @@ export function LightboxProvider({ children }: { children: React.ReactNode }) {
         <dialog ref={dialog} className="lb" aria-label="Screenshot" onClose={() => setIndex(null)} onKeyDown={e => { if (e.key === 'ArrowLeft') move(-1); if (e.key === 'ArrowRight') move(1); }}>
             {shot && <>
                 <div className="lb-bar"><span className="lb-n" aria-live="polite">{index! + 1} of {shots.length}</span><Copy text={() => location.origin + '/screenshots/#' + shot.id}>Copy link</Copy><button type="button" onClick={() => dialog.current?.close()} aria-label="Close"><Close/></button></div>
-                <figure className="lb-i"><img key={shot.id} src={src(shot.id)} width={shot.w} height={shot.h} alt={shot.caption}/><figcaption><b>{shot.project}</b> {shot.caption}. <a href={shot.source}>Where this came from <Out/></a></figcaption></figure>
+                <figure className="lb-i"><img key={shot.id} src={src(shot.id)} width={shot.w} height={shot.h} alt={shot.caption}/><figcaption><b>{shot.project}</b> {shot.caption}.{shot.source && <> <a href={shot.source}>Where this came from <Out/></a></>}</figcaption></figure>
                 <div className="lb-nav"><button type="button" onClick={() => move(-1)}><Prev/> Previous</button><button type="button" onClick={() => move(1)}>Next <Next/></button></div>
             </>}
         </dialog>

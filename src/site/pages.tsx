@@ -69,14 +69,15 @@ export function Projects({ path }: { path: string }) {
 
 export function Screenshots({ path }: { path: string }) {
     const names = [...new Set(shots.map(s => s.project))];
-    return <><Field small path={path} field={[NAVY, '#fff']} title="Screenshots" lead="Real captures, not mock-ups. Where the data is an example, the caption says so. Each one links to where it came from."/>
-        <main id="main" className="wallp">{names.map(n => { const list = shots.filter(s => s.project === n); return <section className="w" key={n}><div className="hd"><h2>{n}</h2><Link className="btn" href={'/projects/' + list[0].slug + '/'}>About {n}</Link></div><div className="gal">{list.map(s => <figure key={s.id} id={s.id} className={s.w < s.h ? 'tall' : ''}><Shot id={s.id} sizes="(max-width: 760px) 100vw, 45vw"/><figcaption>{s.caption}. <a href={s.source}>Source&nbsp;<Out/></a></figcaption></figure>)}</div></section>; })}
+    return <><Field small path={path} field={[NAVY, '#fff']} title="Screenshots" lead="Real captures, not mock-ups. Where the data is an example, the caption says so. The rest link to where they came from, or are from my own setup."/>
+        <main id="main" className="wallp">{names.map(n => { const list = shots.filter(s => s.project === n); return <section className="w" key={n}><div className="hd"><h2>{n}</h2><Link className="btn" href={list[0].slug === 'lab' ? '/lab/' : '/projects/' + list[0].slug + '/'}>About {n}</Link></div><div className="gal">{list.map(s => <figure key={s.id} id={s.id} className={s.w < s.h ? 'tall' : ''}><Shot id={s.id} sizes="(max-width: 760px) 100vw, 45vw"/><figcaption>{s.caption}.{s.source && <> <a href={s.source}>Source&nbsp;<Out/></a></>}</figcaption></figure>)}</div></section>; })}
             <p className="w note">The other projects don’t have pictures yet.</p></main></>;
 }
 
 export function Lab({ path }: { path: string }) {
     return <><Field small path={path} field={['#cfe2fb', NAVY]} title="Infrastructure" lead="The infrastructure I run at home is a working environment, not a showroom. It’s where I try things before trusting them, and where many of these projects started."/>
         <main id="main"><section className="inf lab"><div className="w"><Rack/><p className="gap">This is what each part is for. The private details stay private.</p></div></section>
+            <section className="shots"><div className="w"><h2>What some of it is for</h2><div className="gal">{['lab-viaduct', 'lab-htop'].map(id => <figure key={id}><Shot id={id} sizes="(max-width: 760px) 100vw, 45vw"/><figcaption>{shotById(id).caption}</figcaption></figure>)}</div></div></section>
             <section className="pipe w"><h2>How a change gets made</h2><p>Changes can be repeated when checking, deploying and verifying them are all part of the same routine.</p><ol>{pipeline.map(([t, d]) => <li key={t}><h3>{t}</h3><p>{d}</p></li>)}</ol></section>
             <section className="also w"><h2>Projects that came out of it</h2><ul>{['controller-sidecar', 'policy-gateway', 'resilient-compute', 'project-takeback'].map(s => { const p = allProjects.find(x => x.slug === s)!; return <li key={s} style={{ '--c': groupOf(s).colour } as React.CSSProperties}><A href={primaryLink(p)} arrow={false}>{p.name}</A><p>{p.summary}</p></li>; })}</ul></section></main></>;
 }
