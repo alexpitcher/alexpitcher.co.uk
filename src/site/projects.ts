@@ -139,7 +139,7 @@ export const groups: Group[] = [
             summary: 'Passports, e-gates, visas and station boards for transport worlds',
             lead: 'Passport control for Minecraft railways, airports and ports. Make up the countries, set their rules and let the gates deal with the queue.',
             facts: [['Version', '0.1.0'], ['Minecraft', '1.20.1'], ['Loader', 'Forge 47.4.28'], ['Needs', 'Java 17'], ['Works with', 'RailwayLink', '/projects/railwaylink/'], ['Optional', 'MTR 4.0.5', MTR], ['Licence', 'MIT']],
-            shots: ['border-booth', 'border-hall', 'border-console', 'border-stamps', 'border-map', 'border-records', 'border-checkpoint', 'border-alarm', 'border-boards', 'border-state', 'border-distance', 'border-screen'],
+            shots: ['border-booth', 'border-night', 'border-console', 'border-stamps', 'border-map', 'border-records', 'border-checkpoint', 'border-alarm', 'border-boards', 'border-state', 'border-distance', 'border-screen'],
             sections: [
                 { h: 'Passports and kiosks', p: ['Players carry a passport booklet that fills up with visas and stamps. Kiosks issue, renew and replace them.'] },
                 { h: 'E-gates', p: ['A two-door lane checks the passport while the player stands inside. They’re let through, or sent safely back the way they came. A second person in the gate sets off the alarm.'] },

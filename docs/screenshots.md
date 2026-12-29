@@ -8,14 +8,14 @@
 - PodBahn PR 8, Actions run 51844556561, artifact 17870474288: emulator player, library and diagnostics.
 
 - RailwayLink PR 238: Rolling Stock Studio, outside and inside.
-- BorderLink at commit bb6cca9, docs/evidence: staffed booth, operations console, passport stamps, territory map, crossing records.
+- BorderLink at commit bb6cca9, docs/evidence: staffed booth by day and night, operations console, passport stamps, territory map, crossing records.
 - PodBahn at commit 9fe4cfc, docs/screenshots: Cover Flow.
 - Colony Caretaker #3: version 1.1.1 with a test colony whose buildings were placed by a script. The hunger in `colony-fed` was set for the picture.
 - Controller Sidecar at commit 137ec70, docs/images: a real UniFi controller with example devices.
 - LanAudit PR 3, CXEdit PR 4, PeerForum PR 2, MealSplit PR 2: captured in CI with example data.
 
-- `border-hall`, `side-doctor`, `lab-viaduct`, `lab-htop`, `rail-room`, `rail-platform`, `peer-debug`, `peer-real`: supplied by Alex, checked and redacted on 2026-12-29 before use. The two text ones are real captured output drawn in a terminal font.
+- `side-doctor`, `lab-viaduct`, `lab-htop`, `rail-room`, `rail-platform`, `peer-debug`, `peer-real`: supplied by Alex, checked and redacted on 2026-12-29 before use. The two text ones are real captured output drawn in a terminal font.
 
 Some are trimmed to the part that matters: `border-stamps`, `side-*`, `lan-*`, `cx-desktop` and `peer-*`.
 
-`<name>-sm.webp` is an 800 pixel copy for small screens. `bd-*` and `st-*` are details cut from the BorderLink board pictures, and `rail-night` is the lower part of `rail-room`, used at the top of the homepage in dark mode.
+`<name>-sm.webp` is an 800 pixel copy for small screens. `bd-*` and `st-*` are details cut from the BorderLink board pictures, and `rail-wide` is the middle of the full-size `rail-studio` picture, used at the top of the homepage.

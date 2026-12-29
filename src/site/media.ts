@@ -24,7 +24,7 @@ export const shots: Shot[] = [
     mine('RailwayLink', 'railwaylink')('rail-platform', 'Control desks beside the platform, with a departures board behind', 1600, 900),
     evidence('staffed-booth')('border-booth', 'An immigration officer approves a passport at a staffed booth', 1280, 720),
     evidence('operations-console')('border-console', 'The operations console while someone tries another player’s passport', 1280, 779),
-    mine('BorderLink', 'borderlink')('border-hall', 'A border hall in the game, with e-gates and staffed booths', 1600, 900),
+    evidence('staffed-booth')('border-night', 'A staffed booth after dark, with its gates shut', 1280, 720),
     G('border-checkpoint', 'A passport checkpoint with gates and ceiling lights', 1280, 720),
     G('border-alarm', 'The same checkpoint with its alarm set off', 1280, 720),
     evidence('booklet-stays')('border-stamps', 'Entry and exit stamps in a passport booklet', 866, 516),
@@ -63,6 +63,6 @@ export const shots: Shot[] = [
     mine('Infrastructure', 'lab')('lab-htop', 'One virtual machine running Satisfactory next to the Minecraft train server. Real output from htop', 1600, 1185)
 ];
 /** Details cut from the full captures, shown on their own and opened at full size. */
-export const crops: Record<string, [number, number]> = { 'bd-dep': [390, 195], 'bd-dot': [390, 196], 'bd-voie': [352, 236], 'st-canc': [695, 262], 'rail-night': [1600, 628] };
+export const crops: Record<string, [number, number]> = { 'bd-dep': [390, 195], 'bd-dot': [390, 196], 'bd-voie': [352, 236], 'st-canc': [695, 262], 'rail-wide': [1920, 680] };
 export const shotById = (id: string) => shots.find(s => s.id === id)!;
 export const src = (id: string) => '/media/' + id + '.webp';

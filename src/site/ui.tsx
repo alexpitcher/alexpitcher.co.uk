@@ -49,13 +49,13 @@ export function LightboxProvider({ children }: { children: React.ReactNode }) {
 export const DARK = '(prefers-color-scheme: dark)';
 const set = (id: string) => { const s = shotById(id); return s.w > 900 ? `${src(id + '-sm')} 800w, ${src(id)} ${s.w}w` : `${src(id)} ${s.w}w`; };
 /** A screenshot that opens full size. `night` is shown instead when the device is in dark mode. Without JavaScript it links to the screenshots page. */
-export function Shot({ id, night, nightCrop, crop, eager, sizes = '(max-width: 760px) 100vw, 60vw' }: { id: string; night?: string; nightCrop?: string; crop?: string; eager?: boolean; sizes?: string }) {
+export function Shot({ id, night, crop, eager, sizes = '(max-width: 760px) 100vw, 60vw' }: { id: string; night?: string; crop?: string; eager?: boolean; sizes?: string }) {
     const open = useContext(LightboxContext);
     const s = shotById(id);
     const [w, h] = crop ? crops[crop] : [s.w, s.h];
     const small = !crop && s.w > 900;
     return <a className="shot" href={'/screenshots/#' + id} aria-label={'Enlarge: ' + (night ? s.project + ' picture' : s.caption)} onClick={e => { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); open(night && matchMedia(DARK).matches ? night : id); }}>
-        <picture>{night && <source media={DARK} srcSet={nightCrop ? `${src(nightCrop + '-sm')} 800w, ${src(nightCrop)} 1600w` : set(night)} sizes={sizes}/>}<img src={src(crop || id)} srcSet={small ? set(id) : undefined} sizes={small ? sizes : undefined} width={w} height={h} alt={night ? s.project : s.project + ': ' + s.caption} loading={eager ? undefined : 'lazy'} fetchPriority={eager ? 'high' : undefined}/></picture>
+        <picture>{night && <source media={DARK} srcSet={set(night)} sizes={sizes}/>}<img src={src(crop || id)} srcSet={small ? set(id) : w > 900 ? `${src(crop + '-sm')} 800w, ${src(crop!)} ${w}w` : undefined} sizes={small || w > 900 ? sizes : undefined} width={w} height={h} alt={night ? s.project : s.project + ': ' + s.caption} loading={eager ? undefined : 'lazy'} fetchPriority={eager ? 'high' : undefined}/></picture>
     </a>;
 }
 
