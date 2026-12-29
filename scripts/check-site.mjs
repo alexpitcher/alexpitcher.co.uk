@@ -14,26 +14,52 @@ try {
         await sleep(500);
     }
     assert(ready, 'Production server started');
-    const routes = new Set(['/', '/work/', '/projects/', '/lab/', '/notes/', '/about/', '/contact/', '/services/', '/dev/', '/dev/railwaylink/', '/dev/borderlink/', '/dev/podbahn/', '/dev/takeback/', '/dev/controller-sidecar/', '/dev/peerforum/', '/dev/lanaudit/', '/dev/cxedit/', '/dev/rcf/', '/dev/hardware-utilities/']);
+
+    // Every page must exist. Any other internal link found on the way is followed too.
+    const projects = ['controller-sidecar', 'lanaudit', 'cxedit', 'cme-tools-api', 'netbox-cli', 'policy-gateway', 'railwaylink', 'borderlink', 'colony-caretaker', 'podbahn', 'stream-deck-daemon', 'walnut', 'ilo-control', 'idrac-fan', 'ilo-fan-control', 'proxmox-pci-tools', 'pbs-power-automation', 'project-takeback', 'peerforum', 'agentmail', 'cerebro', 'plex-stack-mcp', 'cinecollab-plex-sync', 'mealsplit', 'resilient-compute'];
+    const posts = ['cross-vendor-control', 'human-operability', 'cooperative-recovery'];
+    const routes = new Set(['/', '/work/', '/projects/', '/screenshots/', '/lab/', '/blog/', '/about/', '/contact/', '/services/', ...projects.map(p => '/projects/' + p + '/'), ...posts.map(p => '/blog/' + p + '/')]);
+    const files = new Set();
+    const ids = new Map();
+    const anchors = [];
     for (const path of routes) {
-        const response = await fetch(base + path);
+        const response = await fetch(base + path, { redirect: 'manual' });
         assert.equal(response.status, 200, path);
         const html = await response.text();
-        assert.match(html, /<h1[ >]/, path + ' heading');
-        if (path.startsWith('/dev/')) {
-            assert.match(html, /noindex,follow/, path + ' preview is excluded from indexing');
-            for (const [, image] of html.matchAll(/src="(\/dev-media\/[^"]+)"/g)) assert.equal((await fetch(base + image)).status, 200, image);
-        } else assert.match(html, /rel="canonical"/, path + ' canonical URL');
-        assert.doesNotMatch(html, /Lorem ipsum|00000000000|this doesnt work/i, path + ' placeholder content');
-        for (const [, url] of html.matchAll(/href="(\/(?:projects|notes)\/[a-z0-9-]+\/)"/g)) routes.add(url);
+        assert.equal(html.match(/<h1[ >]/g)?.length, 1, path + ' has one main heading');
+        assert(html.includes(`<link rel="canonical" href="https://alexpitcher.co.uk${path}"`), path + ' canonical URL');
+        assert.equal(/name="robots" content="noindex/.test(html), path === '/services/', path + ' search indexing');
+        assert.doesNotMatch(html, /Lorem ipsum|00000000000|this doesnt work|ColdAisle/i, path + ' placeholder or private content');
+        assert.doesNotMatch(html, /href="[^"]*(undefined|\[object)/, path + ' broken link');
+        ids.set(path, new Set([...html.matchAll(/ id="([^"]+)"/g)].map(m => m[1])));
+        for (const [, url] of html.matchAll(/<a [^>]*?href="([/#][^"]*)"/g)) {
+            const { pathname, hash } = new URL(url, base + path);
+            routes.add(pathname);
+            if (hash) anchors.push([path, pathname, hash.slice(1)]);
+        }
+        for (const [, url] of html.matchAll(/(?:src|href)="(\/(?:media|images)\/[^"]+)"/g)) files.add(url);
+        for (const [, set] of html.matchAll(/srcSet="([^"]+)"/gi)) for (const part of set.split(', ')) files.add(part.split(' ')[0]);
     }
-    for (const [from,to] of [['/info/','/about/'],['/blog/','/notes/'],['/projects/project-two/','/services/']]) {
+    for (const file of files) assert.equal((await fetch(base + file)).status, 200, file);
+    for (const [from, to, id] of anchors) assert(ids.get(to).has(id), `${from} links to a missing section: ${to}#${id}`);
+
+    const redirects = {
+        '/info/': '/about/', '/notes/': '/blog/', '/projects/project-one/': '/projects/', '/projects/project-two/': '/services/', '/projects/project-three/': '/projects/',
+        ...Object.fromEntries(posts.map(p => ['/notes/' + p + '/', '/blog/' + p + '/'])),
+        '/projects/transport-simulation/': '/projects/railwaylink/', '/projects/hardware-utilities/': '/projects/#hardware', '/projects/takeback/': '/projects/project-takeback/',
+        '/dev/': '/', '/dev/takeback/': '/projects/project-takeback/', '/dev/rcf/': '/projects/resilient-compute/', '/dev/hardware-utilities/': '/projects/#hardware',
+        ...Object.fromEntries(['railwaylink', 'borderlink', 'podbahn', 'controller-sidecar', 'peerforum', 'lanaudit', 'cxedit'].map(p => ['/dev/' + p + '/', '/projects/' + p + '/'])),
+        '/dev-media/rail-desk.webp': '/media/rail-desk.webp'
+    };
+    for (const [from, to] of Object.entries(redirects)) {
         const res = await fetch(base + from, { redirect: 'manual' });
         assert([301, 308].includes(res.status), from + ' permanent redirect');
-        assert.equal(new URL(res.headers.get('location'), base).pathname, to);
+        const at = new URL(res.headers.get('location'), base);
+        assert.equal(at.pathname + at.hash, to, from);
+        assert.equal((await fetch(at)).status, 200, from + ' arrives somewhere');
     }
-    assert.equal((await fetch(base+'/nonexistent/')).status, 404);
-    console.log('Verified ' + routes.size + ' pages, three legacy redirects and 404 behaviour.');
+    assert.equal((await fetch(base + '/nonexistent/')).status, 404);
+    console.log(`Verified ${routes.size} pages, ${files.size} images, ${anchors.length} section links, ${Object.keys(redirects).length} redirects and 404 behaviour.`);
 } finally {
     server.kill();
 }

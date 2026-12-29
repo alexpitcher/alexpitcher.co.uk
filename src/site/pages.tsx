@@ -1,0 +1,113 @@
+import React from 'react';
+import Link from 'next/link';
+import { GH, TAKEBACK, allProjects, groupOf, groups, primaryLink, Project } from './projects';
+import { EMAIL, LINKEDIN, pipeline, Post, posts, rail } from './content';
+import { shots, shotById } from './media';
+import { A, Out, Shot, Steps, Tested } from './ui';
+import { Header } from './shell';
+import { SidecarDrawing } from './art';
+import { Lately, PostList, Rack } from './home';
+
+const NAVY = '#0b1733';
+/** Coloured page header. Every page except the homepage starts with one. */
+function Field({ path, field, title, lead, children, below, small }: { path: string; field: [string, string]; title: string; lead?: React.ReactNode; children?: React.ReactNode; below?: React.ReactNode; small?: boolean }) {
+    return <div className={'sky' + (small ? ' sml' : '') + (field[1] !== NAVY ? ' dk' : '')} style={{ background: field[0], color: field[1] }}><Header path={path}/><div className="w hh"><div><h1>{title}</h1>{lead && <p className="lead">{lead}</p>}</div>{children && <div className="row">{children}</div>}</div>{below}</div>;
+}
+const Facts = ({ facts }: { facts: [string, string][] }) => <div className="facts"><dl className="w">{facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl></div>;
+
+function Around({ p }: { p: Project }) {
+    const g = groupOf(p.slug), rest = g.projects.filter(x => x !== p);
+    const others = rest.length ? rest : allProjects.filter(x => ['controller-sidecar', 'policy-gateway', 'project-takeback'].includes(x.slug));
+    return <section className="also w"><h2>{rest.length ? 'More in ' + g.name.toLowerCase().replace('ai', 'AI').replace('minecraft', 'Minecraft') : 'Related projects'}</h2><ul>{others.map(x => <li key={x.slug} style={{ '--c': (rest.length ? g : groupOf(x.slug)).colour } as React.CSSProperties}><A href={primaryLink(x)} arrow={false}>{x.name}</A><p>{x.summary}</p></li>)}</ul></section>;
+}
+
+export function ProjectPage({ p, path }: { p: Project; path: string }) {
+    const [first, ...more] = p.shots || [];
+    return <><Field path={path} field={p.field!} title={p.name} lead={p.lead} below={first ? <div className="big inset w"><Shot id={first} eager sizes="(max-width: 1080px) 100vw, 1100px"/><p className="cap">{shotById(first).caption}</p></div> : <div className="flat"/>}>
+            {p.website && <a className="btn pk" href={p.website}>Go to {p.name} <Out/></a>}
+            {p.install && <a className="btn f" href="#install">{p.install.title}</a>}
+            {p.repo && <a className="btn" href={p.repo}>GitHub <Out/></a>}
+        </Field><Facts facts={p.facts}/>
+        <main id="main">
+            <div className={'body w' + (p.tested || p.links || p.slug === 'controller-sidecar' ? '' : ' one')}><div className="secs">{p.sections.map(s => <section key={s.h}><h2>{s.h}</h2>{s.p?.map(t => <p key={t}>{t}</p>)}{s.list && <ul className="ticks">{s.list.map(t => <li key={t}>{t}</li>)}</ul>}</section>)}</div>
+                {(p.tested || p.links) && <aside>{p.slug === 'controller-sidecar' && <div className="draw"><SidecarDrawing/></div>}{p.tested && <Tested {...p.tested}/>}{p.links && <><h2>Read more</h2><ul className="ln">{p.links.map(([t, h]) => <li key={h}><A href={h}>{t}</A></li>)}</ul></>}</aside>}</div>
+            {more.length > 0 && <section className="shots"><div className="w"><h2>Screenshots</h2><div className="gal">{more.map(id => { const s = shotById(id); return <figure key={id} className={s.w < s.h ? 'tall' : ''}><Shot id={id} sizes="(max-width: 760px) 100vw, 45vw"/><figcaption>{s.caption}</figcaption></figure>; })}</div></div></section>}
+            {p.install && <section className="inst" id="install"><div className="w g"><div><h2>{p.install.title}</h2><Steps steps={p.install.steps}/></div><div className="side"><h3>Need the detail?</h3><p>The repository has every setting, the known limits and somewhere to report a problem.</p><div className="row"><a className="btn" href={p.install.more}>{p.install.moreLabel} <Out/></a></div></div></div></section>}
+            <Around p={p}/>
+        </main></>;
+}
+
+export function RailwayPage({ p, path }: { p: Project; path: string }) {
+    const [companies, live, desk, ...plus] = rail.features;
+    return <><Field path={path} field={p.field!} title="RailwayLink" lead={p.lead} below={<div className="big"><Shot id="rail-desk" eager sizes="100vw"/></div>}><a className="btn f" href="#install">Install it</a><a className="btn" href={p.repo}>GitHub <Out/></a></Field><Facts facts={p.facts}/>
+        <main id="main">
+            <section className="what w"><div className="wr"><Shot id="rail-map"/><div>{[desk, live].map(([t, d]) => <React.Fragment key={t}><h2>{t}</h2><p>{d}</p></React.Fragment>)}</div></div>
+                <div className="wr x"><div><h2>{companies[0]}</h2><p>{companies[1]}</p><p className="gap">The administration screen draws every company’s stations, depots and routes over the terrain.</p></div><Shot id="rail-network"/></div>
+                <div className="plus">{plus.map(([t, d]) => <div key={t}><h3>{t}</h3><p>{d}</p></div>)}</div></section>
+            <section className="dec"><div className="w"><h2>Decisions that shaped it</h2><div className="g">{rail.decisions.map(d => <div key={d.title}><h3>{d.title}</h3><p>{d.text}</p><a href={d.href}>{d.label} notes&nbsp;<Out/></a></div>)}</div></div></section>
+            <section className="perm w"><h2>Who can do what</h2><p>Every action is checked on the server and written to an audit trail, including the ones that get refused. An agreement is a permission one company grants another, and can take back.</p><div className="scroll" tabIndex={0} role="group" aria-label="Permissions table"><table><thead><tr><th scope="col">Action</th>{rail.roles.map(r => <th scope="col" key={r}>{r}</th>)}</tr></thead><tbody>{rail.permissions.map(([a, v]) => <tr key={a}><th scope="row">{a}</th>{v.map((x, i) => <td key={i} className={x === 'No' ? 'no' : x === 'Yes' ? 'yes' : ''}>{x}</td>)}</tr>)}</tbody></table></div></section>
+            <section className="inst" id="install"><div className="w g"><div><h2>Install it</h2><Steps steps={rail.steps}/></div><div className="side"><h3>Before you start</h3><p>Back up your world. This is early software, and there’s no web portal or ticketing yet.</p><h3>What gets tested</h3><p>Unit tests and in-world tests on real railway data run on every change. The screens are also photographed in a real Minecraft client.</p><h3>Found a problem?</h3><p>Each build logs the exact commit it came from. Include that line and your latest.log.</p><div className="row"><a className="btn" href={GH + '/railwaylink/issues'}>Report or pick up an issue <Out/></a></div><p className="gap">Built for <a href="https://github.com/DistrictOfJoban">Minecraft Transit Railway</a>, and adapts parts of <a href="https://github.com/DistrictOfJoban/TransitManager">TransitManager</a>.</p></div></div></section>
+            <section className="nx"><div className="t"><h2>Next stop, passport control</h2><p>BorderLink adds countries, visas and e-gates to the same world.</p><Link className="btn f" href="/projects/borderlink/">See BorderLink</Link></div><img src="/media/border-checkpoint.webp" alt="A BorderLink passport checkpoint" width={1280} height={720} loading="lazy"/></section>
+        </main></>;
+}
+
+export function Projects({ path }: { path: string }) {
+    return <><Field path={path} field={['#82aeff', NAVY]} title="Projects" lead={`${allProjects.length} things I’ve made in my own time, from railway software to fan control scripts. Each one says how finished it is.`} below={<nav className="jump w" aria-label="Kinds of project">{groups.map(g => <a key={g.id} href={'#' + g.id}>{g.name} <span>{g.projects.length}</span></a>)}</nav>}/>
+        <main id="main">{groups.map(g => { const pics = g.projects.filter(p => p.shots), rest = g.projects.filter(p => !p.shots); return <section className="pgrp w" id={g.id} key={g.id} style={{ '--c': g.colour } as React.CSSProperties}><h2>{g.name}</h2>
+            {pics.length > 0 && <div className={'pics n' + pics.length}>{pics.map(p => <div key={p.slug}><Shot id={p.shots![0]} sizes="(max-width: 760px) 100vw, 50vw"/><h3><A href={primaryLink(p)} arrow={false}>{p.name}</A> <small>{[p.tech, p.version].filter(Boolean).join(', ')}</small></h3><p>{p.summary}</p></div>)}</div>}
+            <ul>{rest.map(p => <li key={p.slug}><h3><A href={primaryLink(p)}>{p.name}</A></h3><p>{p.summary}</p><small>{[p.tech, p.version].filter(Boolean).join(', ')}</small></li>)}</ul></section>; })}
+        </main></>;
+}
+
+export function Screenshots({ path }: { path: string }) {
+    const names = [...new Set(shots.map(s => s.project))];
+    return <><Field small path={path} field={[NAVY, '#fff']} title="Screenshots" lead="Real captures, not mock-ups. Each one links to the public change it came from."/>
+        <main id="main" className="wallp">{names.map(n => { const list = shots.filter(s => s.project === n); return <section className="w" key={n}><div className="hd"><h2>{n}</h2><Link className="btn" href={'/projects/' + list[0].slug + '/'}>About {n}</Link></div><div className="gal">{list.map(s => <figure key={s.id} id={s.id} className={s.w < s.h ? 'tall' : ''}><Shot id={s.id} sizes="(max-width: 760px) 100vw, 45vw"/><figcaption>{s.caption}. <a href={s.source}>Source&nbsp;<Out/></a></figcaption></figure>)}</div></section>; })}
+            <p className="w note">The other projects don’t have proper pictures yet, so there are none here.</p></main></>;
+}
+
+export function Lab({ path }: { path: string }) {
+    return <><Field small path={path} field={['#cfe2fb', NAVY]} title="Infrastructure" lead="The infrastructure I run at home is a working environment, not a showroom. It’s where I try things before trusting them, and where many of these projects started."/>
+        <main id="main"><section className="inf lab"><div className="w"><Rack/><p className="gap">This is what each part is for. The private details stay private.</p></div></section>
+            <section className="pipe w"><h2>How a change gets made</h2><p>Changes can be repeated when checking, deploying and verifying them are all part of the same routine.</p><ol>{pipeline.map(([t, d]) => <li key={t}><h3>{t}</h3><p>{d}</p></li>)}</ol></section>
+            <section className="also w"><h2>Projects that came out of it</h2><ul>{['controller-sidecar', 'policy-gateway', 'resilient-compute', 'project-takeback'].map(s => { const p = allProjects.find(x => x.slug === s)!; return <li key={s} style={{ '--c': groupOf(s).colour } as React.CSSProperties}><A href={primaryLink(p)} arrow={false}>{p.name}</A><p>{p.summary}</p></li>; })}</ul></section></main></>;
+}
+
+export function Blog({ path }: { path: string }) {
+    return <><Field small path={path} field={['#ff6a3d', NAVY]} title="Blog" lead="Short pieces on the decisions, trade-offs and questions behind what I work on."/>
+        <main id="main" className="nw w blog"><div className="n">{posts.map(p => <article key={p.slug}><p className="d">{p.topic}, <time dateTime={p.date}>{p.dateText}</time></p><h2><Link href={'/blog/' + p.slug + '/'}>{p.title}</Link></h2><p>{p.summary}</p></article>)}</div><Lately/></main></>;
+}
+export function BlogPost({ p, path }: { p: Post; path: string }) {
+    const i = posts.indexOf(p), next = posts[(i + 1) % posts.length];
+    return <article><Field small path={path} field={p.field} title={p.title} lead={<>{p.topic}, <time dateTime={p.date}>{p.dateText}</time></>}/>
+        <main id="main" className="post w"><div className="txt"><p className="sum">{p.summary}</p>{p.sections.map(([h, t]) => <section key={h}><h2>{h}</h2><p>{t}</p></section>)}</div>
+            <aside><h2>The project behind this</h2><p><A href={p.related[1]}>{p.related[0]}</A></p><h2>Read next</h2><p><Link href={'/blog/' + next.slug + '/'}>{next.title}</Link></p><p><Link href="/blog/">All posts</Link></p></aside></main></article>;
+}
+
+export function Work({ path }: { path: string }) {
+    return <><Field small path={path} field={['#1668e3', '#fff']} title="Work" lead="I work with customers and partners to turn networking requirements into something they can see running."><a className="btn" href={LINKEDIN}>LinkedIn <Out/></a><a className="btn" href={'mailto:' + EMAIL}>Email me</a></Field>
+        <main id="main" className="cv w">
+            <section><p className="d">July 2026 to now, UK and Ireland</p><div><h2>Networking Systems Engineer, HPE Networking</h2><p>Customer-facing networking engineering at Hewlett Packard Enterprise: technical discovery, validating designs, delivering proofs of concept, and the lab that makes them possible.</p><ul className="ticks"><li>Enterprise switching, wireless and cloud-managed networking across HPE Networking platforms</li><li>Rebuilding the modular networking lab we use for demonstrations, engineering and validation</li><li>Working with customers and channel partners to turn requirements into something practical</li></ul></div></section>
+            <section><p className="d">Placement year</p><div><h2>HPE Aruba Networking</h2><p>Proof-of-concept engineering, technical demonstrations and business development.</p></div></section>
+            <section><p className="d">Education</p><div><h2>BSc Computer Networks and Security</h2><p>De Montfort University.</p></div></section>
+            <section><p className="d">Certification</p><div><h2>Aruba Certified Associate</h2></div></section>
+            <section><p className="d">In my own time</p><div><h2>Network tools I’ve built</h2><p>These are personal projects, separate from my employer.</p><ul className="ln">{groups[0].projects.filter(p => p.repo && p.slug !== 'netbox-cli').map(p => <li key={p.slug}><Link href={primaryLink(p)}>{p.name}</Link>: {p.summary.charAt(0).toLowerCase() + p.summary.slice(1)}</li>)}</ul></div></section>
+        </main></>;
+}
+
+export function About({ path }: { path: string }) {
+    return <><Field small path={path} field={['#8fc1ff', NAVY]} title="I’m Alex Pitcher" lead="A networking systems engineer in the United Kingdom, interested in infrastructure, software and the places where they meet."/>
+        <main id="main" className="post w"><div className="txt"><section><h2>What I do</h2><p>At HPE I work across enterprise networking, customer proofs of concept and technical pre-sales. In my own time I build network management tools and infrastructure automation, research distributed systems, try to get old hardware working again, and make railways and borders for Minecraft.</p></section><section><h2>How I work</h2><p>Understand what the system actually does. Make it observable. Show what works, and be clear about what doesn’t. Keep the people who operate it in control.</p></section><section><h2>Good places to start</h2><ul className="ln"><li><Link href="/projects/railwaylink/">RailwayLink</Link>, if you play Minecraft with friends</li><li><Link href="/projects/controller-sidecar/">Controller Sidecar</Link>, if you run a mixed network</li><li><A href={TAKEBACK}>Takeback</A>, if you’re building with AI</li><li><Link href="/work/">Work</Link>, if you’re thinking of working with me</li></ul></section></div>
+            <aside><h2>Get in touch</h2><ContactLinks/></aside></main></>;
+}
+const ContactLinks = () => <ul className="ln"><li><a href={'mailto:' + EMAIL}>{EMAIL}</a></li><li><a href={LINKEDIN}>LinkedIn&nbsp;<Out/></a></li><li><a href={GH}>GitHub&nbsp;<Out/></a></li></ul>;
+export function Contact({ path }: { path: string }) {
+    return <><Field small path={path} field={['#e4f4ef', NAVY]} title="Get in touch" lead="About work, one of the projects, or anything else to do with engineering."/>
+        <main id="main" className="cv w"><section><p className="d">Email</p><div><h2><a href={'mailto:' + EMAIL}>{EMAIL}</a></h2></div></section><section><p className="d">Work</p><div><h2><a href={LINKEDIN}>LinkedIn&nbsp;<Out/></a></h2></div></section><section><p className="d">Code</p><div><h2><a href={GH}>GitHub&nbsp;<Out/></a></h2><p>If something’s broken in a project, open an issue in its repository. It’s the quickest way to get it looked at.</p></div></section></main></>;
+}
+export function Services({ path }: { path: string }) {
+    return <><Field small path={path} field={['#d7deeb', NAVY]} title="Services" lead="Links for people who already use my personal services."/><main id="main" className="cv w"><section><p className="d">Media</p><div><h2><a href="https://request.alexpitcher.co.uk">Media requests&nbsp;<Out/></a></h2></div></section></main></>;
+}
+export function NotFound() {
+    return <><Field small path="" field={['#ff6a3d', NAVY]} title="There’s nothing at this address" lead="The page may have moved, or the link may be wrong."><Link className="btn f" href="/projects/">All projects</Link><Link className="btn" href="/">Homepage</Link></Field><main id="main" className="nw w blog"><div className="n"><h2>Blog</h2><PostList/></div><Lately/></main></>;
+}

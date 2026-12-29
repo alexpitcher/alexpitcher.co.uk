@@ -1,6 +1,6 @@
 # alexpitcher.co.uk
 
-Alex Pitcher's personal engineering portfolio: professional experience, selected projects, independent infrastructure research and engineering notes.
+Alex Pitcher's website: work, every personal project, screenshots, home infrastructure and a blog.
 
 ## Run locally
 
@@ -14,23 +14,25 @@ npm run dev
 Open http://localhost:3000. To build and check the site:
 
 ```sh
-npm run build
-npm start
 npm test
 ```
 
-The test command builds and starts a local production server itself; it does not require a server already running.
+That builds the site, starts it on a local port, and checks every page, image, internal link and old address.
 
 ## Make changes
 
-- `src/portfolio/content.ts` — project descriptions, status, evidence, notes and lab layers. Add a unique slug for a new project or note; static routes are derived from this file.
-- `src/pages/[[...slug]].tsx` — homepage, navigation and page layouts.
-- `src/portfolio/visuals.tsx` — conceptual project graphics.
-- `src/css/portfolio.css` — responsive design system and diagrams.
-- `next.config.js` — redirects for old URLs.
+- `src/site/projects.ts`: every project, in the order the sidebar shows them. Add an entry and its page, sidebar link and search all follow. Then add its slug to `scripts/check-site.mjs`.
+- `src/site/content.ts`: blog posts, the "Lately" list, infrastructure, and the RailwayLink page's text.
+- `src/site/media.ts`: screenshots and captions. Sources are in [docs/screenshots.md](docs/screenshots.md).
+- `src/site/home.tsx` and `src/site/pages.tsx`: page layouts.
+- `src/site/shell.tsx`: the project sidebar, header and footer. Hiding the sidebar is remembered in the browser under `project-index`.
+- `src/css/site.css`: all styles.
+- `next.config.js`: redirects from old addresses.
 
-The old starter-template CMS content and placeholder pages are retired; they remain available through Git history. No CMS, model API, third-party font fetch or live infrastructure connection is required. Update maturity claims against each project's actual evidence. Never publish internal topology, credentials, customer information or live infrastructure control endpoints. Replace conceptual graphics with actual sanitised photographs or screenshots when available.
+No CMS, model API, third-party font request or live infrastructure connection is needed. The fonts, Gabarito and Instrument Sans, are in `src/fonts` under the SIL Open Font License.
+
+Keep claims about a project in line with its own evidence. Never publish internal topology, credentials, customer information or live control endpoints. Use real screenshots only.
 
 ## Deploy
 
-The existing Netlify site builds with `npm run build`. Push a branch and review the deploy preview before merging to main. The Takeback subdomain is deployed separately; no domain or DNS changes are needed here.
+Netlify builds `main` with `npm run build` and puts it live. The Takeback subdomain is deployed separately.
