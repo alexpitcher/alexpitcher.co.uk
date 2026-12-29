@@ -2,9 +2,10 @@ import React, { useState } from 'react';
 import Link from 'next/link';
 import { GH, TAKEBACK, allProjects, groups, primaryLink, Project } from './projects';
 import { EMAIL, layers, posts, recent } from './content';
-import { shotById, shots } from './media';
+import { shotById } from './media';
 import { A, Copy, Find, Out, Pic, Shot, Tested } from './ui';
-import { Arc, Header, matches } from './shell';
+import { Header, matches } from './shell';
+import { CoverFlow } from './coverflow';
 import { RackArt, SidecarDrawing } from './art';
 
 const find = (slug: string) => allProjects.find(p => p.slug === slug)!;
@@ -15,34 +16,6 @@ export const PostList = () => <ul>{posts.map(p => <li key={p.slug}><h3><Link hre
 export function Lately() {
     const [all, setAll] = useState(false);
     return <div className={'r' + (all ? ' all' : '')}><h2>Lately</h2><ul>{recent.map(r => <li key={r.name}><time dateTime={r.iso}>{r.date}</time><div><A href={r.href} arrow={false}>{r.name}</A><br/>{r.what}</div></li>)}</ul><button type="button" className="btn more" onClick={() => setAll(true)}>Show earlier</button></div>;
-}
-
-/** One stop per project on the opening line, most relevant to work first. `day` is captioned; `with` puts more of the project's screens beside it on a colour. `night` replaces it in dark mode. */
-type Stop = { slug: string; name: string; day: string; with?: string[]; night?: string; crop?: string; at?: string };
-const stops: Stop[] = [
-    { slug: 'controller-sidecar', name: 'Controller Sidecar', day: 'side-topology', with: ['side-switch', 'side-ap'] },
-    { slug: 'cxedit', name: 'CXEdit', day: 'cx-desktop', with: ['cx-vlan', 'cx-interface'] },
-    { slug: 'peerforum', name: 'PeerForum', day: 'peer-review', at: '50% 0' },
-    { slug: 'podbahn', name: 'PodBahn', day: 'pod-coverflow', at: '50% 60%' },
-    { slug: 'railwaylink', name: 'RailwayLink', day: 'rail-studio', crop: 'rail-wide' },
-    { slug: 'borderlink', name: 'BorderLink', day: 'border-booth', night: 'border-night', at: '50% 0' }
-];
-const Caption = ({ day, night }: { day: string; night?: string }) => night ? <><span className="day">{shotById(day).caption}</span><span className="night">{shotById(night).caption}</span></> : <>{shotById(day).caption}</>;
-
-function Line() {
-    const [at, setAt] = useState(0);
-    // the other pictures load once somebody uses the line
-    const [used, setUsed] = useState(false);
-    // the RailwayLink train can be seen from inside
-    const [inside, setInside] = useState(false);
-    const train = stops[at].slug === 'railwaylink';
-    const s = train && inside ? { ...stops[at], day: 'rail-inside' } : stops[at];
-    const pick = (i: number, el: HTMLElement) => { setAt(i); setUsed(true); el.scrollIntoView({ block: 'nearest', inline: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); };
-    const picture = (x: Stop, first: boolean) => x.with ? <div className={'set ' + x.slug}>{[x.day, ...x.with].map((id, n) => <Shot key={id} id={id} eager={first} sizes={n ? '25vw' : '50vw'}/>)}</div>
-        : x.slug === 'railwaylink' && inside ? <Shot id="rail-inside" sizes="100vw"/> : <Shot id={x.day} night={x.night} crop={x.crop} sizes="100vw"/>;
-    return <><div className="stage">{stops.map((x, i) => (i === 0 || used) && <div key={x.slug} className={i === at ? 'on' : ''} inert={i !== at} style={{ '--at': x.at } as React.CSSProperties}>{picture(x, i === 0)}</div>)}{train && <button type="button" className="btn" onClick={() => setInside(!inside)}>{inside ? 'Back outside' : 'Step inside'}</button>}</div>
-        <div className="line"><span className="turn" aria-hidden="true"><Arc/><i/></span><ul>{stops.map((x, i) => <li key={x.slug}><button type="button" aria-pressed={i === at} onMouseEnter={() => setUsed(true)} onFocus={() => setUsed(true)} onClick={e => pick(i, e.currentTarget)}>{x.name}</button></li>)}</ul></div>
-        <div className="w now"><p aria-live="polite"><b>{s.name}</b> <Caption {...s}/></p><Link className="btn f" href={'/projects/' + s.slug + '/'}>See {s.name}</Link><Link className="btn" href="/screenshots/">All {shots.length} pictures</Link></div></>;
 }
 
 const Fig = ({ id, sizes = '(max-width: 760px) 80vw, 33vw' }: { id: string; sizes?: string }) => <figure><Shot id={id} sizes={sizes}/><figcaption>{shotById(id).caption}</figcaption></figure>;
@@ -60,7 +33,7 @@ function Directory() {
 export function Home() {
     const sidecar = find('controller-sidecar'), pod = find('podbahn');
     return <><Header path="/"/><main id="main">
-        <section className="h-top"><div className="w tx"><h1>I’m Alex. I work on enterprise networks, and build things like this in my own time.</h1><p>I’m a Networking Systems Engineer at HPE, with a first in Computer Networks and Security. Outside work I make network tools and self-hosted software, run a multi-vendor lab, and have fun with custom mods in Minecraft.</p></div><Line/></section>
+        <section className="h-top"><div className="w tx"><h1>I’m Alex. I work on enterprise networks, and build things like this in my own time.</h1><p>I’m a Networking Systems Engineer at HPE, with a first in Computer Networks and Security. Outside work I make network tools and self-hosted software, run a multi-vendor lab, and have fun with custom mods in Minecraft.</p></div><CoverFlow/></section>
         <section className="h-take"><div className="w"><h2>If your AI assistant disappeared tomorrow, could you still run what it built?</h2><div><p>Takeback is an open method for finding out. Walk through one routine job without AI, then take over from an automated run that stopped halfway, and fix whatever got in your way.</p><div className="row"><a className="btn pk" href={TAKEBACK}>Go to Takeback <Out/></a><Link className="btn" href="/projects/project-takeback/">About the project</Link></div></div></div></section>
         <section className="w h-work" id="work"><div><h2>Work</h2><p>I work with customers and partners to turn networking requirements into something they can see running.</p><div className="row"><Link className="btn" href="/work/">More about my work</Link><a className="btn" href={'mailto:' + EMAIL}>Email me</a></div></div><div><h3>Networking Systems Engineer, HPE Networking</h3><p className="d">July 2026 to now, UK and Ireland</p><p>Technical pre-sales and customer proofs of concept across switching, wireless and cloud-managed networking. I’m also rebuilding the modular lab we use for demonstrations and validation.</p></div><ul><li><b>HPE Aruba Networking</b> Placement year in proof-of-concept engineering, technical demonstrations and business development</li><li><b>BSc Computer Networks and Security</b> First-class degree from De Montfort University. Won best final project for a network security auditor</li><li><b>Aruba Certified Associate</b> Certification</li></ul></section>
         <section className="h-net"><div className="w"><div className="g"><div><h2>Controller Sidecar</h2><p>Aruba and Juniper hardware, managed next to your UniFi kit. One small container reads each device through its own API and presents it to UniFi as an adopted switch or access point.</p><p>It’s experimental. Nothing is flashed, and no user traffic passes through it.</p><Tested {...sidecar.tested!}/><div className="row"><Link className="btn f" href="/projects/controller-sidecar/">How it works</Link><a className="btn" href={GH + '/controller-sidecar#quick-start'}>Quick start <Out/></a></div></div><div className="stack"><SidecarDrawing/><Fig id="side-doctor" sizes="(max-width: 760px) 100vw, 50vw"/></div></div>

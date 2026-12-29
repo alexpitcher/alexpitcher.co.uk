@@ -63,6 +63,6 @@ export const shots: Shot[] = [
     C('colony-fed', 'The mod feeding five hungry citizens. Their hunger was set for the picture', 1600, 900)
 ];
 /** Details cut from the full captures, shown on their own and opened at full size. */
-export const crops: Record<string, [number, number]> = { 'bd-dep': [390, 195], 'bd-dot': [390, 196], 'bd-voie': [352, 236], 'st-canc': [695, 262], 'rail-wide': [1920, 680] };
+export const crops: Record<string, [number, number]> = { 'bd-dep': [390, 195], 'bd-dot': [390, 196], 'bd-voie': [352, 236], 'st-canc': [695, 262] };
 export const shotById = (id: string) => shots.find(s => s.id === id)!;
 export const src = (id: string) => '/media/' + id + '.webp';

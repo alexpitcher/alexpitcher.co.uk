@@ -1,6 +1,6 @@
 import React from 'react';
 import Link from 'next/link';
-import { GH, TAKEBACK, allProjects, groupOf, groups, primaryLink, Project } from './projects';
+import { DARK, GH, TAKEBACK, allProjects, groupOf, groups, primaryLink, Project } from './projects';
 import { EMAIL, LINKEDIN, pipeline, Post, posts, rail } from './content';
 import { shots, shotById } from './media';
 import { A, Out, Shot, Steps, Tested } from './ui';
@@ -9,8 +9,6 @@ import { SidecarDrawing } from './art';
 import { Lately, PostList, Rack } from './home';
 
 const NAVY = '#0b1733';
-/** Header colours after dark: the same hue, deep enough for white text. */
-const DARK: Record<string, string> = { '#1668e3': '#0f3f8f', '#cfe2fb': '#13264a', '#8fc1ff': '#1b3d6e', '#82aeff': '#1d3a78', '#0b1733': '#141f40', '#d7deeb': '#222c42', '#bcc5c2': '#26312f', '#ff6a3d': '#7c2c12', '#eda55e': '#4a2b10', '#17382f': '#17382f', '#e4f4ef': '#12302a', '#c2ccdf': '#27324a' };
 /** Coloured page header. Every page except the homepage starts with one. */
 function Field({ path, field, title, lead, children, below, small }: { path: string; field: [string, string]; title: string; lead?: React.ReactNode; children?: React.ReactNode; below?: React.ReactNode; small?: boolean }) {
     return <div className={'sky' + (small ? ' sml' : '') + (field[1] !== NAVY ? ' dk' : '')} style={{ '--f1': field[0], '--fi1': field[1], '--f2': DARK[field[0]] } as React.CSSProperties}><Header path={path}/><div className="w hh"><div><h1>{title}</h1>{lead && <p className="lead">{lead}</p>}</div>{children && <div className="row">{children}</div>}</div>{below}</div>;

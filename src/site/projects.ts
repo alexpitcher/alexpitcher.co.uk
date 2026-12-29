@@ -428,6 +428,8 @@ export const groups: Group[] = [
     ] }
 ];
 export const allProjects = groups.flatMap(x => x.projects);
+/** Header colours after dark: the same hue, deep enough for white text. */
+export const DARK: Record<string, string> = { '#1668e3': '#0f3f8f', '#cfe2fb': '#13264a', '#8fc1ff': '#1b3d6e', '#82aeff': '#1d3a78', '#0b1733': '#141f40', '#d7deeb': '#222c42', '#bcc5c2': '#26312f', '#ff6a3d': '#7c2c12', '#eda55e': '#4a2b10', '#17382f': '#17382f', '#e4f4ef': '#12302a', '#c2ccdf': '#27324a' };
 export const groupOf = (slug: string) => groups.find(x => x.projects.some(p => p.slug === slug))!;
 /** Where a project's name links to: its own website if it has one, otherwise its page here. */
 export const primaryLink = (p: Project) => p.website || '/projects/' + p.slug + '/';
