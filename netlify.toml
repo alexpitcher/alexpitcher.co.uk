@@ -1,6 +1,6 @@
 [build]
   publish = ".next"
-  command = "npm run build"
+  command = "npm install --no-audit --no-fund && npm run build"
 
 [[plugins]]
   package = "@netlify/plugin-nextjs"
