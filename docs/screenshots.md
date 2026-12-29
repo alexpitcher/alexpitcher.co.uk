@@ -10,7 +10,7 @@
 - RailwayLink PR 238: Rolling Stock Studio, outside and inside.
 - BorderLink at commit bb6cca9, docs/evidence: staffed booth, operations console, passport stamps, territory map, crossing records.
 - PodBahn at commit 9fe4cfc, docs/screenshots: Cover Flow.
-- Colony Caretaker at commit 0daff76, docs/images: a test colony built in CI.
+- Colony Caretaker #3: version 1.1.1 with a test colony whose buildings were placed by a script. The hunger in `colony-fed` was set for the picture.
 - Controller Sidecar at commit 137ec70, docs/images: a real UniFi controller with example devices.
 - LanAudit PR 3, CXEdit PR 4, PeerForum PR 2, MealSplit PR 2: captured in CI with example data.
 

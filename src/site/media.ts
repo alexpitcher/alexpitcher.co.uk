@@ -6,7 +6,7 @@ const rail = repo('RailwayLink', 'railwaylink', 'railwaylink'), border = repo('B
 // a folder in the repository, at the commit the picture was taken from
 const evidence = (dir: string) => border('tree/bb6cca9d34682a832cd7191ec2ee16f26bc8859f/docs/evidence/' + dir);
 const R = rail('pull/216'), RS = rail('pull/238'), G = border('pull/270'), B = border('pull/273'), P = pod('pull/8');
-const C = repo('Colony Caretaker', 'colony-caretaker', 'colony-caretaker')('tree/0daff76afb9fc3a0353a92e692d716fbb4b171ad/docs/images');
+const C = repo('Colony Caretaker', 'colony-caretaker', 'colony-caretaker')('pull/3');
 const N = repo('Controller Sidecar', 'controller-sidecar', 'controller-sidecar')('tree/137ec7029f6ffd10acb9259117e26771867f1703/docs/images');
 const L = repo('LanAudit', 'lanaudit', 'LanAudit')('pull/3'), X = repo('CXEdit', 'cxedit', 'aoscx-automation-toolkit')('pull/4');
 const F = repo('PeerForum', 'peerforum', 'PeerForum')('pull/2'), M = repo('MealSplit', 'mealsplit', 'MealSplit')('pull/2');
@@ -34,9 +34,9 @@ export const shots: Shot[] = [
     B('border-state', 'Held, released and cancelled trains shown on the boards', 1800, 1350),
     B('border-distance', 'Board settings, and how boards read from a distance', 1800, 1013),
     G('border-screen', 'Binding a ceiling light to a gate lane', 1280, 720),
-    C('colony-fields', 'A test colony with its farm, kept running by the mod', 1600, 900),
-    C('colony-street', 'The main street of the same colony', 1600, 900),
-    C('colony-status', 'Checking on the colony from chat', 1600, 900),
+    C('colony-town', 'A test colony, with its buildings placed by a script', 1600, 900),
+    C('colony-chat', 'Checking on the test colony from chat', 1600, 900),
+    C('colony-fed', 'The mod feeding five hungry citizens. Their hunger was set for the picture', 1600, 900),
     N('side-topology', 'UniFi’s topology view with an emulated switch, access point and example clients', 1600, 907),
     N('side-switch', 'The switch’s ports, link speeds and clients in UniFi. The data is an example', 780, 1660),
     N('side-ap', 'The access point’s radios and channels in UniFi. The data is an example', 780, 1660),
@@ -63,7 +63,7 @@ export const shots: Shot[] = [
     mine('Infrastructure', 'lab')('lab-htop', 'One virtual machine running Satisfactory next to the Minecraft train server. Real output from htop', 1600, 1185)
 ];
 /** The homepage strip: a few from each project. The rest are on /screenshots/. */
-export const strip = ['rail-desk', 'border-booth', 'rail-studio', 'pod-coverflow', 'colony-fields', 'border-console', 'peer-review', 'border-hall', 'rail-room', 'lab-viaduct', 'lan-serial', 'cx-vlan', 'border-boards'];
+export const strip = ['rail-desk', 'border-booth', 'rail-studio', 'pod-coverflow', 'colony-town', 'border-console', 'peer-review', 'border-hall', 'rail-room', 'lab-viaduct', 'lan-serial', 'cx-vlan', 'border-boards'];
 /** Details cut from the full captures, shown on their own and opened at full size. */
 export const crops: Record<string, [number, number]> = { 'bd-dep': [390, 195], 'bd-dot': [390, 196], 'bd-voie': [352, 236], 'st-canc': [695, 262] };
 export const shotById = (id: string) => shots.find(s => s.id === id)!;

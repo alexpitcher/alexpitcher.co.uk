@@ -162,7 +162,7 @@ export const groups: Group[] = [
             summary: 'Keeps MineColonies colonies working while nobody is online',
             lead: 'Log off and your MineColonies colony carries on. Builders build, couriers deliver and everyone gets fed.',
             facts: [['Version', '1.1.1'], ['Minecraft', '1.21.1'], ['Loader', 'NeoForge 21.1.x'], ['Needs', 'MineColonies', 'https://www.curseforge.com/minecraft/mc-mods/minecolonies'], ['Install on', 'The server only'], ['Licence', 'MIT']],
-            shots: ['colony-fields', 'colony-street', 'colony-status'],
+            shots: ['colony-town', 'colony-chat', 'colony-fed'],
             sections: [
                 { h: 'Why it exists', p: ['MineColonies only runs a colony while a player is nearby. On a small server that’s often nobody.'] },
                 { h: 'What it does', p: ['List a colony and it keeps working with nobody online. The mod holds its claimed chunks loaded, and lets them go when you take the colony off the list.', 'If your server has the daylight cycle turned off, it moves the colony’s day along so farmers and other once-a-day workers don’t stall.'] },
