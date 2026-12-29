@@ -14,13 +14,16 @@ try {
         await sleep(500);
     }
     assert(ready, 'Production server started');
-    const routes = new Set(['/', '/work/', '/projects/', '/lab/', '/notes/', '/about/', '/contact/', '/services/']);
+    const routes = new Set(['/', '/work/', '/projects/', '/lab/', '/notes/', '/about/', '/contact/', '/services/', '/dev/', '/dev/railwaylink/', '/dev/borderlink/', '/dev/podbahn/', '/dev/takeback/', '/dev/controller-sidecar/', '/dev/peerforum/', '/dev/lanaudit/', '/dev/cxedit/', '/dev/rcf/', '/dev/hardware-utilities/']);
     for (const path of routes) {
         const response = await fetch(base + path);
         assert.equal(response.status, 200, path);
         const html = await response.text();
         assert.match(html, /<h1[ >]/, path + ' heading');
-        assert.match(html, /rel="canonical"/, path + ' canonical URL');
+        if (path.startsWith('/dev/')) {
+            assert.match(html, /noindex,follow/, path + ' preview is excluded from indexing');
+            for (const [, image] of html.matchAll(/src="(\/dev-media\/[^"]+)"/g)) assert.equal((await fetch(base + image)).status, 200, image);
+        } else assert.match(html, /rel="canonical"/, path + ' canonical URL');
         assert.doesNotMatch(html, /Lorem ipsum|00000000000|this doesnt work/i, path + ' placeholder content');
         for (const [, url] of html.matchAll(/href="(\/(?:projects|notes)\/[a-z0-9-]+\/)"/g)) routes.add(url);
     }
