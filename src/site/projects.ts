@@ -178,7 +178,7 @@ export const groups: Group[] = [
             links: [['Every command', g('colony-caretaker#commands')], ['Limits and safety notes', g('colony-caretaker#limits-and-safety-notes')], ['Report a problem', g('colony-caretaker/issues')]]
         }
     ] },
-    { name: 'Hardware and homelab', id: 'hardware', colour: '#0b1733', projects: [
+    { name: 'Hardware and homelab', id: 'hardware', colour: 'var(--s1)', projects: [
         {
             slug: 'podbahn', name: 'PodBahn', tech: 'Android', repo: g('PodBahn'), field: ['#eda55e', '#0b1733'],
             summary: 'Puts an old iPod on an Android car screen, using its own accessory protocol',

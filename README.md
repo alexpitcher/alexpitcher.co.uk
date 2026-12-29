@@ -26,7 +26,7 @@ That builds the site, starts it on a local port, and checks every page, image, i
 - `src/site/media.ts`: screenshots and captions. Sources are in [docs/screenshots.md](docs/screenshots.md).
 - `src/site/home.tsx` and `src/site/pages.tsx`: page layouts.
 - `src/site/shell.tsx`: the project sidebar, header and footer. Hiding the sidebar is remembered in the browser under `project-index`.
-- `src/css/site.css`: all styles.
+- `src/css/site.css`: all styles. The site follows the device's light or dark setting. Colours that change are the variables at the top of the file, and each page header's dark version is in `DARK` in `src/site/pages.tsx`. The homepage swaps some daytime pictures for night ones too (`night` in `src/site/home.tsx`).
 - `src/pages/sitemap.xml.ts` and `src/pages/feed.xml.ts`: the sitemap and the blog's RSS feed. Both fill themselves from the files above.
 - `next.config.js`: redirects from old addresses.
 

@@ -18,4 +18,4 @@
 
 Some are trimmed to the part that matters: `border-stamps`, `side-*`, `lan-*`, `cx-desktop` and `peer-*`.
 
-`<name>-sm.webp` is an 800 pixel copy for small screens. `bd-*` and `st-*` are details cut from the BorderLink board pictures.
+`<name>-sm.webp` is an 800 pixel copy for small screens. `bd-*` and `st-*` are details cut from the BorderLink board pictures, and `rail-night` is the lower part of `rail-room`, used at the top of the homepage in dark mode.

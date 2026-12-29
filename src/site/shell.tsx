@@ -31,10 +31,10 @@ function ProjectIndex({ path }: { path: string }) {
     </nav></aside>;
 }
 
-// the hero stripes turn down the edge of the index
-const Arc = () => <svg width="78" height="78" viewBox="0 0 78 78">{([['#0b1733', 0, 6], ['#1668e3', 6, 26], ['#8fc1ff', 26, 34], ['#ff6a3d', 34, 48]] as [string, number, number][]).map(([c, a, b]) => {
+// the homepage line turns down the edge of the index
+export const Arc = () => <svg className="arc" aria-hidden="true" width="78" height="78" viewBox="0 0 78 78">{([['s1', 0, 6], ['s2', 6, 26], ['s3', 26, 34], ['s4', 34, 48]] as [string, number, number][]).map(([c, a, b]) => {
     const o = 78 - a, i = 78 - b;
-    return <path key={c} fill={c} d={`M${a} 78A${o} ${o} 0 0 1 78 ${a}V${b}A${i} ${i} 0 0 0 ${b} 78Z`}/>;
+    return <path key={c} style={{ fill: `var(--${c})` }} d={`M${a} 78A${o} ${o} 0 0 1 78 ${a}V${b}A${i} ${i} 0 0 0 ${b} 78Z`}/>;
 })}</svg>;
 
 export function Header({ path }: { path: string }) {
@@ -56,7 +56,7 @@ export function Shell({ path, children }: { path: string; children: React.ReactN
         return () => removeEventListener('storage', f);
     }, []);
     return <LightboxProvider><a className="skip" href="#main">Skip to content</a><div className="pg"><div className={'fr' + (path === '/' ? ' hm' : '')}>
-        <ProjectIndex path={path}/><div className="rb2" aria-hidden="true"><Arc/><i/></div>
+        <ProjectIndex path={path}/><div className="rb2" aria-hidden="true"><i/></div>
         <div className="mn">{children}<Footer/></div>
     </div></div></LightboxProvider>;
 }
