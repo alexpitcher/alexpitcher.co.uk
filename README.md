@@ -1,83 +1,36 @@
-# AlexPitcher.co.uk
+# alexpitcher.co.uk
 
-Welcome to the repository for [AlexPitcher.co.uk](https://alexpitcher.co.uk), a personal website showcasing blog posts, projects, and contact information.
+Alex Pitcher's personal engineering portfolio: professional experience, selected projects, independent infrastructure research and engineering notes.
 
-## Status
+## Run locally
 
-[![Netlify Status](https://api.netlify.com/api/v1/badges/b2773d58-23cd-44bf-9214-28f5701183b7/deploy-status)](https://app.netlify.com/sites/alexpitcher/deploys)
+Node.js 22 LTS recommended.
 
-## Overview
-
-AlexPitcher.co.uk is a personal website designed to share blog posts, showcase projects, and provide contact information. The site is built using Next.js and Tailwind CSS, and is deployed on Netlify.
-
-## Key Features
-
-- **Blog**: A collection of blog posts on various topics.
-- **Projects**: A showcase of personal and professional projects.
-- **Contact**: A contact form to get in touch.
-- **Links**: Provides links to Plex, Overseerr, and the status page.
-
-## Blog
-
-The blog section contains a variety of posts on different topics. You can read the latest posts [here](https://alexpitcher.co.uk/blog).
-
-## Projects
-
-The projects section showcases personal and professional projects. You can view the projects [here](https://alexpitcher.co.uk/projects).
-
-## Contact
-
-If you would like to get in touch, please visit the [contact page](https://alexpitcher.co.uk/contact).
-
-## Local Development
-
-To set up the project locally, follow these steps:
-
-1. Clone the repository:
-
-```bash
-git clone https://github.com/alexpitcher/alexpitcher.co.uk.git
-cd alexpitcher.co.uk
-```
-
-2. Install dependencies:
-
-```bash
-npm install
-```
-
-3. Run the development server:
-
-```bash
+```sh
+npm ci
 npm run dev
 ```
 
-4. Open your browser and visit `http://localhost:3000` to see the site.
+Open http://localhost:3000. To build and check the site:
 
-## Deployment
+```sh
+npm run build
+npm start
+npm test
+```
 
-The site is deployed on Netlify. To deploy your own version, follow these steps:
+The test command builds and starts a local production server itself; it does not require a server already running.
 
-1. Fork the repository and clone it to your local machine.
-2. Make any necessary changes to the code.
-3. Push the changes to your forked repository.
-4. Connect your repository to Netlify and deploy the site.
+## Make changes
 
+- `src/portfolio/content.ts` — project descriptions, status, evidence, notes and lab layers. Add a unique slug for a new project or note; static routes are derived from this file.
+- `src/pages/[[...slug]].tsx` — homepage, navigation and page layouts.
+- `src/portfolio/visuals.tsx` — conceptual project graphics.
+- `src/css/portfolio.css` — responsive design system and diagrams.
+- `next.config.js` — redirects for old URLs.
 
-## Dependencies
+The old starter-template CMS content and placeholder pages are retired; they remain available through Git history. No CMS, model API, third-party font fetch or live infrastructure connection is required. Update maturity claims against each project's actual evidence. Never publish internal topology, credentials, customer information or live infrastructure control endpoints. Replace conceptual graphics with actual sanitised photographs or screenshots when available.
 
-This project uses the following dependencies:
+## Deploy
 
-- `@stackbit/cms-git`: For managing content with Stackbit.
-- `@stackbit/types`: For Stackbit type definitions.
-- `typescript`: For static type checking.
-- `eslint`: For code linting.
-- `prettier`: For code formatting.
-- `tailwindcss`: For styling.
-- `dayjs`: For date manipulation.
-- `markdown-to-jsx`: For rendering markdown content.
-- `react-syntax-highlighter`: For syntax highlighting in code blocks.
-
-## License
-
-This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
+The existing Netlify site builds with `npm run build`. Push a branch and review the deploy preview before merging to main. The Takeback subdomain is deployed separately; no domain or DNS changes are needed here.
