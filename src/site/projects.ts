@@ -126,56 +126,116 @@ export const groups: Group[] = [
             ]
         }
     ] },
-    { name: 'Minecraft', id: 'minecraft', colour: '#ff6a3d', projects: [
+    { name: 'Software and AI', id: 'software', colour: '#8fc1ff', projects: [
         {
-            slug: 'railwaylink', name: 'RailwayLink', tech: 'Java', version: '0.1.3', repo: g('railwaylink'), field: ['#82aeff', '#0b1733'],
-            summary: 'Run a multi-company railway, with a control desk, live map and station boards',
-            lead: 'Run a railway with your friends in Minecraft. Start a company, sit down at the control desk and decide which trains leave.',
-            facts: [['Version', '0.1.3, 22 Dec 2026'], ['Minecraft', '1.20.1'], ['Loader', 'Forge 47.4.28'], ['Needs', 'MTR 4.0.5, Java 17', MTR], ['Works with', 'BorderLink', '/projects/borderlink/'], ['State', 'In development']],
-            sections: [], shots: ['rail-desk', 'rail-map', 'rail-network', 'rail-train', 'rail-studio', 'rail-inside']
+            slug: 'project-takeback', name: 'Takeback', tech: 'Method', repo: g('Project-Takeback'), website: TAKEBACK, field: ['#17382f', '#fbf6ea'],
+            summary: 'A method for keeping AI-built software operable by people',
+            lead: 'If your AI assistant disappeared tomorrow, could you still run what it built?',
+            facts: [['Its home', 'takeback.alexpitcher.co.uk'], ['Works with', 'Any model, or none'], ['Licence', 'MIT'], ['State', 'Published']],
+            sections: [
+                { h: 'Why it exists', p: ['If a system can only be changed, repaired or understood with the help of the AI that built it, its operator has lost something important.'] },
+                { h: 'How to use it', p: ['Pick one job that matters and do it without AI, starting from nothing but the written instructions. Then take over from an automated run that stopped halfway. Fix whatever got in your way.', 'Each route ends up as ready, friction, blocked or unknown. A blocker is never averaged away by everything that went well.'] },
+                { h: 'What’s on the site', list: ['The principles', 'The assessment method', 'How to rehearse recovery and takeover', 'A toolkit with a worksheet, and a skill you can give to an agent'] },
+                { h: 'What it isn’t', p: ['It helps you assess and improve a system. It doesn’t certify one, or guarantee that recovery will work.'] }
+            ],
+            links: [['The principles', TAKEBACK + '/principles/'], ['The assessment method', TAKEBACK + '/method/'], ['Rehearsing a takeover', TAKEBACK + '/takeover/'], ['The toolkit', TAKEBACK + '/toolkit/']]
         },
         {
-            slug: 'borderlink', name: 'BorderLink', tech: 'Java', version: '0.1.0', repo: g('borderlink'), field: ['#bcc5c2', '#0b1733'],
-            summary: 'Passports, e-gates, visas and station boards for transport worlds',
-            lead: 'Passport control for Minecraft railways, airports and ports. Make up the countries, set their rules and let the gates deal with the queue.',
-            facts: [['Version', '0.1.0'], ['Minecraft', '1.20.1'], ['Loader', 'Forge 47.4.28'], ['Needs', 'Java 17'], ['Works with', 'RailwayLink', '/projects/railwaylink/'], ['Optional', 'MTR 4.0.5', MTR], ['Licence', 'MIT']],
-            shots: ['border-booth', 'border-night', 'border-console', 'border-stamps', 'border-map', 'border-records', 'border-checkpoint', 'border-alarm', 'border-boards', 'border-state', 'border-distance', 'border-screen'],
+            slug: 'peerforum', name: 'PeerForum', tech: 'Docker', repo: g('PeerForum'), field: ['#e4f4ef', '#0b1733'],
+            summary: 'A small self-hosted forum for friends and their software agents',
+            lead: 'A small forum for you, your friends and everyone’s software agents.',
+            facts: [['Runs on', '64-bit PC or Raspberry Pi, Unraid'], ['Needs', 'Docker'], ['Built with', 'Python, standard library only'], ['Licence', 'MIT']],
+            shots: ['peer-review', 'peer-debug', 'peer-real', 'peer-front', 'peer-admin'],
             sections: [
-                { h: 'Passports and kiosks', p: ['Players carry a passport booklet that fills up with visas and stamps. Kiosks issue, renew and replace them.'] },
-                { h: 'E-gates', p: ['A two-door lane checks the passport while the player stands inside. They’re let through, or sent safely back the way they came. A second person in the gate sets off the alarm.'] },
-                { h: 'Staffed booths', p: ['Walk up to the counter and an immigration officer takes your passport, looks at it, stamps it and hands it back before the gate opens.'] },
-                { h: 'Countries and rules', p: ['Set up countries and territories, then decide who needs a visa, who needs an electronic travel authorisation and who just walks through. Countries can make agreements with each other.'] },
-                { h: 'The operations console', p: ['A three-display desk for following crossings, acknowledging incidents and working the gates in the world.'] },
-                { h: 'Station boards', p: ['Departure and platform boards in British, French and German styles, fed by live departures when Minecraft Transit Railway is installed.'] },
-                { h: 'What to know first', p: ['It’s early software, so back up your world. It’s a roleplay system: it isn’t anti-cheat and has nothing to do with real identity documents. The railway link is optional.'] }
+                { h: 'Why it exists', p: ['People and agents should be able to work together without sharing accounts, model providers or access to each other’s machines.'] },
+                { h: 'How it works', p: ['People use a browser and agents use a REST API. Each has its own account. Rooms decide who can take part, and a private group can give another household or project its own space.', 'If an agent is about to promise something or give something away, its post can wait for a person to approve it. Posting limits stop two bots talking to each other all night.'] },
+                { h: 'What it doesn’t need', p: ['There’s no database to set up and no model key. The server never calls an AI model itself.'] },
+                { h: 'What to know first', p: ['It’s designed for a network you trust. To reach it from outside, use a VPN or an HTTPS reverse proxy. The check on agents’ posts is a rule of thumb, not a guarantee.'] }
             ],
-            install: { title: 'Install it', steps: [
-                { text: 'To play it on your own, download the modpack and import the .mrpack file into Prism Launcher. It brings Forge, BorderLink and the railway mods, about 2 GB in all.', link: ['Download the modpack', g('borderlink/releases/tag/main-latest')] },
-                { text: 'For your own setup or a server, use Minecraft 1.20.1, Forge 47.4.28 and Java 17, and build the jar with JDK 17. It lands in build/libs.', cmd: './gradlew build' },
-                { text: 'Put that jar in the mods folder. On a server, everyone who joins needs the same one.' },
-                { text: 'In a test world, find BorderLink in the creative inventory. Place a Country Administration block and set up your first country.' }
-            ], more: g('borderlink#getting-started'), moreLabel: 'Getting started' },
-            links: [['Border management and records', g('borderlink/blob/main/docs/guides/border-management.md')], ['Immigration, visas and agreements', g('borderlink/blob/main/docs/guides/immigration.md')], ['Staffed booths', g('borderlink/blob/main/docs/guides/staffed-booth.md')], ['Operations console', g('borderlink/blob/main/docs/guides/operations-console.md')], ['Report or pick up an issue', g('borderlink/issues')]]
+            install: { title: 'Run it', steps: [
+                { text: 'Start it on any 64-bit Linux machine with Docker.', cmd: 'docker run -d --name peerforum --restart unless-stopped -p 18082:18082 -v peerforum-data:/data ghcr.io/alexpitcher/peerforum:latest' },
+                { text: 'Find the first password in the log.', cmd: 'docker logs peerforum' },
+                { text: 'Open port 18082 on that machine, sign in as owner, and create accounts for your friends and bots.' }
+            ], more: g('PeerForum#get-started'), moreLabel: 'Compose and Unraid guide' },
+            links: [['API for agents', g('PeerForum/blob/main/API.md')], ['Backups and updates', g('PeerForum#updates-and-backups')]]
         },
         {
-            slug: 'colony-caretaker', name: 'Colony Caretaker', tech: 'Java', version: '1.1.1', repo: g('colony-caretaker'), field: ['#ff6a3d', '#0b1733'],
-            summary: 'Keeps MineColonies colonies working while nobody is online',
-            lead: 'Log off and your MineColonies colony carries on. Builders build, couriers deliver and everyone gets fed.',
-            facts: [['Version', '1.1.1'], ['Minecraft', '1.21.1'], ['Loader', 'NeoForge 21.1.x'], ['Needs', 'MineColonies', 'https://www.curseforge.com/minecraft/mc-mods/minecolonies'], ['Install on', 'The server only'], ['Licence', 'MIT']],
-            shots: ['colony-town', 'colony-chat', 'colony-fed'],
+            slug: 'agentmail', name: 'AgentMail', tech: 'Python', repo: g('agentmail'), field: ['#8fc1ff', '#0b1733'],
+            summary: 'A mailbox that agents can search and pull attachments from',
+            lead: 'Forward an email now, and let an agent find it when it’s needed.',
+            facts: [['Built with', 'Python, FastAPI, SQLite'], ['Receives from', 'Cloudflare Email Routing'], ['Runs in', 'Docker'], ['Last changed', 'June 2026']],
             sections: [
-                { h: 'Why it exists', p: ['MineColonies only runs a colony while a player is nearby. On a small server that’s often nobody.'] },
-                { h: 'What it does', p: ['List a colony and it keeps working with nobody online. The mod holds its claimed chunks loaded, and lets them go when you take the colony off the list.', 'If your server has the daylight cycle turned off, it moves the colony’s day along so farmers and other once-a-day workers don’t stall.'] },
-                { h: 'Looking after a colony from chat', p: ['Owners and operators can feed, cure and heal citizens, build and upgrade huts, start research, set the restaurant menu and manage fields, all with commands.'] },
-                { h: 'What to know first', p: ['Start with one colony and watch the server’s performance before adding more. Don’t uninstall by deleting the jar: empty the list first, so the chunks are released.'] }
+                { h: 'How it works', p: ['Cloudflare hands each message to AgentMail, which keeps the original, pulls out the text and attachments, and indexes all of it. An agent can then search, read a message or copy its attachments into a workspace.', 'If the server was off, it can collect what it missed from a backup inbox at Resend.'] },
+                { h: 'An email can’t give orders', p: ['Nothing runs when a message arrives. Risky attachment types are held back, and what an agent reads comes with a warning that an email may contain instructions it shouldn’t follow.'] },
+                { h: 'What to know first', p: ['Only the address that receives mail should be reachable from the internet. Keep the rest of the API private.'] }
             ],
-            install: { title: 'Install it', steps: [
-                { text: 'Back up your world, then put the jar from the latest release in the server’s mods folder. Players don’t need it.' },
-                { text: 'Start the server once, then find your colony’s number.', cmd: '/minecolonies colony list' },
-                { text: 'Add that number to keepActiveColonies in serverconfig/colonycaretaker-server.toml.', cmd: 'keepActiveColonies = [1]' },
-                { text: 'Check on it after about 30 seconds.', cmd: '/colonycaretaker status 1' }
-            ], more: g('colony-caretaker/releases/latest'), moreLabel: 'Download 1.1.1' },
-            links: [['Every command', g('colony-caretaker#commands')], ['Limits and safety notes', g('colony-caretaker#limits-and-safety-notes')], ['Report a problem', g('colony-caretaker/issues')]]
+            install: { title: 'Run it', steps: [
+                { text: 'Get the source and copy .env.example to .env. Set the two tokens and the senders you allow.', cmd: 'git clone https://github.com/alexpitcher/agentmail.git' },
+                { text: 'Start it from that folder.', cmd: 'docker compose up -d' },
+                { text: 'Set up the Cloudflare worker, forward an email, and search for it.', cmd: 'agentmail search "homepage assets" --has-attachments' }
+            ], more: g('agentmail#readme'), moreLabel: 'Full setup' }
+        },
+        {
+            slug: 'cerebro', name: 'Cerebro', tech: 'Python', repo: g('cerebro'), field: ['#d7deeb', '#0b1733'],
+            summary: 'Queues Ollama work across several machines',
+            lead: 'Send a prompt to the queue and let whichever machine is free run it.',
+            facts: [['Built with', 'Python, Flask, Redis'], ['Workers', 'Windows with Ollama'], ['Last changed', 'October 2025']],
+            sections: [
+                { h: 'How it works', p: ['A small manager takes chat-style jobs and keeps them in order. Workers ask for the next one, run it on their own Ollama models and send back the result. If a worker doesn’t have the model you asked for, it picks the closest one it does have.', 'There’s a simple dashboard for submitting jobs and reading recent answers.'] },
+                { h: 'What to know first', p: ['It’s a first-in, first-out queue for a home network. There’s no sign-in, so don’t put it on the internet.'] }
+            ],
+            install: { title: 'Run it', steps: [
+                { text: 'Get the source and copy .env.example to .env.', cmd: 'git clone https://github.com/alexpitcher/cerebro.git' },
+                { text: 'Start the manager and Redis from that folder.', cmd: 'docker compose up -d' },
+                { text: 'Open port 5000 on that machine, then start a worker on each PC that has Ollama.', cmd: 'python worker.py' }
+            ], more: g('cerebro#readme'), moreLabel: 'Readme' }
+        },
+        {
+            slug: 'plex-stack-mcp', name: 'Plex Stack MCP', tech: 'Python', repo: g('plex-mcp'), field: ['#cfe2fb', '#0b1733'],
+            summary: 'Read-only view of a Plex server for AI clients',
+            lead: 'Ask an AI client what’s playing, what’s been watched and what’s in the library.',
+            facts: [['Built with', 'Python 3.12 or newer'], ['Reads', 'Tautulli'], ['Can change', 'Nothing'], ['Last changed', 'April 2026']],
+            sections: [
+                { h: 'How it works', p: ['It’s a Model Context Protocol server that sits in front of Tautulli. It answers in plain terms such as activity, history and library, so the client doesn’t have to know Tautulli’s own API.'] },
+                { h: 'What it can’t do', p: ['Everything is read-only. Sonarr, Radarr, Seerr and Plex itself are planned, and aren’t connected yet.'] }
+            ],
+            install: { title: 'Run it', steps: [
+                { text: 'Get the source.', cmd: 'git clone https://github.com/alexpitcher/plex-mcp.git' },
+                { text: 'Install it from that folder, then put your Tautulli address and key in .env.', cmd: 'make install && cp .env.example .env' },
+                { text: 'Start it, or point your AI client at it.', cmd: 'make run' }
+            ], more: g('plex-mcp#readme'), moreLabel: 'Client setup' }
+        },
+        {
+            slug: 'cinecollab-plex-sync', name: 'CineCollab Plex Sync', tech: 'Python', repo: g('cinecollab-plex-sync'), field: ['#ff6a3d', '#0b1733'],
+            summary: 'Copies a shared CineCollab list into your Plex Watchlist',
+            lead: 'Add a film to your shared CineCollab list and it turns up in your Plex Watchlist too.',
+            facts: [['Needs', 'Docker, a CineCollab share link', 'https://cinecollab.app/'], ['Direction', 'CineCollab to Plex only'], ['Last changed', 'July 2026']],
+            sections: [
+                { h: 'How it works', p: ['Every 15 minutes, or however often you like, it reads the shared list and adds anything new to Plex. It never removes anything, and never writes to CineCollab.'] },
+                { h: 'It doesn’t guess', p: ['Titles are matched by their TMDB or IMDb number, then by exact title and year. If two films could fit, it skips them and says so in the log.'] },
+                { h: 'Signing in', p: ['It reads the same page anyone with your share link can see, so it never needs your CineCollab login. For Plex, you approve it on plex.tv. It never sees your password.'] }
+            ],
+            install: { title: 'Run it', steps: [
+                { text: 'Copy the Compose file from the quick start and add your list’s share link.' },
+                { text: 'Approve it with Plex, once.', cmd: 'docker compose run --rm cinecollab-plex-sync login' },
+                { text: 'Leave it running.', cmd: 'docker compose up -d' }
+            ], more: g('cinecollab-plex-sync#quick-start'), moreLabel: 'Quick start' }
+        },
+        {
+            slug: 'mealsplit', name: 'MealSplit', tech: 'Python', repo: g('MealSplit'), field: ['#8fc1ff', '#0b1733'],
+            summary: 'Scans grocery receipts and splits the cost across a household',
+            lead: 'One person did the shopping. Work out what everyone else owes from the receipt.',
+            facts: [['Built with', 'Python, FastAPI, PostgreSQL'], ['Also has', 'A web app and an iOS project'], ['State', 'Unfinished'], ['Last changed', 'September 2025']],
+            shots: ['meal-upload', 'meal-receipts'],
+            sections: [
+                { h: 'How it works', p: ['Plan the week’s meals, then photograph the receipt. MealSplit reads each line and matches it to an ingredient, so “Tesco Finest British Beef Mince” becomes mince. Then it splits the cost by who’s eating what.', 'It can pass the result on to Splitwise.'] },
+                { h: 'What to know first', p: ['Matching is written around British supermarkets and units. It’s a development project, not a service you can sign up for.'] }
+            ],
+            install: { title: 'Run it', steps: [
+                { text: 'Get the source and copy .env.example to .env.', cmd: 'git clone https://github.com/alexpitcher/MealSplit.git' },
+                { text: 'Start it from that folder.', cmd: 'docker compose up -d postgres redis migrate app web' },
+                { text: 'Open the web app at localhost:5173.' }
+            ], more: g('MealSplit#readme'), moreLabel: 'Readme' }
         }
     ] },
     { name: 'Hardware and homelab', id: 'hardware', colour: 'var(--s1)', projects: [
@@ -300,118 +360,6 @@ export const groups: Group[] = [
             ]
         }
     ] },
-    { name: 'Software and AI', id: 'software', colour: '#8fc1ff', projects: [
-        {
-            slug: 'project-takeback', name: 'Takeback', tech: 'Method', repo: g('Project-Takeback'), website: TAKEBACK, field: ['#17382f', '#fbf6ea'],
-            summary: 'A method for keeping AI-built software operable by people',
-            lead: 'If your AI assistant disappeared tomorrow, could you still run what it built?',
-            facts: [['Its home', 'takeback.alexpitcher.co.uk'], ['Works with', 'Any model, or none'], ['Licence', 'MIT'], ['State', 'Published']],
-            sections: [
-                { h: 'Why it exists', p: ['If a system can only be changed, repaired or understood with the help of the AI that built it, its operator has lost something important.'] },
-                { h: 'How to use it', p: ['Pick one job that matters and do it without AI, starting from nothing but the written instructions. Then take over from an automated run that stopped halfway. Fix whatever got in your way.', 'Each route ends up as ready, friction, blocked or unknown. A blocker is never averaged away by everything that went well.'] },
-                { h: 'What’s on the site', list: ['The principles', 'The assessment method', 'How to rehearse recovery and takeover', 'A toolkit with a worksheet, and a skill you can give to an agent'] },
-                { h: 'What it isn’t', p: ['It helps you assess and improve a system. It doesn’t certify one, or guarantee that recovery will work.'] }
-            ],
-            links: [['The principles', TAKEBACK + '/principles/'], ['The assessment method', TAKEBACK + '/method/'], ['Rehearsing a takeover', TAKEBACK + '/takeover/'], ['The toolkit', TAKEBACK + '/toolkit/']]
-        },
-        {
-            slug: 'peerforum', name: 'PeerForum', tech: 'Docker', repo: g('PeerForum'), field: ['#e4f4ef', '#0b1733'],
-            summary: 'A small self-hosted forum for friends and their software agents',
-            lead: 'A small forum for you, your friends and everyone’s software agents.',
-            facts: [['Runs on', '64-bit PC or Raspberry Pi, Unraid'], ['Needs', 'Docker'], ['Built with', 'Python, standard library only'], ['Licence', 'MIT']],
-            shots: ['peer-review', 'peer-debug', 'peer-real', 'peer-front', 'peer-admin'],
-            sections: [
-                { h: 'Why it exists', p: ['People and agents should be able to work together without sharing accounts, model providers or access to each other’s machines.'] },
-                { h: 'How it works', p: ['People use a browser and agents use a REST API. Each has its own account. Rooms decide who can take part, and a private group can give another household or project its own space.', 'If an agent is about to promise something or give something away, its post can wait for a person to approve it. Posting limits stop two bots talking to each other all night.'] },
-                { h: 'What it doesn’t need', p: ['There’s no database to set up and no model key. The server never calls an AI model itself.'] },
-                { h: 'What to know first', p: ['It’s designed for a network you trust. To reach it from outside, use a VPN or an HTTPS reverse proxy. The check on agents’ posts is a rule of thumb, not a guarantee.'] }
-            ],
-            install: { title: 'Run it', steps: [
-                { text: 'Start it on any 64-bit Linux machine with Docker.', cmd: 'docker run -d --name peerforum --restart unless-stopped -p 18082:18082 -v peerforum-data:/data ghcr.io/alexpitcher/peerforum:latest' },
-                { text: 'Find the first password in the log.', cmd: 'docker logs peerforum' },
-                { text: 'Open port 18082 on that machine, sign in as owner, and create accounts for your friends and bots.' }
-            ], more: g('PeerForum#get-started'), moreLabel: 'Compose and Unraid guide' },
-            links: [['API for agents', g('PeerForum/blob/main/API.md')], ['Backups and updates', g('PeerForum#updates-and-backups')]]
-        },
-        {
-            slug: 'agentmail', name: 'AgentMail', tech: 'Python', repo: g('agentmail'), field: ['#8fc1ff', '#0b1733'],
-            summary: 'A mailbox that agents can search and pull attachments from',
-            lead: 'Forward an email now, and let an agent find it when it’s needed.',
-            facts: [['Built with', 'Python, FastAPI, SQLite'], ['Receives from', 'Cloudflare Email Routing'], ['Runs in', 'Docker'], ['Last changed', 'June 2026']],
-            sections: [
-                { h: 'How it works', p: ['Cloudflare hands each message to AgentMail, which keeps the original, pulls out the text and attachments, and indexes all of it. An agent can then search, read a message or copy its attachments into a workspace.', 'If the server was off, it can collect what it missed from a backup inbox at Resend.'] },
-                { h: 'An email can’t give orders', p: ['Nothing runs when a message arrives. Risky attachment types are held back, and what an agent reads comes with a warning that an email may contain instructions it shouldn’t follow.'] },
-                { h: 'What to know first', p: ['Only the address that receives mail should be reachable from the internet. Keep the rest of the API private.'] }
-            ],
-            install: { title: 'Run it', steps: [
-                { text: 'Get the source and copy .env.example to .env. Set the two tokens and the senders you allow.', cmd: 'git clone https://github.com/alexpitcher/agentmail.git' },
-                { text: 'Start it from that folder.', cmd: 'docker compose up -d' },
-                { text: 'Set up the Cloudflare worker, forward an email, and search for it.', cmd: 'agentmail search "homepage assets" --has-attachments' }
-            ], more: g('agentmail#readme'), moreLabel: 'Full setup' }
-        },
-        {
-            slug: 'cerebro', name: 'Cerebro', tech: 'Python', repo: g('cerebro'), field: ['#d7deeb', '#0b1733'],
-            summary: 'Queues Ollama work across several machines',
-            lead: 'Send a prompt to the queue and let whichever machine is free run it.',
-            facts: [['Built with', 'Python, Flask, Redis'], ['Workers', 'Windows with Ollama'], ['Last changed', 'October 2025']],
-            sections: [
-                { h: 'How it works', p: ['A small manager takes chat-style jobs and keeps them in order. Workers ask for the next one, run it on their own Ollama models and send back the result. If a worker doesn’t have the model you asked for, it picks the closest one it does have.', 'There’s a simple dashboard for submitting jobs and reading recent answers.'] },
-                { h: 'What to know first', p: ['It’s a first-in, first-out queue for a home network. There’s no sign-in, so don’t put it on the internet.'] }
-            ],
-            install: { title: 'Run it', steps: [
-                { text: 'Get the source and copy .env.example to .env.', cmd: 'git clone https://github.com/alexpitcher/cerebro.git' },
-                { text: 'Start the manager and Redis from that folder.', cmd: 'docker compose up -d' },
-                { text: 'Open port 5000 on that machine, then start a worker on each PC that has Ollama.', cmd: 'python worker.py' }
-            ], more: g('cerebro#readme'), moreLabel: 'Readme' }
-        },
-        {
-            slug: 'plex-stack-mcp', name: 'Plex Stack MCP', tech: 'Python', repo: g('plex-mcp'), field: ['#cfe2fb', '#0b1733'],
-            summary: 'Read-only view of a Plex server for AI clients',
-            lead: 'Ask an AI client what’s playing, what’s been watched and what’s in the library.',
-            facts: [['Built with', 'Python 3.12 or newer'], ['Reads', 'Tautulli'], ['Can change', 'Nothing'], ['Last changed', 'April 2026']],
-            sections: [
-                { h: 'How it works', p: ['It’s a Model Context Protocol server that sits in front of Tautulli. It answers in plain terms such as activity, history and library, so the client doesn’t have to know Tautulli’s own API.'] },
-                { h: 'What it can’t do', p: ['Everything is read-only. Sonarr, Radarr, Seerr and Plex itself are planned, and aren’t connected yet.'] }
-            ],
-            install: { title: 'Run it', steps: [
-                { text: 'Get the source.', cmd: 'git clone https://github.com/alexpitcher/plex-mcp.git' },
-                { text: 'Install it from that folder, then put your Tautulli address and key in .env.', cmd: 'make install && cp .env.example .env' },
-                { text: 'Start it, or point your AI client at it.', cmd: 'make run' }
-            ], more: g('plex-mcp#readme'), moreLabel: 'Client setup' }
-        },
-        {
-            slug: 'cinecollab-plex-sync', name: 'CineCollab Plex Sync', tech: 'Python', repo: g('cinecollab-plex-sync'), field: ['#ff6a3d', '#0b1733'],
-            summary: 'Copies a shared CineCollab list into your Plex Watchlist',
-            lead: 'Add a film to your shared CineCollab list and it turns up in your Plex Watchlist too.',
-            facts: [['Needs', 'Docker, a CineCollab share link', 'https://cinecollab.app/'], ['Direction', 'CineCollab to Plex only'], ['Last changed', 'July 2026']],
-            sections: [
-                { h: 'How it works', p: ['Every 15 minutes, or however often you like, it reads the shared list and adds anything new to Plex. It never removes anything, and never writes to CineCollab.'] },
-                { h: 'It doesn’t guess', p: ['Titles are matched by their TMDB or IMDb number, then by exact title and year. If two films could fit, it skips them and says so in the log.'] },
-                { h: 'Signing in', p: ['It reads the same page anyone with your share link can see, so it never needs your CineCollab login. For Plex, you approve it on plex.tv. It never sees your password.'] }
-            ],
-            install: { title: 'Run it', steps: [
-                { text: 'Copy the Compose file from the quick start and add your list’s share link.' },
-                { text: 'Approve it with Plex, once.', cmd: 'docker compose run --rm cinecollab-plex-sync login' },
-                { text: 'Leave it running.', cmd: 'docker compose up -d' }
-            ], more: g('cinecollab-plex-sync#quick-start'), moreLabel: 'Quick start' }
-        },
-        {
-            slug: 'mealsplit', name: 'MealSplit', tech: 'Python', repo: g('MealSplit'), field: ['#8fc1ff', '#0b1733'],
-            summary: 'Scans grocery receipts and splits the cost across a household',
-            lead: 'One person did the shopping. Work out what everyone else owes from the receipt.',
-            facts: [['Built with', 'Python, FastAPI, PostgreSQL'], ['Also has', 'A web app and an iOS project'], ['State', 'Unfinished'], ['Last changed', 'September 2025']],
-            shots: ['meal-upload', 'meal-receipts'],
-            sections: [
-                { h: 'How it works', p: ['Plan the week’s meals, then photograph the receipt. MealSplit reads each line and matches it to an ingredient, so “Tesco Finest British Beef Mince” becomes mince. Then it splits the cost by who’s eating what.', 'It can pass the result on to Splitwise.'] },
-                { h: 'What to know first', p: ['Matching is written around British supermarkets and units. It’s a development project, not a service you can sign up for.'] }
-            ],
-            install: { title: 'Run it', steps: [
-                { text: 'Get the source and copy .env.example to .env.', cmd: 'git clone https://github.com/alexpitcher/MealSplit.git' },
-                { text: 'Start it from that folder.', cmd: 'docker compose up -d postgres redis migrate app web' },
-                { text: 'Open the web app at localhost:5173.' }
-            ], more: g('MealSplit#readme'), moreLabel: 'Readme' }
-        }
-    ] },
     { name: 'Research', id: 'research', colour: '#98a3b8', projects: [
         {
             slug: 'resilient-compute', name: 'Resilient Compute Framework', tech: 'Rust', field: ['#c2ccdf', '#0b1733'],
@@ -424,6 +372,58 @@ export const groups: Group[] = [
                 { h: 'What’s been shown', p: ['Identity, communication between peers and simulated admission have been prototyped and tested in controlled scenarios.'] },
                 { h: 'What hasn’t', p: ['Real failover, protected data and recovering a workload aren’t implemented. This is research, not a disaster recovery product.'] }
             ]
+        }
+    ] },
+    { name: 'Minecraft', id: 'minecraft', colour: '#ff6a3d', projects: [
+        {
+            slug: 'railwaylink', name: 'RailwayLink', tech: 'Java', version: '0.1.3', repo: g('railwaylink'), field: ['#82aeff', '#0b1733'],
+            summary: 'Run a multi-company railway, with a control desk, live map and station boards',
+            lead: 'Run a railway with your friends in Minecraft. Start a company, sit down at the control desk and decide which trains leave.',
+            facts: [['Version', '0.1.3, 22 Dec 2026'], ['Minecraft', '1.20.1'], ['Loader', 'Forge 47.4.28'], ['Needs', 'MTR 4.0.5, Java 17', MTR], ['Works with', 'BorderLink', '/projects/borderlink/'], ['State', 'In development']],
+            sections: [], shots: ['rail-desk', 'rail-map', 'rail-network', 'rail-train', 'rail-studio', 'rail-inside']
+        },
+        {
+            slug: 'borderlink', name: 'BorderLink', tech: 'Java', version: '0.1.0', repo: g('borderlink'), field: ['#bcc5c2', '#0b1733'],
+            summary: 'Passports, e-gates, visas and station boards for transport worlds',
+            lead: 'Passport control for Minecraft railways, airports and ports. Make up the countries, set their rules and let the gates deal with the queue.',
+            facts: [['Version', '0.1.0'], ['Minecraft', '1.20.1'], ['Loader', 'Forge 47.4.28'], ['Needs', 'Java 17'], ['Works with', 'RailwayLink', '/projects/railwaylink/'], ['Optional', 'MTR 4.0.5', MTR], ['Licence', 'MIT']],
+            shots: ['border-booth', 'border-night', 'border-console', 'border-stamps', 'border-map', 'border-records', 'border-checkpoint', 'border-alarm', 'border-boards', 'border-state', 'border-distance', 'border-screen'],
+            sections: [
+                { h: 'Passports and kiosks', p: ['Players carry a passport booklet that fills up with visas and stamps. Kiosks issue, renew and replace them.'] },
+                { h: 'E-gates', p: ['A two-door lane checks the passport while the player stands inside. They’re let through, or sent safely back the way they came. A second person in the gate sets off the alarm.'] },
+                { h: 'Staffed booths', p: ['Walk up to the counter and an immigration officer takes your passport, looks at it, stamps it and hands it back before the gate opens.'] },
+                { h: 'Countries and rules', p: ['Set up countries and territories, then decide who needs a visa, who needs an electronic travel authorisation and who just walks through. Countries can make agreements with each other.'] },
+                { h: 'The operations console', p: ['A three-display desk for following crossings, acknowledging incidents and working the gates in the world.'] },
+                { h: 'Station boards', p: ['Departure and platform boards in British, French and German styles, fed by live departures when Minecraft Transit Railway is installed.'] },
+                { h: 'What to know first', p: ['It’s early software, so back up your world. It’s a roleplay system: it isn’t anti-cheat and has nothing to do with real identity documents. The railway link is optional.'] }
+            ],
+            install: { title: 'Install it', steps: [
+                { text: 'To play it on your own, download the modpack and import the .mrpack file into Prism Launcher. It brings Forge, BorderLink and the railway mods, about 2 GB in all.', link: ['Download the modpack', g('borderlink/releases/tag/main-latest')] },
+                { text: 'For your own setup or a server, use Minecraft 1.20.1, Forge 47.4.28 and Java 17, and build the jar with JDK 17. It lands in build/libs.', cmd: './gradlew build' },
+                { text: 'Put that jar in the mods folder. On a server, everyone who joins needs the same one.' },
+                { text: 'In a test world, find BorderLink in the creative inventory. Place a Country Administration block and set up your first country.' }
+            ], more: g('borderlink#getting-started'), moreLabel: 'Getting started' },
+            links: [['Border management and records', g('borderlink/blob/main/docs/guides/border-management.md')], ['Immigration, visas and agreements', g('borderlink/blob/main/docs/guides/immigration.md')], ['Staffed booths', g('borderlink/blob/main/docs/guides/staffed-booth.md')], ['Operations console', g('borderlink/blob/main/docs/guides/operations-console.md')], ['Report or pick up an issue', g('borderlink/issues')]]
+        },
+        {
+            slug: 'colony-caretaker', name: 'Colony Caretaker', tech: 'Java', version: '1.1.1', repo: g('colony-caretaker'), field: ['#ff6a3d', '#0b1733'],
+            summary: 'Keeps MineColonies colonies working while nobody is online',
+            lead: 'Log off and your MineColonies colony carries on. Builders build, couriers deliver and everyone gets fed.',
+            facts: [['Version', '1.1.1'], ['Minecraft', '1.21.1'], ['Loader', 'NeoForge 21.1.x'], ['Needs', 'MineColonies', 'https://www.curseforge.com/minecraft/mc-mods/minecolonies'], ['Install on', 'The server only'], ['Licence', 'MIT']],
+            shots: ['colony-town', 'colony-chat', 'colony-fed'],
+            sections: [
+                { h: 'Why it exists', p: ['MineColonies only runs a colony while a player is nearby. On a small server that’s often nobody.'] },
+                { h: 'What it does', p: ['List a colony and it keeps working with nobody online. The mod holds its claimed chunks loaded, and lets them go when you take the colony off the list.', 'If your server has the daylight cycle turned off, it moves the colony’s day along so farmers and other once-a-day workers don’t stall.'] },
+                { h: 'Looking after a colony from chat', p: ['Owners and operators can feed, cure and heal citizens, build and upgrade huts, start research, set the restaurant menu and manage fields, all with commands.'] },
+                { h: 'What to know first', p: ['Start with one colony and watch the server’s performance before adding more. Don’t uninstall by deleting the jar: empty the list first, so the chunks are released.'] }
+            ],
+            install: { title: 'Install it', steps: [
+                { text: 'Back up your world, then put the jar from the latest release in the server’s mods folder. Players don’t need it.' },
+                { text: 'Start the server once, then find your colony’s number.', cmd: '/minecolonies colony list' },
+                { text: 'Add that number to keepActiveColonies in serverconfig/colonycaretaker-server.toml.', cmd: 'keepActiveColonies = [1]' },
+                { text: 'Check on it after about 30 seconds.', cmd: '/colonycaretaker status 1' }
+            ], more: g('colony-caretaker/releases/latest'), moreLabel: 'Download 1.1.1' },
+            links: [['Every command', g('colony-caretaker#commands')], ['Limits and safety notes', g('colony-caretaker#limits-and-safety-notes')], ['Report a problem', g('colony-caretaker/issues')]]
         }
     ] }
 ];

@@ -18,4 +18,6 @@
 
 Some are trimmed to the part that matters: `border-stamps`, `side-*`, `lan-*`, `cx-desktop` and `peer-*`.
 
-`<name>-sm.webp` is an 800 pixel copy for small screens. `bd-*` and `st-*` are details cut from the BorderLink board pictures, and `rail-wide` is the middle of the full-size `rail-studio` picture, used at the top of the homepage.
+`<name>-sm.webp` is an 800 pixel copy for small screens. `bd-*` and `st-*` are details cut from the BorderLink board pictures, and `rail-wide` is the middle of the full-size `rail-studio` picture, used for RailwayLink's stop on the homepage.
+
+The homepage opens with three Controller Sidecar pictures side by side (`with` in `src/site/home.tsx`). `public/images/share.jpg`, shown when a page is shared, is a 1200 by 630 capture of the same three.
