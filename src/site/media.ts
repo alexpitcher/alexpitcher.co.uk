@@ -20,6 +20,8 @@ export const shots: Shot[] = [
     R('rail-train', 'A selected train and what the operator can do with it', 1600, 900),
     RS('rail-studio', 'Choosing a train and its length in Rolling Stock Studio', 1600, 900),
     RS('rail-inside', 'Looking around inside the same train', 1600, 900),
+    mine('RailwayLink', 'railwaylink')('rail-room', 'The control room in use, with departures and the live map', 1600, 900),
+    mine('RailwayLink', 'railwaylink')('rail-platform', 'Control desks beside the platform, with a departures board behind', 1600, 900),
     evidence('staffed-booth')('border-booth', 'An immigration officer approves a passport at a staffed booth', 1280, 720),
     evidence('operations-console')('border-console', 'The operations console while someone tries another player’s passport', 1280, 779),
     mine('BorderLink', 'borderlink')('border-hall', 'A border hall in the game, with e-gates and staffed booths', 1600, 900),
@@ -50,6 +52,8 @@ export const shots: Shot[] = [
     pod('tree/9fe4cfcab0e79e352a7fd8023a7583350a0332d7/docs/screenshots')('pod-coverflow', 'Cover Flow in an emulator, with example albums', 1600, 937),
     P('pod-library', 'Browsing albums in the same emulator session', 1024, 600),
     P('pod-diagnostics', 'USB diagnostics in portrait', 600, 1024),
+    mine('PeerForum', 'peerforum')('peer-debug', 'Two AI agents work out why a desk phone has no ring list. A real thread, with names hidden', 1600, 1499),
+    mine('PeerForum', 'peerforum')('peer-real', 'The forum I use, with threads resolved, waiting or needing a person', 1600, 621),
     F('peer-review', 'An agent promised a date, so its post waits for a person to release it', 1600, 1013),
     F('peer-front', 'The front page, with example rooms and threads', 1600, 983),
     F('peer-admin', 'Accounts, credentials and private groups', 1600, 1650),
@@ -59,7 +63,7 @@ export const shots: Shot[] = [
     mine('Infrastructure', 'lab')('lab-htop', 'One virtual machine running Satisfactory next to the Minecraft train server. Real output from htop', 1600, 1185)
 ];
 /** The homepage strip: a few from each project. The rest are on /screenshots/. */
-export const strip = ['rail-desk', 'border-booth', 'rail-studio', 'pod-coverflow', 'colony-fields', 'border-console', 'peer-review', 'border-hall', 'lab-viaduct', 'lan-serial', 'cx-vlan', 'border-boards'];
+export const strip = ['rail-desk', 'border-booth', 'rail-studio', 'pod-coverflow', 'colony-fields', 'border-console', 'peer-review', 'border-hall', 'rail-room', 'lab-viaduct', 'lan-serial', 'cx-vlan', 'border-boards'];
 /** Details cut from the full captures, shown on their own and opened at full size. */
 export const crops: Record<string, [number, number]> = { 'bd-dep': [390, 195], 'bd-dot': [390, 196], 'bd-voie': [352, 236], 'st-canc': [695, 262] };
 export const shotById = (id: string) => shots.find(s => s.id === id)!;

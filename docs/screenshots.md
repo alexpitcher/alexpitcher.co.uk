@@ -14,7 +14,7 @@
 - Controller Sidecar at commit 137ec70, docs/images: a real UniFi controller with example devices.
 - LanAudit PR 3, CXEdit PR 4, PeerForum PR 2, MealSplit PR 2: captured in CI with example data.
 
-- `border-hall`, `side-doctor`, `lab-viaduct`, `lab-htop`: supplied by Alex, checked and redacted on 2026-12-29 before use. The two text ones are real captured output drawn in a terminal font.
+- `border-hall`, `side-doctor`, `lab-viaduct`, `lab-htop`, `rail-room`, `rail-platform`, `peer-debug`, `peer-real`: supplied by Alex, checked and redacted on 2026-12-29 before use. The two text ones are real captured output drawn in a terminal font.
 
 Some are trimmed to the part that matters: `border-stamps`, `side-*`, `lan-*`, `cx-desktop` and `peer-*`.
 
