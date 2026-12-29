@@ -27,6 +27,7 @@ That builds the site, starts it on a local port, and checks every page, image, i
 - `src/site/home.tsx` and `src/site/pages.tsx`: page layouts.
 - `src/site/shell.tsx`: the project sidebar, header and footer. Hiding the sidebar is remembered in the browser under `project-index`.
 - `src/css/site.css`: all styles.
+- `src/pages/sitemap.xml.ts` and `src/pages/feed.xml.ts`: the sitemap and the blog's RSS feed. Both fill themselves from the files above.
 - `next.config.js`: redirects from old addresses.
 
 No CMS, model API, third-party font request or live infrastructure connection is needed. The fonts, Gabarito and Instrument Sans, are in `src/fonts` under the SIL Open Font License.

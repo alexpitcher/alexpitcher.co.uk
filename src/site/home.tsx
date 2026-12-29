@@ -2,7 +2,7 @@ import React, { useRef, useState } from 'react';
 import Link from 'next/link';
 import { GH, TAKEBACK, allProjects, groups, primaryLink, Project } from './projects';
 import { EMAIL, layers, posts, recent } from './content';
-import { shots } from './media';
+import { shotById, shots, strip } from './media';
 import { A, Copy, Find, Next, Out, Pic, Prev, Shot, Tested } from './ui';
 import { Header, matches } from './shell';
 import { RackArt, SidecarDrawing } from './art';
@@ -21,7 +21,7 @@ function Strip() {
     const ref = useRef<HTMLDivElement>(null);
     const go = (d: number) => ref.current?.scrollBy({ left: d * ref.current.clientWidth * 0.8, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
     return <section className="sc" id="screenshots"><div className="w hd"><h2>Screenshots</h2><Link className="btn" href="/screenshots/">See all {shots.length}</Link><button type="button" className="btn rd" onClick={() => go(-1)} aria-label="Scroll back"><Prev/></button><button type="button" className="btn rd" onClick={() => go(1)} aria-label="Scroll forward"><Next/></button></div>
-        <div className="strip" ref={ref} tabIndex={0} role="group" aria-label="Screenshots">{shots.map(s => <figure key={s.id} className={s.w < s.h ? 'nar' : ''}><Shot id={s.id} sizes="560px"/><figcaption><b>{s.project}</b> {s.caption}</figcaption></figure>)}</div></section>;
+        <div className="strip" ref={ref} tabIndex={0} role="group" aria-label="Screenshots">{strip.map(shotById).map(s => <figure key={s.id} className={s.w < s.h ? 'nar' : ''}><Shot id={s.id} sizes="560px"/><figcaption><b>{s.project}</b> {s.caption}</figcaption></figure>)}</div></section>;
 }
 
 const Entry = ({ p }: { p: Project }) => <li><A href={primaryLink(p)} arrow={false}>{p.name}</A> <small>{[p.tech, p.version].filter(Boolean).join(', ')}</small>{p.shots && <small> <Pic/> {p.shots.length}</small>}<p>{p.summary}</p></li>;

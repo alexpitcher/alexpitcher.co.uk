@@ -1,7 +1,7 @@
 import React from 'react';
 import Head from 'next/head';
 import { allProjects } from '../site/projects';
-import { posts } from '../site/content';
+import { SITE, posts } from '../site/content';
 import { Home } from '../site/home';
 import { About, Blog, BlogPost, Contact, Lab, ProjectPage, Projects, RailwayPage, Screenshots, Services, Work } from '../site/pages';
 
@@ -9,7 +9,7 @@ type Entry = { title: string; description: string; render: (path: string) => Rea
 const routes: Record<string, Entry> = {
     '/': { title: 'Alex Pitcher', description: 'I work on enterprise networks, and make network tools, Minecraft railways and self-hosted software in my own time.', render: () => <Home/> },
     '/projects/': { title: 'Projects', description: `All ${allProjects.length} of Alex Pitcher’s own projects: network tools, Minecraft mods, homelab utilities and software for AI agents.`, render: path => <Projects path={path}/> },
-    '/screenshots/': { title: 'Screenshots', description: 'Real screenshots of RailwayLink, BorderLink and PodBahn.', render: path => <Screenshots path={path}/> },
+    '/screenshots/': { title: 'Screenshots', description: 'Real screenshots of the Minecraft mods, network tools and apps Alex Pitcher has made.', render: path => <Screenshots path={path}/> },
     '/lab/': { title: 'Infrastructure', description: 'The networking, compute, storage and automation I run at home, and how a change gets made.', render: path => <Lab path={path}/> },
     '/blog/': { title: 'Blog', description: 'Short pieces on networking, infrastructure and engineering practice.', render: path => <Blog path={path}/> },
     '/work/': { title: 'Work', description: 'Alex Pitcher is a Networking Systems Engineer at HPE Networking, UK and Ireland.', render: path => <Work path={path}/> },
@@ -23,12 +23,12 @@ for (const p of allProjects) routes['/projects/' + p.slug + '/'] = {
 };
 for (const p of posts) routes['/blog/' + p.slug + '/'] = { title: p.title, description: p.summary, type: 'article', render: path => <BlogPost p={p} path={path}/> };
 
-const SITE = 'https://alexpitcher.co.uk';
 export default function Page({ path }: { path: string }) {
     const r = routes[path];
     return <><Head>
         <title>{path === '/' ? r.title : r.title + ' | Alex Pitcher'}</title>
         <meta name="description" content={r.description}/><link rel="canonical" href={SITE + path}/>
+        <link rel="alternate" type="application/rss+xml" title="Alex Pitcher’s blog" href="/feed.xml"/>
         <meta property="og:site_name" content="Alex Pitcher"/><meta property="og:title" content={r.title}/><meta property="og:description" content={r.description}/><meta property="og:url" content={SITE + path}/><meta property="og:type" content={r.type || 'website'}/>
         <meta property="og:image" content={SITE + (r.image || '/images/share.jpg')}/><meta name="twitter:card" content="summary_large_image"/>
         {path === '/services/' && <meta name="robots" content="noindex,follow"/>}

@@ -13,7 +13,7 @@ const NAVY = '#0b1733';
 function Field({ path, field, title, lead, children, below, small }: { path: string; field: [string, string]; title: string; lead?: React.ReactNode; children?: React.ReactNode; below?: React.ReactNode; small?: boolean }) {
     return <div className={'sky' + (small ? ' sml' : '') + (field[1] !== NAVY ? ' dk' : '')} style={{ background: field[0], color: field[1] }}><Header path={path}/><div className="w hh"><div><h1>{title}</h1>{lead && <p className="lead">{lead}</p>}</div>{children && <div className="row">{children}</div>}</div>{below}</div>;
 }
-const Facts = ({ facts }: { facts: [string, string][] }) => <div className="facts"><dl className="w">{facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl></div>;
+const Facts = ({ facts }: { facts: Project['facts'] }) => <div className="facts"><dl className="w">{facts.map(([k, v, href]) => <div key={k}><dt>{k}</dt><dd>{href ? <A href={href} arrow={false}>{v}</A> : v}</dd></div>)}</dl></div>;
 
 function Around({ p }: { p: Project }) {
     const g = groupOf(p.slug), rest = g.projects.filter(x => x !== p);
@@ -23,14 +23,20 @@ function Around({ p }: { p: Project }) {
 
 export function ProjectPage({ p, path }: { p: Project; path: string }) {
     const [first, ...more] = p.shots || [];
+    // blog posts about this project, then its own links, then where to report a problem
+    const links: [string, string][] = [
+        ...posts.filter(x => x.related[1] === primaryLink(p)).map((x): [string, string] => ['Blog: ' + x.title, '/blog/' + x.slug + '/']),
+        ...(p.links || [])
+    ];
+    if (p.repo && !links.some(([, h]) => h.endsWith('/issues'))) links.push(['Report a problem', p.repo + '/issues']);
     return <><Field path={path} field={p.field!} title={p.name} lead={p.lead} below={first ? <div className="big inset w"><Shot id={first} eager sizes="(max-width: 1080px) 100vw, 1100px"/><p className="cap">{shotById(first).caption}</p></div> : <div className="flat"/>}>
             {p.website && <a className="btn pk" href={p.website}>Go to {p.name} <Out/></a>}
             {p.install && <a className="btn f" href="#install">{p.install.title}</a>}
             {p.repo && <a className="btn" href={p.repo}>GitHub <Out/></a>}
         </Field><Facts facts={p.facts}/>
         <main id="main">
-            <div className={'body w' + (p.tested || p.links || p.slug === 'controller-sidecar' ? '' : ' one')}><div className="secs">{p.sections.map(s => <section key={s.h}><h2>{s.h}</h2>{s.p?.map(t => <p key={t}>{t}</p>)}{s.list && <ul className="ticks">{s.list.map(t => <li key={t}>{t}</li>)}</ul>}</section>)}</div>
-                {(p.tested || p.links) && <aside>{p.slug === 'controller-sidecar' && <div className="draw"><SidecarDrawing/></div>}{p.tested && <Tested {...p.tested}/>}{p.links && <><h2>Read more</h2><ul className="ln">{p.links.map(([t, h]) => <li key={h}><A href={h}>{t}</A></li>)}</ul></>}</aside>}</div>
+            <div className={'body w' + (p.tested || links.length ? '' : ' one')}><div className="secs">{p.sections.map(s => <section key={s.h}><h2>{s.h}</h2>{s.p?.map(t => <p key={t}>{t}</p>)}{s.list && <ul className="ticks">{s.list.map(t => <li key={t}>{t}</li>)}</ul>}</section>)}</div>
+                {(p.tested || links.length > 0) && <aside>{p.slug === 'controller-sidecar' && <div className="draw"><SidecarDrawing/></div>}{p.tested && <Tested {...p.tested}/>}{links.length > 0 && <><h2>Read more</h2><ul className="ln">{links.map(([t, h]) => <li key={h}><A href={h}>{t}</A></li>)}</ul></>}</aside>}</div>
             {more.length > 0 && <section className="shots"><div className="w"><h2>Screenshots</h2><div className="gal">{more.map(id => { const s = shotById(id); return <figure key={id} className={s.w < s.h ? 'tall' : ''}><Shot id={id} sizes="(max-width: 760px) 100vw, 45vw"/><figcaption>{s.caption}</figcaption></figure>; })}</div></div></section>}
             {p.install && <section className="inst" id="install"><div className="w g"><div><h2>{p.install.title}</h2><Steps steps={p.install.steps}/></div><div className="side"><h3>Need the detail?</h3><p>The repository has every setting, the known limits and somewhere to report a problem.</p><div className="row"><a className="btn" href={p.install.more}>{p.install.moreLabel} <Out/></a></div></div></div></section>}
             <Around p={p}/>
@@ -38,16 +44,18 @@ export function ProjectPage({ p, path }: { p: Project; path: string }) {
 }
 
 export function RailwayPage({ p, path }: { p: Project; path: string }) {
-    const [companies, live, desk, ...plus] = rail.features;
+    const [companies, live, desk, boards, studio, interchanges] = rail.features;
     return <><Field path={path} field={p.field!} title="RailwayLink" lead={p.lead} below={<div className="big"><Shot id="rail-desk" eager sizes="100vw"/></div>}><a className="btn f" href="#install">Install it</a><a className="btn" href={p.repo}>GitHub <Out/></a></Field><Facts facts={p.facts}/>
         <main id="main">
             <section className="what w"><div className="wr"><Shot id="rail-map"/><div>{[desk, live].map(([t, d]) => <React.Fragment key={t}><h2>{t}</h2><p>{d}</p></React.Fragment>)}</div></div>
                 <div className="wr x"><div><h2>{companies[0]}</h2><p>{companies[1]}</p><p className="gap">The administration screen draws every company’s stations, depots and routes over the terrain.</p></div><Shot id="rail-network"/></div>
-                <div className="plus">{plus.map(([t, d]) => <div key={t}><h3>{t}</h3><p>{d}</p></div>)}</div></section>
+                <div className="wr"><Shot id="rail-studio"/><div><h2>{studio[0]}</h2><p>{studio[1]}</p></div></div>
+                <div className="plus two">{[boards, interchanges].map(([t, d]) => <div key={t}><h3>{t}</h3><p>{d}</p></div>)}</div></section>
             <section className="dec"><div className="w"><h2>Decisions that shaped it</h2><div className="g">{rail.decisions.map(d => <div key={d.title}><h3>{d.title}</h3><p>{d.text}</p><a href={d.href}>{d.label} notes&nbsp;<Out/></a></div>)}</div></div></section>
             <section className="perm w"><h2>Who can do what</h2><p>Every action is checked on the server and written to an audit trail, including the ones that get refused. An agreement is a permission one company grants another, and can take back.</p><div className="scroll" tabIndex={0} role="group" aria-label="Permissions table"><table><thead><tr><th scope="col">Action</th>{rail.roles.map(r => <th scope="col" key={r}>{r}</th>)}</tr></thead><tbody>{rail.permissions.map(([a, v]) => <tr key={a}><th scope="row">{a}</th>{v.map((x, i) => <td key={i} className={x === 'No' ? 'no' : x === 'Yes' ? 'yes' : ''}>{x}</td>)}</tr>)}</tbody></table></div></section>
-            <section className="inst" id="install"><div className="w g"><div><h2>Install it</h2><Steps steps={rail.steps}/></div><div className="side"><h3>Before you start</h3><p>Back up your world. This is early software, and there’s no web portal or ticketing yet.</p><h3>What gets tested</h3><p>Unit tests and in-world tests on real railway data run on every change. The screens are also photographed in a real Minecraft client.</p><h3>Found a problem?</h3><p>Each build logs the exact commit it came from. Include that line and your latest.log.</p><div className="row"><a className="btn" href={GH + '/railwaylink/issues'}>Report or pick up an issue <Out/></a></div><p className="gap">Built for <a href="https://github.com/DistrictOfJoban">Minecraft Transit Railway</a>, and adapts parts of <a href="https://github.com/DistrictOfJoban/TransitManager">TransitManager</a>.</p></div></div></section>
-            <section className="nx"><div className="t"><h2>Next stop, passport control</h2><p>BorderLink adds countries, visas and e-gates to the same world.</p><Link className="btn f" href="/projects/borderlink/">See BorderLink</Link></div><img src="/media/border-checkpoint.webp" alt="A BorderLink passport checkpoint" width={1280} height={720} loading="lazy"/></section>
+            <section className="shots"><div className="w"><h2>More screenshots</h2><div className="gal">{['rail-train', 'rail-inside'].map(id => <figure key={id}><Shot id={id} sizes="(max-width: 760px) 100vw, 45vw"/><figcaption>{shotById(id).caption}</figcaption></figure>)}</div></div></section>
+            <section className="inst" id="install"><div className="w g"><div><h2>Install it</h2><Steps steps={rail.steps}/></div><div className="side"><h3>Before you start</h3><p>Back up your world. This is early software, and there’s no web portal or ticketing yet. For now its licence is All Rights Reserved.</p><h3>Read more</h3><ul className="ln">{rail.docs.map(([t, h]) => <li key={h}><A href={h}>{t}</A></li>)}</ul><h3>What gets tested</h3><p>Unit tests and in-world tests on real railway data run on every change. The screens are also photographed in a real Minecraft client.</p><h3>Found a problem?</h3><p>Each build logs the exact commit it came from. Include that line and your latest.log. <a href={GH + '/railwaylink/blob/main/docs/reporting-a-problem.md'}>What to send&nbsp;<Out/></a></p><div className="row"><a className="btn" href={GH + '/railwaylink/issues'}>Report or pick up an issue <Out/></a></div><p className="gap">Built for <a href="https://github.com/Minecraft-Transit-Railway/Minecraft-Transit-Railway">Minecraft Transit Railway</a>, and adapts parts of <a href="https://github.com/DistrictOfJoban/TransitManager">TransitManager</a>.</p></div></div></section>
+            <section className="nx"><div className="t"><h2>Next stop, passport control</h2><p>BorderLink adds countries, visas, e-gates and staffed booths to the same world.</p><Link className="btn f" href="/projects/borderlink/">See BorderLink</Link></div><img src="/media/border-booth.webp" alt="A BorderLink officer approving a passport" width={1280} height={720} loading="lazy"/></section>
         </main></>;
 }
 
@@ -61,9 +69,9 @@ export function Projects({ path }: { path: string }) {
 
 export function Screenshots({ path }: { path: string }) {
     const names = [...new Set(shots.map(s => s.project))];
-    return <><Field small path={path} field={[NAVY, '#fff']} title="Screenshots" lead="Real captures, not mock-ups. Each one links to the public change it came from."/>
+    return <><Field small path={path} field={[NAVY, '#fff']} title="Screenshots" lead="Real captures, not mock-ups. Where the data is an example, the caption says so. Each one links to where it came from."/>
         <main id="main" className="wallp">{names.map(n => { const list = shots.filter(s => s.project === n); return <section className="w" key={n}><div className="hd"><h2>{n}</h2><Link className="btn" href={'/projects/' + list[0].slug + '/'}>About {n}</Link></div><div className="gal">{list.map(s => <figure key={s.id} id={s.id} className={s.w < s.h ? 'tall' : ''}><Shot id={s.id} sizes="(max-width: 760px) 100vw, 45vw"/><figcaption>{s.caption}. <a href={s.source}>Source&nbsp;<Out/></a></figcaption></figure>)}</div></section>; })}
-            <p className="w note">The other projects don’t have proper pictures yet, so there are none here.</p></main></>;
+            <p className="w note">The other projects don’t have pictures yet.</p></main></>;
 }
 
 export function Lab({ path }: { path: string }) {

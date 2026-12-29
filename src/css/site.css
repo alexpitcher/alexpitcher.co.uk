@@ -183,3 +183,14 @@ html[data-index=off] .hm .hero .band{left:0!important;width:100%}
 .blog{padding-top:40px}.blog article h2{font-size:30px}.blog article{padding-bottom:28px}.post{gap:40px;padding-top:36px;padding-bottom:50px}.post .txt{font-size:18px}.post .txt h2{font-size:27px}.post .sum{font-size:21px}
 .cv{padding-top:6px;padding-bottom:44px}.cv section{grid-template-columns:1fr;padding:26px 0}.cv h2{font-size:26px}.blog .n p{display:block}.wallp .hd{flex-wrap:wrap;gap:12px}
 }
+
+/* links inside facts and steps, and the wider picture sets */
+.facts dd a{color:inherit;text-underline-offset:4px}
+.inst .get{grid-column:2}.inst .get a,.inst .side .ln a{color:#fff;font-weight:700}.inst .side .ln{margin-bottom:24px}
+.plus.two{grid-template-columns:repeat(2,1fr)}
+.pics.n3{grid-template-columns:repeat(3,1fr);gap:28px}.pics .shot img{object-position:50% 0}
+@container mn (max-width:900px){.pics.n3{grid-template-columns:1fr 1fr}}
+@container mn (max-width:760px){.plus.two,.pics.n3{grid-template-columns:minmax(0,1fr)}}
+.inst .side .ln li{display:block;padding:5px 0}.inst .side .ln li:before{content:none}
+.pics .shot img,.gal .shot img{box-shadow:0 0 0 1px rgba(11,23,51,.14)}
+.mn .ft p{max-width:22em}

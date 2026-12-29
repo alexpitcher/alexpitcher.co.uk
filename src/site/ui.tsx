@@ -1,6 +1,7 @@
 import React, { createContext, useContext, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { shots, shotById, crops, src } from './media';
+import type { Step } from './projects';
 
 const icon = (d: React.ReactNode, size = 18) => <svg className="ic" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{d}</svg>;
 export const Out = () => icon(<><path d="M7 17 17 7"/><path d="M9 7h8v8"/></>, 16);
@@ -58,4 +59,4 @@ export function Shot({ id, crop, eager, sizes = '(max-width: 760px) 100vw, 60vw'
 
 export const Tested = ({ caption, rows }: { caption: string; rows: [string, string, boolean][] }) => <table className="tst"><caption>{caption}</caption><tbody>{rows.map(([a, b, ok]) => <tr key={a}><th scope="row">{a}</th><td className={ok ? 'ok' : 'un'}>{b}</td></tr>)}</tbody></table>;
 
-export const Steps = ({ steps }: { steps: { text: string; cmd?: string }[] }) => <ol>{steps.map(s => <li key={s.text}><p>{s.text}</p>{s.cmd && <div className="cmd"><code>{s.cmd}</code><Copy text={s.cmd}/></div>}</li>)}</ol>;
+export const Steps = ({ steps }: { steps: Step[] }) => <ol>{steps.map(s => <li key={s.text}><p>{s.text}</p>{s.cmd && <div className="cmd"><code>{s.cmd}</code><Copy text={s.cmd}/></div>}{s.link && <p className="get"><A href={s.link[1]}>{s.link[0]}</A></p>}</li>)}</ol>;

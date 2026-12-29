@@ -1,9 +1,10 @@
 export const GH = 'https://github.com/alexpitcher';
 export const TAKEBACK = 'https://takeback.alexpitcher.co.uk';
+const MTR = 'https://modrinth.com/mod/minecraft-transit-railway';
 const g = (repo: string) => GH + '/' + repo;
 
 export type Section = { h: string; p?: string[]; list?: string[] };
-export type Step = { text: string; cmd?: string };
+export type Step = { text: string; cmd?: string; link?: [string, string] };
 export type TestTable = { caption: string; rows: [string, string, boolean][] };
 export type Project = {
     slug: string;
@@ -18,7 +19,8 @@ export type Project = {
     /** Header colour and text colour. */
     field?: [string, string];
     lead: string;
-    facts: [string, string][];
+    /** Label, value, and where the value links to if it's another project. */
+    facts: [string, string, string?][];
     sections: Section[];
     tested?: TestTable;
     install?: { title: string; steps: Step[]; more: string; moreLabel: string };
@@ -35,6 +37,7 @@ export const groups: Group[] = [
             summary: 'Shows Aruba CX switches and Juniper Mist access points in UniFi as adopted devices',
             lead: 'See an Aruba CX switch and Juniper Mist access points in your UniFi controller, next to everything else you run.',
             facts: [['Version', '0.3.0'], ['Runs on', 'Linux with Docker, amd64 or arm64'], ['Checked with', 'UniFi Network 11.1.61'], ['Licence', 'MIT'], ['State', 'Experimental']],
+            shots: ['side-topology', 'side-switch', 'side-ap'],
             sections: [
                 { h: 'Why it exists', p: ['Networks rarely come from one manufacturer. A single view of all of it is useful, even when the equipment underneath speaks very different management protocols.'] },
                 { h: 'How it works', p: ['One small container reads each device through its vendor’s own API, then speaks UniFi’s inform protocol to your controller as a virtual switch and access point. You get the real ports, PoE, radios and clients.', 'Nothing is flashed or installed on the devices, and no user traffic passes through the container.'] },
@@ -48,13 +51,14 @@ export const groups: Group[] = [
                 { text: 'Add the fingerprint, start it again, and adopt the pending devices in UniFi.' },
                 { text: 'Ask it to check itself. Each failure names its fix.', cmd: 'sudo docker compose exec controller-sidecar /usr/local/bin/controller-sidecar doctor' }
             ], more: g('controller-sidecar#quick-start'), moreLabel: 'Full quick start' },
-            links: [['Supported models', g('controller-sidecar/blob/main/docs/24-support-matrix.md')], ['Evidence log', g('controller-sidecar/blob/main/docs/11-evidence-log.md')], ['Releases', g('controller-sidecar/releases')]]
+            links: [['Supported models', g('controller-sidecar/blob/main/docs/24-support-matrix.md')], ['Evidence log', g('controller-sidecar/blob/main/docs/11-evidence-log.md')], ['Releases', g('controller-sidecar/releases')], ['Report a problem', g('controller-sidecar/issues')]]
         },
         {
             slug: 'lanaudit', name: 'LanAudit', tech: 'Go', repo: g('LanAudit'), field: ['#cfe2fb', '#0b1733'],
             summary: 'Terminal network diagnostics: link, DNS, VLANs, LLDP and a serial console',
             lead: 'Plug into an unknown port and find out what it is, from one terminal app.',
             facts: [['Built with', 'Go 1.22 or newer'], ['Best on', 'macOS'], ['State', 'Source available'], ['Last changed', 'February 2026']],
+            shots: ['lan-serial', 'lan-diagnostics', 'lan-lldp', 'lan-picker'],
             sections: [
                 { h: 'Why it exists', p: ['Troubleshooting a connection often means hopping between unrelated tools just to establish what’s happening.'] },
                 { h: 'What it does', list: ['Checks the link, the gateway, DNS and HTTPS, then suggests what to look at next', 'Finds neighbours over LLDP', 'Creates a temporary VLAN interface, tests DHCP on it and cleans up afterwards (macOS)', 'Opens a serial console, works out the baud rate and recognises the device', 'Scans the gateway, runs a speed test, and saves a snapshot of the network as JSON'] },
@@ -71,6 +75,7 @@ export const groups: Group[] = [
             summary: 'Phone-first dashboard for Aruba AOS-CX switches',
             lead: 'Check a switch, change a VLAN or edit an interface from your phone.',
             facts: [['Built with', 'Python 3.10 or newer, Flask'], ['Works with', 'Aruba AOS-CX, REST API on'], ['State', 'Source available'], ['Last changed', 'September 2025']],
+            shots: ['cx-desktop', 'cx-vlan', 'cx-interface'],
             sections: [
                 { h: 'Why it exists', p: ['Routine switch jobs should be easy to look at and do without an oversized desktop interface.'] },
                 { h: 'How it works', p: ['A small Flask app talks to the switch’s REST API and shows its status, interfaces and VLANs in a layout made for a phone. There’s a plain desktop view too.'] },
@@ -96,7 +101,8 @@ export const groups: Group[] = [
                 { text: 'Get the source, copy .env.example to .env, and add your router and API key.', cmd: 'git clone https://github.com/alexpitcher/cme-tools-api.git' },
                 { text: 'Start it from that folder.', cmd: 'docker compose up -d' },
                 { text: 'Check that it’s up.', cmd: 'curl http://localhost:8000/health' }
-            ], more: g('cme-tools-api#readme'), moreLabel: 'API reference' }
+            ], more: g('cme-tools-api#readme'), moreLabel: 'API reference' },
+            links: [['CME Automation: run it from Discord', g('cme-automation')]]
         },
         {
             slug: 'netbox-cli', name: 'NetBox CLI', tech: 'Python', repo: g('netbox-cli'), field: ['#d7deeb', '#0b1733'],
@@ -109,10 +115,10 @@ export const groups: Group[] = [
             ]
         },
         {
-            slug: 'policy-gateway', name: 'Infrastructure Policy Gateway', tech: 'Not published', field: ['#0b1733', '#fff'],
+            slug: 'policy-gateway', name: 'Infrastructure Policy Gateway', tech: 'Python', field: ['#0b1733', '#fff'],
             summary: 'Explicit read and write rules between AI clients and network management tools',
             lead: 'An AI client shouldn’t need unchecked access to a network’s management tools to be useful.',
-            facts: [['State', 'Working, partly tested live'], ['Source', 'Not published'], ['Speaks', 'Model Context Protocol']],
+            facts: [['State', 'Working, partly tested live'], ['Built with', 'Python 3.12 or newer'], ['Speaks', 'Model Context Protocol']],
             sections: [
                 { h: 'Why it exists', p: ['An agent should not need unchecked access to vendor management APIs in order to help operate a network.'] },
                 { h: 'How it works', p: ['A gateway sits between outside AI clients and the management tools. It applies explicit rules to each tool and its arguments, keeps read and write permissions separate, validates changes and records how each operation went.', 'Credentials stay on the infrastructure side. The client never holds them.'] },
@@ -125,15 +131,15 @@ export const groups: Group[] = [
             slug: 'railwaylink', name: 'RailwayLink', tech: 'Java', version: '0.1.3', repo: g('railwaylink'), field: ['#82aeff', '#0b1733'],
             summary: 'Run a multi-company railway, with a control desk, live map and station boards',
             lead: 'Run a railway with your friends in Minecraft. Start a company, sit down at the control desk and decide which trains leave.',
-            facts: [['Version', '0.1.3, 22 Dec 2026'], ['Minecraft', '1.20.1'], ['Loader', 'Forge 47.4.28'], ['Needs', 'MTR 4.0.5, Java 17'], ['Works with', 'BorderLink'], ['State', 'In development']],
-            sections: [], shots: ['rail-desk', 'rail-map', 'rail-network', 'rail-train']
+            facts: [['Version', '0.1.3, 22 Dec 2026'], ['Minecraft', '1.20.1'], ['Loader', 'Forge 47.4.28'], ['Needs', 'MTR 4.0.5, Java 17', MTR], ['Works with', 'BorderLink', '/projects/borderlink/'], ['State', 'In development']],
+            sections: [], shots: ['rail-desk', 'rail-map', 'rail-network', 'rail-train', 'rail-studio', 'rail-inside']
         },
         {
             slug: 'borderlink', name: 'BorderLink', tech: 'Java', version: '0.1.0', repo: g('borderlink'), field: ['#bcc5c2', '#0b1733'],
             summary: 'Passports, e-gates, visas and station boards for transport worlds',
             lead: 'Passport control for Minecraft railways, airports and ports. Make up the countries, set their rules and let the gates deal with the queue.',
-            facts: [['Version', '0.1.0'], ['Minecraft', '1.20.1'], ['Loader', 'Forge 47.4.28'], ['Needs', 'Java 17'], ['Works with', 'MTR 4.0.5, RailwayLink'], ['Licence', 'MIT']],
-            shots: ['border-checkpoint', 'border-alarm', 'border-boards', 'border-state', 'border-distance', 'border-screen'],
+            facts: [['Version', '0.1.0'], ['Minecraft', '1.20.1'], ['Loader', 'Forge 47.4.28'], ['Needs', 'Java 17'], ['Works with', 'RailwayLink', '/projects/railwaylink/'], ['Optional', 'MTR 4.0.5', MTR], ['Licence', 'MIT']],
+            shots: ['border-booth', 'border-console', 'border-stamps', 'border-map', 'border-records', 'border-checkpoint', 'border-alarm', 'border-boards', 'border-state', 'border-distance', 'border-screen'],
             sections: [
                 { h: 'Passports and kiosks', p: ['Players carry a passport booklet that fills up with visas and stamps. Kiosks issue, renew and replace them.'] },
                 { h: 'E-gates', p: ['A two-door lane checks the passport while the player stands inside. They’re let through, or sent safely back the way they came. A second person in the gate sets off the alarm.'] },
@@ -144,18 +150,19 @@ export const groups: Group[] = [
                 { h: 'What to know first', p: ['It’s early software, so back up your world. It’s a roleplay system: it isn’t anti-cheat and has nothing to do with real identity documents. The railway link is optional.'] }
             ],
             install: { title: 'Install it', steps: [
-                { text: 'Set up Minecraft 1.20.1 with Forge 47.4.28 and Java 17.' },
-                { text: 'Build the mod with JDK 17. The jar lands in build/libs.', cmd: './gradlew build' },
-                { text: 'Put the jar in your mods folder. On a server, everyone who joins needs the same one.' },
+                { text: 'To play it on your own, download the modpack and import the .mrpack file into Prism Launcher. It brings Forge, BorderLink and the railway mods, about 2 GB in all.', link: ['Download the modpack', g('borderlink/releases/tag/main-latest')] },
+                { text: 'For your own setup or a server, use Minecraft 1.20.1, Forge 47.4.28 and Java 17, and build the jar with JDK 17. It lands in build/libs.', cmd: './gradlew build' },
+                { text: 'Put that jar in the mods folder. On a server, everyone who joins needs the same one.' },
                 { text: 'In a test world, find BorderLink in the creative inventory. Place a Country Administration block and set up your first country.' }
             ], more: g('borderlink#getting-started'), moreLabel: 'Getting started' },
-            links: [['Immigration, visas and agreements', g('borderlink/blob/main/docs/guides/immigration.md')], ['Staffed booths', g('borderlink/blob/main/docs/guides/staffed-booth.md')], ['Operations console', g('borderlink/blob/main/docs/guides/operations-console.md')], ['Report or pick up an issue', g('borderlink/issues')]]
+            links: [['Border management and records', g('borderlink/blob/main/docs/guides/border-management.md')], ['Immigration, visas and agreements', g('borderlink/blob/main/docs/guides/immigration.md')], ['Staffed booths', g('borderlink/blob/main/docs/guides/staffed-booth.md')], ['Operations console', g('borderlink/blob/main/docs/guides/operations-console.md')], ['Report or pick up an issue', g('borderlink/issues')]]
         },
         {
             slug: 'colony-caretaker', name: 'Colony Caretaker', tech: 'Java', version: '1.1.1', repo: g('colony-caretaker'), field: ['#ff6a3d', '#0b1733'],
             summary: 'Keeps MineColonies colonies working while nobody is online',
             lead: 'Log off and your MineColonies colony carries on. Builders build, couriers deliver and everyone gets fed.',
-            facts: [['Version', '1.1.1'], ['Minecraft', '1.21.1'], ['Loader', 'NeoForge 21.1.x'], ['Install on', 'The server only'], ['Licence', 'MIT']],
+            facts: [['Version', '1.1.1'], ['Minecraft', '1.21.1'], ['Loader', 'NeoForge 21.1.x'], ['Needs', 'MineColonies', 'https://www.curseforge.com/minecraft/mc-mods/minecolonies'], ['Install on', 'The server only'], ['Licence', 'MIT']],
+            shots: ['colony-fields', 'colony-street', 'colony-status'],
             sections: [
                 { h: 'Why it exists', p: ['MineColonies only runs a colony while a player is nearby. On a small server that’s often nobody.'] },
                 { h: 'What it does', p: ['List a colony and it keeps working with nobody online. The mod holds its claimed chunks loaded, and lets them go when you take the colony off the list.', 'If your server has the daylight cycle turned off, it moves the colony’s day along so farmers and other once-a-day workers don’t stall.'] },
@@ -177,7 +184,7 @@ export const groups: Group[] = [
             summary: 'Puts an old iPod on an Android car screen, using its own accessory protocol',
             lead: 'Plug an old iPod into an Android car stereo and use it as an iPod, with its own library, controls and Cover Flow.',
             facts: [['Built for', 'Android 8.0 or newer'], ['First target', 'iPod Classic, 1024 × 600 screen'], ['State', 'Experimental'], ['Real iPod playback', 'Not confirmed']],
-            shots: ['pod-player', 'pod-library', 'pod-diagnostics'],
+            shots: ['pod-player', 'pod-coverflow', 'pod-library', 'pod-diagnostics'],
             sections: [
                 { h: 'Why it exists', p: ['An old iPod is still a very good music player. Modern car stereos have forgotten how to talk to one.'] },
                 { h: 'How it works', p: ['PodBahn speaks the protocol that iPod docks and car kits used. The iPod stays in charge of playback, and the app never treats it as a disk full of music files.'] },
@@ -202,23 +209,31 @@ export const groups: Group[] = [
                 { h: 'What works', list: ['Connecting with a shared key', 'Text labels on the physical keys', 'Sending each key press back to the client that owns the button'] },
                 { h: 'What doesn’t yet', p: ['One client at a time, text labels only, and no encryption, so keep it on a network you trust. Several clients, icons and pages of buttons are planned.'] }
             ],
-            install: { title: 'Run the host', steps: [
+            install: { title: 'Run it', steps: [
                 { text: 'Close Elgato’s own software, which holds on to the device.' },
                 { text: 'In PowerShell, choose a shared key.', cmd: '$env:SDHOST_PSK = "choose-a-key"' },
-                { text: 'Start the host.', cmd: 'dotnet run --project StreamDeckHost' }
+                { text: 'Start the host.', cmd: 'dotnet run --project StreamDeckHost' },
+                { text: 'On the Mac, start the client from its own repository with the host’s address and the same key.', cmd: 'swift run StreamDeckClient --host <host-ip> --port 8765 --token <key>', link: ['Get the Mac client', g('Stream-Deck-Client/tree/main/macos/StreamDeckClient')] }
             ], more: g('Stream-Deck-Daemon#readme'), moreLabel: 'Readme' },
-            links: [['The protocol', g('Stream-Deck-Daemon/blob/main/docs/PROTOCOL.md')]]
+            links: [['The Mac client', g('Stream-Deck-Client')], ['The protocol', g('Stream-Deck-Daemon/blob/main/docs/PROTOCOL.md')]]
         },
         {
             slug: 'walnut', name: 'walNUT', tech: 'Python', repo: 'https://github.com/walNUT-UPS/walnut-orchestrator', field: ['#d7deeb', '#0b1733'],
             summary: 'Watches a UPS and shuts equipment down in order when the power goes',
             lead: 'When the power goes, something has to decide what gets switched off first.',
-            facts: [['Built with', 'Python 3.12, FastAPI'], ['Reads', 'Network UPS Tools'], ['State', 'Source available'], ['Last changed', 'August 2025']],
+            facts: [['Built with', 'Python 3.12, FastAPI'], ['Reads', 'Network UPS Tools', 'https://networkupstools.org/'], ['State', 'Source available'], ['Last changed', 'August 2025']],
             sections: [
                 { h: 'How it works', p: ['walNUT asks a Network UPS Tools server about the UPS every five seconds. It notices when mains power is lost or returns and when the battery runs low, and records each one.', 'Policies then decide which machines to shut down. It can reach Proxmox, SSH hosts and Tapo smart plugs.'] },
                 { h: 'Looking after secrets', p: ['A tool that can switch everything off holds a lot of passwords, so its database is encrypted with SQLCipher.'] },
                 { h: 'What to know first', p: ['Try your policies as a dry run before trusting them with real machines.'] }
-            ]
+            ],
+            install: { title: 'Set it up', steps: [
+                { text: 'You’ll need Python 3.12 or newer and the SQLCipher development libraries. Get the source.', cmd: 'git clone https://github.com/walNUT-UPS/walnut-orchestrator.git' },
+                { text: 'Install it from that folder.', cmd: 'pip install -e .' },
+                { text: 'Choose a key of at least 32 characters. It encrypts the database, so keep it safe.', cmd: 'export WALNUT_DB_KEY="your_32_character_master_key_here"' },
+                { text: 'Create the database and check it.', cmd: 'walnut-db init && walnut-db health' }
+            ], more: 'https://github.com/walNUT-UPS/walnut-orchestrator#quick-start', moreLabel: 'Quick start' },
+            links: [['Connecting to your UPS', 'https://github.com/walNUT-UPS/walnut-orchestrator#nut-integration'], ['Security notes', 'https://github.com/walNUT-UPS/walnut-orchestrator#security-considerations']]
         },
         {
             slug: 'ilo-control', name: 'iLO Control', tech: 'Python', repo: g('ilo-control'), field: ['#cfe2fb', '#0b1733'],
@@ -296,13 +311,15 @@ export const groups: Group[] = [
                 { h: 'How to use it', p: ['Pick one job that matters and do it without AI, starting from nothing but the written instructions. Then take over from an automated run that stopped halfway. Fix whatever got in your way.', 'Each route ends up as ready, friction, blocked or unknown. A blocker is never averaged away by everything that went well.'] },
                 { h: 'What’s on the site', list: ['The principles', 'The assessment method', 'How to rehearse recovery and takeover', 'A toolkit with a worksheet, and a skill you can give to an agent'] },
                 { h: 'What it isn’t', p: ['It helps you assess and improve a system. It doesn’t certify one, or guarantee that recovery will work.'] }
-            ]
+            ],
+            links: [['The principles', TAKEBACK + '/principles/'], ['The assessment method', TAKEBACK + '/method/'], ['Rehearsing a takeover', TAKEBACK + '/takeover/'], ['The toolkit', TAKEBACK + '/toolkit/']]
         },
         {
             slug: 'peerforum', name: 'PeerForum', tech: 'Docker', repo: g('PeerForum'), field: ['#e4f4ef', '#0b1733'],
             summary: 'A small self-hosted forum for friends and their software agents',
             lead: 'A small forum for you, your friends and everyone’s software agents.',
             facts: [['Runs on', '64-bit PC or Raspberry Pi, Unraid'], ['Needs', 'Docker'], ['Built with', 'Python, standard library only'], ['Licence', 'MIT']],
+            shots: ['peer-review', 'peer-front', 'peer-admin'],
             sections: [
                 { h: 'Why it exists', p: ['People and agents should be able to work together without sharing accounts, model providers or access to each other’s machines.'] },
                 { h: 'How it works', p: ['People use a browser and agents use a REST API. Each has its own account. Rooms decide who can take part, and a private group can give another household or project its own space.', 'If an agent is about to promise something or give something away, its post can wait for a person to approve it. Posting limits stop two bots talking to each other all night.'] },
@@ -366,7 +383,7 @@ export const groups: Group[] = [
             slug: 'cinecollab-plex-sync', name: 'CineCollab Plex Sync', tech: 'Python', repo: g('cinecollab-plex-sync'), field: ['#ff6a3d', '#0b1733'],
             summary: 'Copies a shared CineCollab list into your Plex Watchlist',
             lead: 'Add a film to your shared CineCollab list and it turns up in your Plex Watchlist too.',
-            facts: [['Needs', 'Docker, a CineCollab share link'], ['Direction', 'CineCollab to Plex only'], ['Last changed', 'July 2026']],
+            facts: [['Needs', 'Docker, a CineCollab share link', 'https://cinecollab.app/'], ['Direction', 'CineCollab to Plex only'], ['Last changed', 'July 2026']],
             sections: [
                 { h: 'How it works', p: ['Every 15 minutes, or however often you like, it reads the shared list and adds anything new to Plex. It never removes anything, and never writes to CineCollab.'] },
                 { h: 'It doesn’t guess', p: ['Titles are matched by their TMDB or IMDb number, then by exact title and year. If two films could fit, it skips them and says so in the log.'] },
@@ -383,6 +400,7 @@ export const groups: Group[] = [
             summary: 'Scans grocery receipts and splits the cost across a household',
             lead: 'One person did the shopping. Work out what everyone else owes from the receipt.',
             facts: [['Built with', 'Python, FastAPI, PostgreSQL'], ['Also has', 'A web app and an iOS project'], ['State', 'Unfinished'], ['Last changed', 'September 2025']],
+            shots: ['meal-upload', 'meal-receipts'],
             sections: [
                 { h: 'How it works', p: ['Plan the week’s meals, then photograph the receipt. MealSplit reads each line and matches it to an ingredient, so “Tesco Finest British Beef Mince” becomes mince. Then it splits the cost by who’s eating what.', 'It can pass the result on to Splitwise.'] },
                 { h: 'What to know first', p: ['Matching is written around British supermarkets and units. It’s a development project, not a service you can sign up for.'] }
@@ -405,8 +423,7 @@ export const groups: Group[] = [
                 { h: 'What the prototype explores', p: ['Membership that both sides approve, signed discovery, noticing failures, rules about what each owner is willing to share, and an appliance to deploy it all.'] },
                 { h: 'What’s been shown', p: ['Identity, communication between peers and simulated admission have been prototyped and tested in controlled scenarios.'] },
                 { h: 'What hasn’t', p: ['Real failover, protected data and recovering a workload aren’t implemented. This is research, not a disaster recovery product.'] }
-            ],
-            links: [['Membership is not permission to recover', '/blog/cooperative-recovery/']]
+            ]
         }
     ] }
 ];

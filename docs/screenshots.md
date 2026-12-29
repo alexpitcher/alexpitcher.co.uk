@@ -1,10 +1,19 @@
 # Where the screenshots came from
 
-`public/media` holds WebP copies of public repository and CI evidence. The site links each one to its source pull request (`src/site/media.ts`). Never add a mock-up, a private infrastructure screenshot, or employer or customer material.
+`public/media` holds WebP copies of public repository and CI evidence. The site links each one to its source (`src/site/media.ts`). Never add a mock-up, a private infrastructure screenshot, or employer or customer material.
 
 - RailwayLink PR 216, Actions run 50694068735, artifact 17393712646: seated console, live train map, network overview, selected train.
 - BorderLink PR 273, commit-pinned screenshots in docs/evidence/station-board-blocks: contact sheet, held/released/cancelled, placement settings.
 - BorderLink PR 270, Actions run 51030664532, artifact 17534844132: idle and alarm checkpoint, device binding screen.
 - PodBahn PR 8, Actions run 51844556561, artifact 17870474288: emulator player, library and diagnostics.
+
+- RailwayLink PR 238: Rolling Stock Studio, outside and inside.
+- BorderLink at commit bb6cca9, docs/evidence: staffed booth, operations console, passport stamps, territory map, crossing records.
+- PodBahn at commit 9fe4cfc, docs/screenshots: Cover Flow.
+- Colony Caretaker at commit 0daff76, docs/images: a test colony built in CI.
+- Controller Sidecar at commit 137ec70, docs/images: a real UniFi controller with example devices.
+- LanAudit PR 3, CXEdit PR 4, PeerForum PR 2, MealSplit PR 2: captured in CI with example data.
+
+Some are trimmed to the part that matters: `border-stamps`, `side-*`, `lan-*`, `cx-desktop` and `peer-*`.
 
 `<name>-sm.webp` is an 800 pixel copy for small screens. `bd-*` and `st-*` are details cut from the BorderLink board pictures.

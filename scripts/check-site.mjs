@@ -43,6 +43,14 @@ try {
     for (const file of files) assert.equal((await fetch(base + file)).status, 200, file);
     for (const [from, to, id] of anchors) assert(ids.get(to).has(id), `${from} links to a missing section: ${to}#${id}`);
 
+    // The sitemap lists every page that search engines may index, and the feed lists every post.
+    const sitemap = await (await fetch(base + '/sitemap.xml')).text();
+    const listed = [...sitemap.matchAll(/<loc>https:\/\/alexpitcher\.co\.uk([^<]+)<\/loc>/g)].map(m => m[1]).sort();
+    assert.deepEqual(listed, [...routes].filter(p => p !== '/services/').sort(), 'Sitemap');
+    const feed = await (await fetch(base + '/feed.xml')).text();
+    for (const p of posts) assert(feed.includes(`<link>https://alexpitcher.co.uk/blog/${p}/</link>`), p + ' in the feed');
+    assert.match(await (await fetch(base + '/robots.txt')).text(), /Sitemap: https:\/\/alexpitcher\.co\.uk\/sitemap\.xml/);
+
     const redirects = {
         '/info/': '/about/', '/notes/': '/blog/', '/projects/project-one/': '/projects/', '/projects/project-two/': '/services/', '/projects/project-three/': '/projects/',
         ...Object.fromEntries(posts.map(p => ['/notes/' + p + '/', '/blog/' + p + '/'])),

@@ -46,7 +46,7 @@ export function Header({ path }: { path: string }) {
         <details className="menu" key={path}><summary className="btn">Menu</summary><ul>{items([['GitHub', GH], ['Contact', '/contact/']])}</ul></details>
     </div></header>;
 }
-const Footer = () => <footer className="ft"><div className="rb" aria-hidden="true"/><div className="w"><p>Alex Pitcher, United Kingdom. These are my own projects and aren’t affiliated with my employer.</p><a href={GH}>GitHub</a><a href={LINKEDIN}>LinkedIn</a><a href={'mailto:' + EMAIL}>{EMAIL}</a><Link href="/services/">Services</Link></div></footer>;
+const Footer = () => <footer className="ft"><div className="rb" aria-hidden="true"/><div className="w"><p>Alex Pitcher, United Kingdom. These are my own projects and aren’t affiliated with my employer.</p><a href={GH}>GitHub</a><a href={LINKEDIN}>LinkedIn</a><a href={'mailto:' + EMAIL}>{EMAIL}</a><Link href="/contact/">Contact</Link><Link href="/services/">Services</Link></div></footer>;
 
 export function Shell({ path, children }: { path: string; children: React.ReactNode }) {
     // other tabs follow the choice too
