@@ -2,7 +2,7 @@ import React from 'react';
 import Link from 'next/link';
 import { DARK, groupOf, groups, primaryLink } from './projects';
 import { shotById } from './media';
-import { A, Copy, Out, Shot, Steps, Tested } from './ui';
+import { A, Code, Copy, Out, Shot, Steps, Tested } from './ui';
 import { PostList, Lately } from './home';
 import { Facts, Field, NAVY } from './pages';
 
@@ -57,8 +57,8 @@ export function Example({ path }: { path: string }) {
                 <div className="side"><h3>This block</h3><p>“inst” holds numbered steps, with a copy button on any command. The narrow column is for what to know first.</p><h3>Links in it</h3><ul className="ln"><li><A href="/projects/lanaudit/">A project page using it</A></li></ul></div>
             </div></section>
 
-            <Label id="page-code" title="The smallest page">The first part goes in src/site/pages.tsx and the second in routes. “pre” is for code people read. Use Copy when they’ll want to paste it.</Label>
-            <div className="w" style={{ display: 'grid', gap: 14, paddingTop: 26 }}><pre tabIndex={0}>{PAGE}</pre><pre tabIndex={0}>{ROUTE}</pre><div className="row"><Copy className="btn" text={PAGE + '\n\n' + ROUTE}>Copy both</Copy></div></div>
+            <Label id="page-code" title="The smallest page">The first part goes in src/site/pages.tsx and the second in routes. “pre” is for code people read. Use Copy when they’ll want to paste it, and Code when it needs a caption.</Label>
+            <div className="w" style={{ display: 'grid', gap: 14, paddingTop: 26 }}><pre tabIndex={0}>{PAGE}</pre><pre tabIndex={0}>{ROUTE}</pre><div className="row"><Copy className="btn" text={PAGE + '\n\n' + ROUTE}>Copy both</Copy></div><Code caption="Code: say what it does here. If you had to hide something, say so in “changed”." changed="I’ve changed the address." code={'curl -fsS https://service.example.com/healthz'}/></div>
 
             <Label id="colour" title="Colour">Use these variables, never a fixed colour, so the page works in light and dark. They’re at the top of src/css/site.css.</Label>
             <section className="also w" style={{ paddingTop: 30, paddingBottom: 0 }}><ul>{TOKENS.map(([t, use]) => <li key={t} style={colour(`var(${t})`)}><b>{t}</b><p>{use}</p></li>)}</ul></section>
@@ -115,7 +115,7 @@ export function Example({ path }: { path: string }) {
             <Label id="bands" title="Bands">These run the full width of the page. Put a plain section between two of them, except before “nx”, which closes a page.</Label>
             <section className="dec"><div className="w"><h2>Decisions</h2><div className="g"><div><h3>The first one is bigger</h3><p>“dec” explains why something was built the way it was. Lead with the decision that shaped the rest.</p></div><div><h3>Then pairs</h3><p>What was chosen, and what it cost.</p></div><div><h3>An even number after the first</h3><p>So the last row is full.</p></div></div></div></section>
             <section className="pipe"><div className="w"><h2>A process</h2><p>“pipe” is for five steps in order. It turns into a vertical line on a phone.</p><ol>{[['First', 'What starts it'], ['Second', 'What gets checked'], ['Third', 'What changes'], ['Fourth', 'How you know it worked'], ['Fifth', 'What happens after']].map(([t, d]) => <li key={t}><h3>{t}</h3><p>{d}</p></li>)}</ol></div></section>
-            <section className="topic"><div className="w"><h2>A topic</h2><div className="tx"><p>“topic” is for a long page with many short stories. The heading sits beside the words, or above them on a phone.</p><div className="ents"><article><h3>What happened</h3><p>“ents” sets short titled pieces in two columns.</p></article><article><h3>And another</h3><p>Pictures can go under them in “pair”. Links to related projects go last, in “rel”. The Infrastructure page uses all of these.</p></article></div></div></div></section>
+            <section className="topic"><div className="w"><h2>A topic</h2><div className="tx"><p>“topic” is for a long page with many short stories. The heading sits beside the words, or above them on a phone.</p><div className="ents"><article><h3>What happened</h3><p>“ents” sets short titled pieces in two columns.</p></article><article><h3>And another</h3><p>Pictures can go under them in “pair”. The Infrastructure page uses all three.</p></article></div></div></div></section>
             <section className="inf lab" style={{ paddingTop: 72 }}><div className="w"><h2>Layers</h2><ul className="lay" style={{ marginTop: 26 }}><li><h3>One part of a whole</h3><p>“inf lab” with “lay” lists parts of a system: a name, what it’s for, and links.</p><p className="k"><A href="/lab/">Infrastructure</A></p></li><li><h3>The next part</h3><p>Leave out private details such as addresses and layouts.</p><p className="k"><A href="/lab/">Infrastructure</A></p></li></ul></div></section>
             <section className="nx"><div className="t"><h2>Where to go next</h2><p>“nx” ends a page by sending people to one related thing.</p><Link className="btn f" href="/projects/borderlink/">See BorderLink</Link></div><img src="/media/border-booth.webp" alt="A BorderLink officer approving a passport" width={1280} height={720} loading="lazy"/></section>
 

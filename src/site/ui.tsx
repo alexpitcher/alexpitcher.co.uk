@@ -46,6 +46,11 @@ export function LightboxProvider({ children }: { children: React.ReactNode }) {
     </LightboxContext.Provider>;
 }
 
+/** Code or output to read, with a line saying what it is. `changed` says what was altered to keep something private. */
+export function Code({ caption, changed, code }: { caption: string; changed?: string; code: string }) {
+    return <figure className="code"><pre tabIndex={0} aria-label={caption}>{code}</pre><figcaption>{caption}{changed && ' ' + changed}</figcaption></figure>;
+}
+
 export const DARK = '(prefers-color-scheme: dark)';
 const set = (id: string) => { const s = shotById(id); return s.w > 900 ? `${src(id + '-sm')} 800w, ${src(id)} ${s.w}w` : `${src(id)} ${s.w}w`; };
 /** A screenshot that opens full size. `night` is shown instead when the device is in dark mode. Without JavaScript it links to the screenshots page. */

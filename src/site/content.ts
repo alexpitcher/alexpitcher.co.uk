@@ -47,11 +47,11 @@ export const posts: Post[] = [
 ];
 
 export const layers: { name: string; detail: string; projects: [string, string][] }[] = [
-    { name: 'Networking', detail: 'Aruba switching, 6 GHz Wi-Fi and SD-WAN between three sites, with separate networks for servers, phones and smart-home devices.', projects: [['Controller Sidecar', '/projects/controller-sidecar/'], ['LanAudit', '/projects/lanaudit/']] },
-    { name: 'Compute', detail: 'Virtual machines and containers on Proxmox, for everything from DNS and sign-in to build machines.', projects: [['Proxmox PCI Tools', '/projects/proxmox-pci-tools/'], ['iLO Control', '/projects/ilo-control/']] },
-    { name: 'Storage and recovery', detail: 'Encrypted backups held on a separate server, and tested by restoring them.', projects: [['PBS Power Automation', '/projects/pbs-power-automation/'], ['walNUT', '/projects/walnut/']] },
-    { name: 'Automation', detail: 'Changes go through Git and automated checks before they go live. AI agents do some of the work.', projects: [['CME Tools API', '/projects/cme-tools-api/']] },
-    { name: 'Monitoring and control', detail: 'Monitoring from inside and outside the network, matched to an inventory of what should be there.', projects: [['Infrastructure Policy Gateway', '/projects/policy-gateway/'], ['Takeback', TAKEBACK]] }
+    { name: 'Networking', detail: 'Aruba switching, 6 GHz Wi-Fi and SD-WAN between three sites, with separate networks for servers, phones and smart-home devices. Equipment from Aruba, Juniper and UniFi is tested together here before anything depends on it.', projects: [['Controller Sidecar', '/projects/controller-sidecar/'], ['LanAudit', '/projects/lanaudit/']] },
+    { name: 'Compute', detail: 'Virtual machines and containers on Proxmox, for everything from DNS and sign-in to build machines and game servers. Experiments get their own isolated machines.', projects: [['Proxmox PCI Tools', '/projects/proxmox-pci-tools/'], ['iLO Control', '/projects/ilo-control/']] },
+    { name: 'Storage and recovery', detail: 'Each site encrypts its backups and sends them to a separate server. They’re tested by restoring them, not just by checking that the job finished.', projects: [['PBS Power Automation', '/projects/pbs-power-automation/'], ['walNUT', '/projects/walnut/']] },
+    { name: 'Automation', detail: 'Changes live in version control and are checked automatically before they go live. AI agents do some of the work, and a separate AI reviews it.', projects: [['CME Tools API', '/projects/cme-tools-api/']] },
+    { name: 'Monitoring and control', detail: 'Health checks from inside and outside the network, matched to an inventory of what should be there. Anything automated gets narrow, audited access.', projects: [['Infrastructure Policy Gateway', '/projects/policy-gateway/'], ['Takeback', TAKEBACK]] }
 ];
 
 const D = GH + '/railwaylink/blob/main/docs/';

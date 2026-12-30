@@ -18,6 +18,8 @@
 
 - `lab-rack`, `lab-aruba`, `lab-server`, `lab-phone`, `lab-uni-rack`, `lab-uni-cabling`: photographs supplied by Alex on 2026-12-30. Metadata removed. Serials, barcodes, asset labels and the phone's address are painted over with solid colour, not blurred, and the laptops above `lab-uni-cabling` are cropped out. `lab-rack` is Alex's home rack in 2025, which is gone. The `lab-uni-*` ones are De Montfort University's, not part of the home setup.
 
+- `lab-ci`, `lab-phone-list`, `lab-phone-wallpaper`: captured in a cloud container on 2026-12-30 from the private infrastructure repository's own code. The phone console ran in its demo mode, which makes up the phones; the wallpaper is `lab-viaduct`. The dashboard page was rendered by its own templates from made-up example data. All three are cropped to leave out the product name, and `lab-ci` also leaves out a banner that only appeared because the example data had no health record.
+
 Some are trimmed to the part that matters: `border-stamps`, `side-*`, `lan-*`, `cx-desktop` and `peer-*`.
 
 `<name>-sm.webp` is an 800 pixel copy for small screens. `bd-*` and `st-*` are details cut from the BorderLink board pictures.
