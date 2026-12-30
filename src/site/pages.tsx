@@ -168,6 +168,8 @@ const createIdeas: { title: string; intro: string; mods: [string, string, string
         title: 'Settlements with lives of their own', intro: 'Imagine returning from an expedition to find that a nearby town has grown. These are alternative approaches to living NPC communities, not a list to install all at once.',
         mods: [
             ['Autonomous Colonies', 'https://www.curseforge.com/minecraft/mc-mods/autonomous-colonies', 'Independent MineColonies settlements with citizens, jobs, construction and development even when players are elsewhere. First candidate to trial; still in beta.'],
+            ['MineColonies', 'https://www.curseforge.com/minecraft/mc-mods/minecolonies', 'Found and grow our own settlement if we fancy it; also required by Autonomous Colonies and Colony Caretaker.'],
+            ['Colony Caretaker', 'https://github.com/alexpitcher/colony-caretaker', 'Our server-side MineColonies add-on. Include from day one but leave it unconfigured: no colonies kept active, no extra player permissions or stock hook. Later, opt in to keeping selected colonies working when nobody is online. Check MineColonies version compatibility and server performance before enabling.'],
             ['Better Than Village', 'https://www.curseforge.com/minecraft/mc-mods/better-than-village', 'Villagers gather resources, build, trade, collect taxes and establish new settlements.'],
             ['Settlements', 'https://modrinth.com/project/settlements-breezesdev', 'Villagers with names, personalities, relationships, schedules and a shared economy. Early beta.'],
             ['Millénaire (NeoForge port)', 'https://github.com/Leviaria/Millenaire', 'Seven cultures with distinct villages, economies, trading, quests and settlements that develop over time.'],
@@ -270,7 +272,7 @@ export function CreatePlan({ path }: { path: string }) {
                 <div><h3>Keep the mechanical gameplay</h3><p>Other mods should support exploration, building and Create, not make entire production lines redundant.</p></div>
                 <div><h3>Make the world nice to live in</h3><p>Improved world generation and villages, furniture, decoration, maps, recipe lookup and quality-of-life features.</p></div>
                 <div><h3>One install</h3><p>A versioned pack for clients and a matching dedicated server build. No hunting for individual JARs.</p></div>
-                <div><h3>Keep it playable</h3><p>Test duplicate resources, power compatibility, recipes and experimental mods. Test railway and road generation together, and trial settlement overhauls individually. Measure performance, back up the world and only update once the next version works.</p></div>
+                <div><h3>Keep it playable</h3><p>Test duplicate resources, power compatibility, recipes and experimental mods. Test railway and road generation together, and trial settlement overhauls individually. Leave Colony Caretaker inactive at launch; test it with the selected MineColonies version before opting in. Measure performance, back up the world and only update once the next version works.</p></div>
             </div></div></section>
             <section className="inst" id="launch"><div className="w g">
                 <div><h2>Getting started</h2><Steps steps={[
