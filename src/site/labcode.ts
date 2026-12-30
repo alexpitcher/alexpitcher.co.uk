@@ -4,14 +4,14 @@ const c = String.raw;
 export const code = {
     packets: { caption: 'The nftables rules that limit the segment size, one for each direction.', changed: 'I’ve changed the interface names.', code: c`iifname "lan" oifname "vpn" tcp flags syn / syn,rst counter tcp option maxseg size set rt mtu
 iifname "vpn" oifname "lan" tcp flags syn / syn,rst tcp option maxseg size > 1240 counter tcp option maxseg size set 1240` },
-    route: { caption: 'Part of the guard’s check. It asks the system which route it would really use, then compares that with the one it should.', changed: 'I’ve changed the interface name.', code: c`verify_route() {
+    route: { caption: 'Part of the newer version’s check. It asks the system which route it would really use, then compares that with the one it should.', changed: 'I’ve changed the interface name.', code: c`verify_route() {
   …
   if [[ $dev == vpn0 ]]; then echo "$p: selected route uses vpn0 [$actual]"; return 1; fi
   …
   if [[ $dev != "$rdev" || $via != "$rvia" ]]; then
     echo "$p: selected route [$actual] differs from the main-table route [$ref]"; return 1
   fi` },
-    usb: { caption: 'The udev rule. It runs whenever that adapter appears, including after a restart.', code: c`ACTION=="add", SUBSYSTEM=="usb", ENV{DEVTYPE}=="usb_device", ATTR{idVendor}=="0e8d", ATTR{idProduct}=="7961", RUN+="/usr/local/sbin/usb-rf-quiet %k"` },
+    usb: { caption: 'The udev rule. It runs whenever that adapter appears.', code: c`ACTION=="add", SUBSYSTEM=="usb", ENV{DEVTYPE}=="usb_device", ATTR{idVendor}=="0e8d", ATTR{idProduct}=="7961", RUN+="/usr/local/sbin/usb-rf-quiet %k"` },
     fallback: { caption: 'The watcher moving jobs to GitHub’s machines. It needs a long queue and an unhealthy pool, not just one of them.', code: c`if automation and oldest >= FAILBACK_AFTER and unhealthy:
     …
     run_ids = sorted({item["run_id"] for item in queue["starved"]})[:MAX_RERUNS]
@@ -66,7 +66,7 @@ def correlation_key(labels):
         for name in STABLE_LABELS
         if labels.get(name)
     ]` },
-    failover: { caption: 'Part of the standby’s decision. It has several reasons to wait before it’s allowed to take over.', code: c`if peer_primary:
+    failover: { caption: 'Part of the standby’s decision, for when it has lost touch with the main database.', code: c`if peer_primary:
     st.pop("outage_since", None)
     return "none", st, "peer primary reachable; replication will resume"
 …
