@@ -3,10 +3,12 @@ import { code } from './labcode';
 /** The third part is a piece of code to show under the words, from labcode.ts. */
 export type Entry = [title: string, text: string, code?: keyof typeof code];
 export const lead = 'I build and run the network and servers behind three sites, from switching and Wi-Fi to backups and monitoring. It’s where I try things before trusting them, and where many of my projects started.';
-export const runs: Entry[] = [
-    ['Network', 'A gateway routes between separate networks for servers, clients, phones and smart-home devices. An Aruba CX 6300M does the access switching, with a 10G fibre uplink and 25G links to the main server. SD-WAN joins the three sites.'],
-    ['Compute', 'One HP Z6 G4 with 368 GB of memory runs the main site’s virtual machines on Proxmox. The other sites run Proxmox too.'],
-    ['Services', 'DNS, sign-in, monitoring, storage, home automation, a phone system, build machines and game servers.']
+/** The summary at the top. Rows with the same name as one in `layers` get its project links, and its words too if there are none here. */
+export const runs: [name: string, text?: string][] = [
+    ['Networking', 'A gateway routes between separate networks for servers, clients, phones and smart-home devices. An Aruba CX 6300M does the access switching, with a 10G fibre uplink and 25G links to the main server. There’s 6 GHz Wi-Fi, and SD-WAN joins the three sites. Equipment from Aruba, Juniper and UniFi is tested together here before anything depends on it.'],
+    ['Compute', 'One HP Z6 G4 with 368 GB of memory runs the main site’s virtual machines and containers on Proxmox. The other sites run Proxmox too. Experiments get their own isolated machines.'],
+    ['Services', 'DNS, sign-in, monitoring, storage, home automation, a phone system, build machines and game servers.'],
+    ['Storage and recovery'], ['Automation'], ['Monitoring and control']
 ];
 export const network: Entry[] = [
     ['Switching', 'The Aruba CX 6300M connects to the gateway over 10G fibre and to the main server at 25G. I checked the server’s configuration against the new switch before the swap, which caught two mistakes that would have taken it offline. The console port is the way back in if a change cuts the network off, and I’ve had to use it.'],
