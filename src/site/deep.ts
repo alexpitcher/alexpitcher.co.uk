@@ -352,7 +352,18 @@ export const deep: Record<string, Topic[]> = {
     'walnut': [
         { h: 'Knowing what happened', body: [
             'A UPS reports its state in short codes. What matters is the change between two readings, so walNUT compares each one with the last and records what it means.',
-            { code: 'waEvents' }
+            { pair: ['code:waEvents', 'walnut-ups'] }
+        ] },
+        { h: 'Connecting the equipment', body: [
+            'Each host is a connection of a particular type, such as a Proxmox server. walNUT tests the connection, then reads the list of virtual machines from it, so a policy can pick them by name.',
+            { shot: 'walnut-hosts' }
+        ] },
+        { h: 'Writing a policy', body: [
+            'A policy says what to watch for, which conditions have to hold, and what to do, one step at a time. The editor checks it as you go and shows the finished policy as JSON alongside. In the example at the top of the page, the build machine goes first, then monitoring and home automation, and storage last.'
+        ] },
+        { h: 'Rehearsing it first', body: [
+            'You want to find a mistake in a shutdown plan before the power goes, not during. A dry run looks up each machine as it is now and lists the exact request it would send, in order, without sending any of them. The warning on each line is there because a running machine would be stopped.',
+            { shot: 'walnut-rehearsal' }
         ] },
         { h: 'Shutting down in order', body: [
             'The order matters. Machines that depend on storage have to stop before the storage does. The shutdown code takes groups in order of priority, waits between them, and can go through the whole thing as a rehearsal.',

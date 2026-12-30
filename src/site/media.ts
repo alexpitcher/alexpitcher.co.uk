@@ -77,7 +77,11 @@ export const shots: Shot[] = [
     C('colony-town', 'A test colony, with its buildings placed by a script', 1600, 900),
     C('colony-chat', 'Checking on the test colony from chat', 1600, 900),
     C('colony-fed', 'The mod feeding five hungry citizens. Their hunger was set for the picture', 1600, 900),
-    mine('Colony Caretaker', 'colony-caretaker')('colony-log', 'The log on a real server, keeping a colony active with nobody online', 1600, 229)
+    mine('Colony Caretaker', 'colony-caretaker')('colony-log', 'The log on a real server, keeping a colony active with nobody online', 1600, 229),
+    mine('walNUT', 'walnut')('walnut-policy', 'Choosing which virtual machines a policy shuts down first. The host and machines are examples, and a power cut doesn’t start a policy yet', 1600, 1061),
+    mine('walNUT', 'walnut')('walnut-ups', 'A simulated UPS running on its battery', 796, 652),
+    mine('walNUT', 'walnut')('walnut-hosts', 'An example Proxmox host, connected and tested', 1600, 538),
+    mine('walNUT', 'walnut')('walnut-rehearsal', 'A dry run of the example policy, with storage last. Nothing is sent', 1344, 2044)
 ];
 /** Details cut from the full captures, shown on their own and opened at full size. */
 export const crops: Record<string, [number, number]> = { 'bd-dep': [390, 195], 'bd-dot': [390, 196], 'bd-voie': [352, 236], 'st-canc': [695, 262] };

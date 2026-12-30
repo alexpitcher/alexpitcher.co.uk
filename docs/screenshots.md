@@ -22,6 +22,7 @@
 
 - `rcf-*`: captured in a cloud container on 2026-12-30 from the private RCF repository's own build. Five example nodes ran on one machine, and one was stopped for `rcf-survey` and `rcf-peer`. `rcf-invite` and `rcf-paths` come from an earlier run with four. The side menu is cropped out of all but `rcf-survey`.
 - `audit-*`: captured in a cloud container on 2026-12-30 from the private auditor repository, using its own sample file `aruba_aoscx_run_insecure.txt`.
+- `walnut-*`: captured in a cloud container on 2026-12-30 by running the public walNUT repository at commit `0669fac`. The UPS was simulated by Network UPS Tools’ own test driver, and a small stand-in answered as the Proxmox server, with made-up machines. Its Events screen and some of its overview cards show fixed sample data, so they aren’t used.
 - `side-metrics`, `peer-switch`, `border-ci`, `colony-log`: supplied by Alex, checked and redacted on 2026-12-29 before use. `side-metrics` and `colony-log` are real captured output drawn in a terminal font.
 
 Some are trimmed to the part that matters: `border-stamps`, `side-*`, `lan-*`, `cx-desktop` `peer-*` and `border-ci`.

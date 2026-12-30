@@ -291,6 +291,7 @@ export const groups: Group[] = [
         },
         {
             slug: 'walnut', name: 'walNUT', tech: 'Python', repo: 'https://github.com/walNUT-UPS/walnut-orchestrator', field: ['#d7deeb', '#0b1733'],
+            shots: ['walnut-policy', 'walnut-ups', 'walnut-hosts', 'walnut-rehearsal'],
             summary: 'Watches a UPS, with the parts for shutting equipment down in order',
             lead: 'When the power goes, something has to decide what gets switched off first. This is the groundwork for that.',
             facts: [['Built with', 'Python 3.12, FastAPI'], ['Reads', 'Network UPS Tools', 'https://networkupstools.org/'], ['State', 'Unfinished'], ['Last changed', 'August 2025']],
