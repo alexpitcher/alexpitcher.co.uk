@@ -118,3 +118,117 @@ export function Services({ path }: { path: string }) {
 export function NotFound() {
     return <><Field small path="" field={['#ff6a3d', NAVY]} title="There’s nothing at this address" lead="The page may have moved, or the link may be wrong."><Link className="btn f" href="/projects/">All projects</Link><Link className="btn" href="/">Homepage</Link></Field><main id="main" className="nw w blog"><div className="n"><h2>Blog</h2><PostList/></div><Lately/></main></>;
 }
+
+
+/** Unlisted proposal for a separate Create survival server. */
+const createIdeas: { title: string; intro: string; mods: [string, string, string][] }[] = [
+    {
+        title: 'Power and utilities', intro: 'Start with waterwheels and windmills. Eventually build a shared power grid, rather than a generator in every building.',
+        mods: [
+            ['Geothermal', 'https://www.curseforge.com/minecraft/mc-mods/create-geothermal', 'Underground wells and steam turbines powered by hot rock.'],
+            ['Solarpunk', 'https://modrinth.com/mod/create-solar-punk', 'Solar panels, heat storage, biofuel, hydrogen and renewable generation.'],
+            ['Turbines', 'https://modrinth.com/mod/create-turbines', 'Steam and hydro turbines, pressure and fluid handling.'],
+            ['Power Grid', 'https://www.curseforge.com/minecraft/mc-mods/power-grid', 'A proper electrical distribution network.'],
+            ['Going Nuclear', 'https://www.curseforge.com/minecraft/mc-mods/going-nuclear', 'Nuclear power, control rooms, radiation and waste management.'],
+            ['New Age', 'https://modrinth.com/mod/create-new-age', 'Electric motors, generators, heat and electrical machinery.']
+        ]
+    },
+    {
+        title: 'Computing and communications', intro: 'A data centre is a whole project in its own right: servers, power, cooling, connectivity and something useful for the computers to do.',
+        mods: [
+            ['DataForge', 'https://modrinth.com/mod/create-dataforge', 'Server racks, cooling, compute contracts and in-game digital currencies.'],
+            ['Data Centers', 'https://modrinth.com/mod/create-data-centers', 'Turn electricity and cooling water into tradeable compute credits using AE2 cells.'],
+            ['Data with Centers', 'https://www.curseforge.com/minecraft/mc-mods/create-data-with-centers', 'Experimental water-cooled server rooms and factory robotics.'],
+            ['Frogport Networks', 'https://modrinth.com/mod/frogport-networks/', 'Addressing, subnets and physical networking for item logistics.'],
+            ['Radiologistics', 'https://modrinth.com/mod/create-radiologistics', 'Radio towers and programmable remote control of machinery.'],
+            ['Frequency', 'https://modrinth.com/mod/create-frequency', 'Wireless redstone control by frequency.'],
+            ['Networking', 'https://modrinth.com/mod/create-networking', 'Banks, businesses, shops, employees and protected power networks.']
+        ]
+    },
+    {
+        title: 'Industry and resources', intro: 'Create should be the reason to build a factory, not a stepping stone to a single magic block that replaces it.',
+        mods: [
+            ['The Factory Must Grow', 'https://www.curseforge.com/minecraft/mc-mods/create-industry', 'Heavy industry, engines, steel and oil.'],
+            ['Petrochem', 'https://modrinth.com/mod/create-petrochem', 'Oil extraction, refinery towers and fuels.'],
+            ['Metallurgy', 'https://modrinth.com/mod/create-metallurgy/', 'Foundries, alloys and casting.'],
+            ['Resourceful Refinement', 'https://modrinth.com/mod/lh8pcCJh', 'Renewable mineral extraction and industrial processing.'],
+            ['Diesel Generators', 'https://modrinth.com/mod/create-diesel-generators', 'Generators, engines and fuel processing.'],
+            ['Big Pharma', 'https://modrinth.com/project/create-big-pharma', 'Research laboratories and pharmaceutical production lines.'],
+            ['Smog', 'https://www.curseforge.com/minecraft/mc-mods/create-smog', 'Pollution and air filtration; destructive settings would be reviewed.']
+        ]
+    },
+    {
+        title: 'Things that move', intro: 'Transport exists because we need to move ourselves and our resources. It does not have to become the main project.',
+        mods: [
+            ['Aeronautics', 'https://www.curseforge.com/minecraft/mc-mods/create-aeronautics', 'Build working aircraft, airships and other physics-based vehicles.'],
+            ['Deep Seas', 'https://www.curseforge.com/minecraft/mc-mods/create-deep-seas', 'Ships and submarines.'],
+            ['Loconautics', 'https://modrinth.com/project/loconautics', 'Experimental physics-based trains.'],
+            ['Northstar Redux', 'https://modrinth.com/mod/northstar-redux', 'Build rockets and explore the Moon, Mars and Venus.'],
+            ['Cosmonautics', 'https://modrinth.com/mod/micg1iTH', 'Physics-based rockets, orbital mechanics, asteroids and probes.']
+        ]
+    },
+    {
+        title: 'The stuff we live with', intro: 'A nice house, bakery, farm or workshop matters just as much as a massive industrial complex.',
+        mods: [
+            ['Create: Factory', 'https://modrinth.com/project/create-factory', 'More foods to make and automate.'],
+            ['Create: All Included', 'https://modrinth.com/modpack/create-all-included/', 'A useful reference for Central Kitchen, Slice & Dice, Copycats+, Deco, Interiors and other everyday additions.']
+        ]
+    }
+];
+
+export function CreatePlan({ path }: { path: string }) {
+    return <>
+        <Field small path={path} field={['#d7deeb', NAVY]} title="Create" lead="A second Minecraft server. Survival, exploration and as much Create as we can reasonably fit into one world."
+            below={<nav className="jump w" aria-label="On this page"><a href="#world">The world</a><a href="#mods">The mods</a><a href="#pack">The pack</a><a href="#launch">Getting started</a></nav>}>
+            <a className="btn f" href="#mods">See what we could build</a>
+        </Field>
+        <Facts facts={[[ 'Game mode', 'Survival' ], [ 'Players', 'The three of us' ], [ 'Proposed version', '1.21.1 / NeoForge' ], [ 'Train 3.0', 'Unchanged' ], [ 'Status', 'Proposal' ]]}/>
+        <main id="main">
+            <section className="what w" id="world">
+                <div className="body one" style={{ padding: 0 }}><div className="secs">
+                    <section><h2>Find a village. Make it home.</h2><p>We start in a new survival world, find somewhere we like and settle down together. We build houses, farms and workshops, explore the surrounding world and bring things back. Over time the village becomes whatever we make of it.</p></section>
+                    <section><h2>Nothing we have to finish</h2><p>There is no assigned city, mandatory railway, economy to manage or quest line we have to complete. If someone wants to spend an evening making a bakery and someone else wants to build a geothermal power station, both are valid.</p></section>
+                </div></div>
+                <div className="plus">
+                    <div><h3>Survival first</h3><p>Gather materials, automate what becomes tedious, and earn the machinery we build.</p></div>
+                    <div><h3>Exploration matters</h3><p>Better villages, varied terrain, caves, structures, oceans and eventually other worlds. Go out, discover things, come back.</p></div>
+                    <div><h3>Separate from Train</h3><p>Train 3.0 continues as our creative railway and city project. Its world and mods are not affected.</p></div>
+                </div>
+            </section>
+            <section className="inf lab" id="mods"><div className="w">
+                <h2>What we could build</h2><p style={{ marginTop: 12, maxWidth: '55em' }}>These are real mod projects, not a confirmed installation list. We want the unusual specialist expansions as well as the familiar Create machinery. The links go to the authors’ pages, with screenshots and more about each mod.</p>
+                <ul className="lay" style={{ marginTop: 30 }}>
+                    {createIdeas.map(group => <li key={group.title}><h3>{group.title}</h3><div><p>{group.intro}</p><div style={{ display: 'grid', gap: 12, marginTop: 16 }}>{group.mods.map(([name, url, detail]) => <div key={name}><strong><A href={url}>{name}</A></strong><p>{detail}</p></div>)}</div></div><p className="d">{group.mods.length} references</p></li>)}
+                </ul>
+            </div></section>
+            <section className="perm w" id="pack">
+                <h2>How much Create?</h2>
+                <p>As much as we can get working together. Not just a popular pack with a few dozen additions. We should compare the big packs, search the wider ecosystem and keep the interesting small mods that the bigger packs miss.</p>
+                <div className="scroll" tabIndex={0} role="group" aria-label="Modpack candidates"><table><thead><tr><th scope="col">Existing pack</th><th scope="col">Advertised scope</th><th scope="col">Why look at it</th></tr></thead><tbody>
+                    <tr><th scope="row"><A href="https://www.curseforge.com/minecraft/modpacks/all-of-create-aeronautics">All of Create Aeronautics</A></th><td>50+ add-ons</td><td>Established pack with a dedicated server download.</td></tr>
+                    <tr><th scope="row"><A href="https://www.curseforge.com/minecraft/modpacks/create-mega-aeronautics-edition">Create MEGA</A></th><td>Approximately 90 add-ons</td><td>Wider collection of Create and vehicle expansions.</td></tr>
+                    <tr><th scope="row"><A href="https://modrinth.com/modpack/allofcreate-neoforge">All of Create – NeoForge</A></th><td>Approximately 400 add-ons claimed for v2</td><td>A much bigger collection to audit; multiplayer stability and actual contents need checking.</td></tr>
+                    <tr><th scope="row"><A href="https://create.orangc.net/">Create add-on directory</A></th><td>Cross-version catalogue</td><td>Find specialist projects not already in any of these packs.</td></tr>
+                </tbody></table></div>
+                <p style={{ marginTop: 20 }}>The counts are the pack authors’ figures, not verified compatible mod counts. Minecraft 1.21.1 with NeoForge and Create 6 is the proposed base. The final pack may contain hundreds of add-ons, but only after dependency, recipe and multiplayer checks.</p>
+            </section>
+            <section className="dec"><div className="w"><h2>What we want from the pack</h2><div className="g">
+                <div><h3>Everything interesting, nothing mandatory.</h3><p>We want the freedom to try renewable power, computing, aviation, food production or whatever else takes our fancy. We do not need every player to progress through the same things.</p></div>
+                <div><h3>Keep the mechanical gameplay</h3><p>Other mods should support exploration, building and Create, not make entire production lines redundant.</p></div>
+                <div><h3>Make the world nice to live in</h3><p>Improved world generation and villages, furniture, decoration, maps, recipe lookup and quality-of-life features.</p></div>
+                <div><h3>One install</h3><p>A versioned pack for clients and a matching dedicated server build. No hunting for individual JARs.</p></div>
+                <div><h3>Keep it playable</h3><p>Test duplicate resources, power compatibility, recipes and experimental mods. Measure performance, back up the world and only update once the next version works.</p></div>
+            </div></div></section>
+            <section className="inst" id="launch"><div className="w g">
+                <div><h2>Getting started</h2><Steps steps={[
+                    {text: 'Compare the existing packs and compile a list of Create add-ons, including the specialist ones above.'},
+                    {text: 'Build one client and server pack with pinned versions. Remove or fix actual conflicts, not interesting mods just because there are lots of them.'},
+                    {text: 'Load a disposable test world and try multiplayer, exploration, machinery, electricity, moving contraptions, saving and restarting.'},
+                    {text: 'Pick a fresh seed together and start in survival. The real world stays separate from the test world and Train 3.0.'},
+                    {text: 'Keep the world backed up and expand the pack as new compatible add-ons arrive.'}
+                ]}/></div>
+                <div className="side"><h3>Before we start</h3><p>Nothing has been installed or deployed yet. The mod list is a proposal for us to agree on, not a promise that every combination works.</p><h3>The only real question</h3><p>What do we fancy building first? A little village with mechanical farms sounds like a perfectly good start.</p></div>
+            </div></section>
+        </main>
+    </>;
+}

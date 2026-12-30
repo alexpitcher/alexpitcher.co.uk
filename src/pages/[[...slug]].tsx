@@ -4,7 +4,7 @@ import dynamic from 'next/dynamic';
 import { allProjects } from '../site/projects';
 import { SITE, posts } from '../site/content';
 import { Home } from '../site/home';
-import { About, Blog, BlogPost, Contact, Lab, ProjectPage, Projects, RailwayPage, Screenshots, Services, Work } from '../site/pages';
+import { About, Blog, BlogPost, Contact, CreatePlan, Lab, ProjectPage, Projects, RailwayPage, Screenshots, Services, Work } from '../site/pages';
 
 // loaded on its own, so visitors to other pages don't download it
 const Example = dynamic(() => import('../site/example').then(m => m.Example));
@@ -21,6 +21,7 @@ const routes: Record<string, Entry> = {
     '/about/': { title: 'About', description: 'Alex Pitcher is a networking systems engineer in the United Kingdom.', render: path => <About path={path}/> },
     '/contact/': { title: 'Contact', description: 'How to get in touch with Alex Pitcher.', render: path => <Contact path={path}/> },
     '/services/': { title: 'Services', description: 'Links for people who already use my personal services.', hidden: true, render: path => <Services path={path}/> },
+    '/create/': { title: 'Create', description: 'A proposal for a new Minecraft survival world with as much Create as we can fit into it.', hidden: true, render: path => <CreatePlan path={path}/> },
     // every reusable block, for whoever adds the next page
     '/example/': { title: 'Every block on this site', description: 'The building blocks of this site, for whoever adds the next page.', hidden: true, render: path => <Example path={path}/> }
 };
