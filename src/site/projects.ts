@@ -129,16 +129,17 @@ export const groups: Group[] = [
     { name: 'Software and AI', id: 'software', colour: '#8fc1ff', projects: [
         {
             slug: 'project-takeback', name: 'Takeback', tech: 'Method', repo: g('Project-Takeback'), website: TAKEBACK, field: ['#17382f', '#fbf6ea'],
-            summary: 'A method for keeping AI-built software operable by people',
-            lead: 'If your AI assistant disappeared tomorrow, could you still run what it built?',
-            facts: [['Its home', 'takeback.alexpitcher.co.uk'], ['Works with', 'Any model, or none'], ['Licence', 'MIT'], ['State', 'Published']],
+            summary: 'A guide for checking you can still run what your AI built',
+            lead: 'Pick one job you normally leave to AI. Do it yourself, using only the written instructions. Fix whatever stops you.',
+            facts: [['What it is', 'A guide and a worksheet'], ['Its home', 'takeback.alexpitcher.co.uk'], ['Works with', 'Any AI model, or none'], ['Licence', 'MIT']],
             sections: [
-                { h: 'Why it exists', p: ['If a system can only be changed, repaired or understood with the help of the AI that built it, its operator has lost something important.'] },
-                { h: 'How to use it', p: ['Pick one job that matters and do it without AI, starting from nothing but the written instructions. Then take over from an automated run that stopped halfway. Fix whatever got in your way.', 'Each route ends up as ready, friction, blocked or unknown. A blocker is never averaged away by everything that went well.'] },
-                { h: 'What’s on the site', list: ['The principles', 'The assessment method', 'How to rehearse recovery and takeover', 'A toolkit with a worksheet, and a skill you can give to an agent'] },
-                { h: 'What it isn’t', p: ['It helps you assess and improve a system. It doesn’t certify one, or guarantee that recovery will work.'] }
+                { h: 'What it is', p: ['Takeback is a guide and a worksheet, with nothing to install. You choose a job that matters, such as restoring a backup, and try it on a test copy without AI. Then you try again from a run that stopped halfway.', 'If you’d rather start with an agent, Takeback includes instructions that have it inspect your project and report the gaps without changing anything.'] },
+                { h: 'On a small app that AI built', p: ['Plant Log is a tiny app that remembers when you watered your plants. AI wrote it for this example, with one common mistake left in on purpose. Change its title, update it, and your list is gone. Nothing warns you.', 'With Takeback, you and the agent find that on a test copy. The list was saved inside a container, which Docker throws away on every update. You add the two lines that keep it in a folder on your computer, and write one page about how the app works. Then you do the job again from your notes, without the agent.'] },
+                { h: 'On a real project', p: ['PeerForum is my self-hosted forum. I had an agent follow its README on a test copy, to see whether its owner could get last night’s posts back if it broke.', 'The README had one sentence about restoring a backup and no commands. After a crash, the obvious way ran without an error and restored nothing. The tested command is now in the README.'] },
+                { h: 'What changes in how you work', list: ['Before you call AI’s work done, you try one important job from the instructions', 'When something breaks, you follow steps that have already been tried', 'When an agent stops halfway, you know where to look and what’s safe to do next', 'AI can still do the job next time'] },
+                { h: 'What it isn’t', p: ['It isn’t against AI, and it doesn’t limit what your agents can do. It won’t certify a system or guarantee that a recovery will work.'] }
             ],
-            links: [['The principles', TAKEBACK + '/principles/'], ['The assessment method', TAKEBACK + '/method/'], ['Rehearsing a takeover', TAKEBACK + '/takeover/'], ['The toolkit', TAKEBACK + '/toolkit/']]
+            links: [['The Plant Log example, step by step', TAKEBACK + '/example/'], ['The PeerForum test in full', TAKEBACK + '/peerforum/'], ['Plant Log’s code, before and after', g('Project-Takeback/tree/main/examples/plant-log')], ['Get the worksheet and agent instructions', TAKEBACK + '/toolkit/'], ['The full method', TAKEBACK + '/method/'], ['Taking over a half-finished job', TAKEBACK + '/takeover/'], ['The principles', TAKEBACK + '/principles/']]
         },
         {
             slug: 'peerforum', name: 'PeerForum', tech: 'Docker', repo: g('PeerForum'), field: ['#e4f4ef', '#0b1733'],
