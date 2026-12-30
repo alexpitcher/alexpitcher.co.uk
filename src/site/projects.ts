@@ -139,7 +139,7 @@ export const groups: Group[] = [
                 { h: 'What changes in how you work', list: ['Before you call AI’s work done, you try one important job from the instructions', 'When something breaks, you follow steps that have already been tried', 'When an agent stops halfway, you know where to look and what’s safe to do next', 'AI can still do the job next time'] },
                 { h: 'What it isn’t', p: ['It isn’t against AI, and it doesn’t limit what your agents can do. It won’t certify a system or guarantee that a recovery will work.'] }
             ],
-            links: [['Plant Log, before and after', g('Project-Takeback/tree/main/examples/plant-log')], ['Get the worksheet and agent instructions', TAKEBACK + '/toolkit/'], ['The full method', TAKEBACK + '/method/'], ['Taking over a half-finished job', TAKEBACK + '/takeover/'], ['The principles', TAKEBACK + '/principles/']]
+            links: [['The Plant Log example, step by step', TAKEBACK + '/example/'], ['The PeerForum test in full', TAKEBACK + '/peerforum/'], ['Plant Log’s code, before and after', g('Project-Takeback/tree/main/examples/plant-log')], ['Get the worksheet and agent instructions', TAKEBACK + '/toolkit/'], ['The full method', TAKEBACK + '/method/'], ['Taking over a half-finished job', TAKEBACK + '/takeover/'], ['The principles', TAKEBACK + '/principles/']]
         },
         {
             slug: 'peerforum', name: 'PeerForum', tech: 'Docker', repo: g('PeerForum'), field: ['#e4f4ef', '#0b1733'],
