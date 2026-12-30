@@ -46,12 +46,12 @@ export const posts: Post[] = [
     }
 ];
 
-export const layers: { name: string; detail: string; tools: string; projects: [string, string][] }[] = [
-    { name: 'Networking', detail: 'Switching, wireless, routing and segmentation across several vendors. Interoperability gets tested here before anything depends on it.', tools: 'Aruba, Juniper, UniFi', projects: [['Controller Sidecar', '/projects/controller-sidecar/'], ['LanAudit', '/projects/lanaudit/']] },
-    { name: 'Compute', detail: 'Virtual machines and containers, with isolated environments for experiments and room for real workloads.', tools: 'Virtualisation, Linux, containers', projects: [['Proxmox PCI Tools', '/projects/proxmox-pci-tools/'], ['iLO Control', '/projects/ilo-control/']] },
-    { name: 'Storage and recovery', detail: 'Backups, and practice at restoring them. Recovery is a process to exercise, not a scheduled job to trust.', tools: 'Backup, storage, restore', projects: [['PBS Power Automation', '/projects/pbs-power-automation/'], ['walNUT', '/projects/walnut/']] },
-    { name: 'Automation', detail: 'Changes live in version control, get checked before they run, and are deployed the same way each time.', tools: 'Git, CI/CD, infrastructure as code', projects: [['CME Tools API', '/projects/cme-tools-api/']] },
-    { name: 'Monitoring and control', detail: 'Health checks, inventory, event reporting, and narrow, audited routes for anything automated.', tools: 'Monitoring, inventory, policy', projects: [['Infrastructure Policy Gateway', '/projects/policy-gateway/'], ['Takeback', TAKEBACK]] }
+export const layers: { name: string; detail: string; projects: [string, string][] }[] = [
+    { name: 'Networking', detail: 'Aruba switching, 6 GHz Wi-Fi and SD-WAN between three sites, with separate networks for servers, phones and smart-home devices.', projects: [['Controller Sidecar', '/projects/controller-sidecar/'], ['LanAudit', '/projects/lanaudit/']] },
+    { name: 'Compute', detail: 'Virtual machines and containers on Proxmox, for everything from DNS and sign-in to build machines.', projects: [['Proxmox PCI Tools', '/projects/proxmox-pci-tools/'], ['iLO Control', '/projects/ilo-control/']] },
+    { name: 'Storage and recovery', detail: 'Encrypted backups held on a separate server, and tested by restoring them.', projects: [['PBS Power Automation', '/projects/pbs-power-automation/'], ['walNUT', '/projects/walnut/']] },
+    { name: 'Automation', detail: 'Changes go through Git and automated checks before they go live. AI agents do some of the work.', projects: [['CME Tools API', '/projects/cme-tools-api/']] },
+    { name: 'Monitoring and control', detail: 'Monitoring from inside and outside the network, matched to an inventory of what should be there.', projects: [['Infrastructure Policy Gateway', '/projects/policy-gateway/'], ['Takeback', TAKEBACK]] }
 ];
 
 const D = GH + '/railwaylink/blob/main/docs/';

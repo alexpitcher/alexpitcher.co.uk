@@ -15,7 +15,7 @@ const routes: Record<string, Entry> = {
     '/': { title: 'Alex Pitcher', description: 'Alex Pitcher is a Networking Systems Engineer at HPE Networking, and makes network tools, self-hosted software and infrastructure automation.', render: () => <Home/> },
     '/projects/': { title: 'Projects', description: `All ${allProjects.length} of Alex Pitcher’s own projects: network tools, software for AI agents, homelab utilities and Minecraft mods.`, render: path => <Projects path={path}/> },
     '/screenshots/': { title: 'Screenshots', description: 'Real screenshots of the network tools, apps and Minecraft mods Alex Pitcher has made.', render: path => <Screenshots path={path}/> },
-    '/lab/': { title: 'Infrastructure', description: 'The networking, compute, storage and automation I run at home, and how a change gets made.', render: path => <Lab path={path}/> },
+    '/lab/': { title: 'Infrastructure', description: 'The network, servers and automation Alex Pitcher builds and runs across three sites, and the tools behind them.', render: path => <Lab path={path}/> },
     '/blog/': { title: 'Blog', description: 'Short pieces on networking, infrastructure and engineering practice.', render: path => <Blog path={path}/> },
     '/work/': { title: 'Work', description: 'Alex Pitcher is a Networking Systems Engineer at HPE Networking, UK and Ireland.', render: path => <Work path={path}/> },
     '/about/': { title: 'About', description: 'Alex Pitcher is a networking systems engineer in the United Kingdom.', render: path => <About path={path}/> },

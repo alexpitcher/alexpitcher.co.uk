@@ -7,6 +7,7 @@ import { A, Out, Shot, Steps, Tested } from './ui';
 import { Header } from './shell';
 import { SidecarDrawing } from './art';
 import { Lately, PostList } from './home';
+import { lead } from './lab';
 import { LabMain } from './labpage';
 
 export const NAVY = '#0b1733';
@@ -77,7 +78,7 @@ export function Screenshots({ path }: { path: string }) {
 }
 
 export function Lab({ path }: { path: string }) {
-    return <><Field small path={path} field={['#cfe2fb', NAVY]} title="Infrastructure" lead="I run networks and servers across three sites, and this page is about what happens when they break. It’s where I try things before trusting them, and where many of my projects started. Each example below comes from the records I keep as I work, including the mistakes."/><LabMain/></>;
+    return <><Field small path={path} field={['#cfe2fb', NAVY]} title="Infrastructure" lead={lead}/><LabMain/></>;
 }
 
 export function Blog({ path }: { path: string }) {

@@ -1,79 +1,59 @@
-/** The words on the Infrastructure page. Alex approved them on 2026-12-30. They come from dated private records, so check those before changing a figure. */
+import { TAKEBACK } from './projects';
+/** The words on the Infrastructure page. It is for recruiters, hiring managers and engineers who skim: say what was built and what it does, in a line or two. No incident reports. The facts come from Alex's private records, so check those before changing one. */
 export type Entry = [title: string, text: string];
+export type Links = [name: string, href: string][];
+export const lead = 'I build and run the network and servers behind three sites, from switching and Wi-Fi to backups and monitoring. It’s where I try things before trusting them, and where many of my projects started.';
 export const runs: Entry[] = [
-    ['Network', 'A gateway routes between separate networks for servers, clients, phones and smart-home devices. An Aruba CX 6300M does the access switching, with a 10G fibre uplink and 25G links to the main server. SD-WAN joins the three sites.'],
-    ['Compute', 'One HP Z6 G4 with 368 GB of memory runs the main site’s virtual machines on Proxmox. The other sites run Proxmox too.'],
+    ['Network', 'Aruba switching with 10G and 25G links, 6 GHz Wi-Fi, and SD-WAN between the three sites.'],
+    ['Servers', 'Proxmox at every site. The main server is an HP Z6 G4 with 368 GB of memory.'],
     ['Services', 'DNS, sign-in, monitoring, storage, home automation, a phone system, build machines and game servers.']
 ];
-export const hub = {
-    before: ['In August 2026 my home internet kept dropping. A 26-minute test lost 46.8% of its packets across 40 separate outages, each lasting 11 to 35 seconds.', 'The fault could have been the cable line, the provider’s hub or my own network. I worked through it with AI. One test pinged three points at the same time for 150 seconds:'],
-    head: ['Pinged', 'Packets lost', 'When'],
-    rows: [['My own gateway', '0%', 'Never'], ['The provider’s hub, on its local address', '6.7%', 'Seconds 125 to 134'], ['The internet, through the hub', '6.7%', 'Seconds 125 to 134']],
-    after: ['The hub stopped answering in the same seconds the internet did. A fault on the cable line wouldn’t stop it answering locally. The line’s own readings were healthy too: all 33 downstream channels stayed locked while the connection dropped.', 'The hub’s log settled it. It had rebooted after a kernel panic, and monitoring caught a second reboot when its uptime fell from 8,009 seconds to 262. The provider replaced it on 20 August. A ten-minute retest over two separate network paths lost nothing.'],
-    wrong: ['What the first attempt got wrong', 'The first test didn’t fix which network interface each ping used, so it couldn’t rule out the test machine. The retest did. Normal upstream signal levels were also misread as a line fault, and that finding was withdrawn.'] as Entry
-};
+export const network: Entry[] = [
+    ['Switching', 'An Aruba CX 6300M is the main switch, with fibre to the gateway and 25G to the server.'],
+    ['Separate networks', 'Servers, laptops, phones and smart-home devices are kept apart, with firewall rules between them.'],
+    ['Three sites, one network', 'SD-WAN joins the sites, and a VPN covers devices away from home.'],
+    ['Wi-Fi', 'Tuning the power and channel width took a phone from about 400 Mbps to 1.6 Gbps.'],
+    ['DNS', 'I run my own, with signed answers checked and outside lookups encrypted.'],
+    ['Mixed vendors', 'Aruba, Juniper Mist and UniFi equipment on the same network.']
+];
+export const networkLinks: Links = [['Controller Sidecar', '/projects/controller-sidecar/'], ['LanAudit', '/projects/lanaudit/']];
 export const faults: Entry[] = [
-    ['Every .org name stopped resolving', 'Every build failed one September morning because pypi.org couldn’t be found, while github.com was fine. The difference was .org against .com. My DNS server checks signatures, and the signed answer for .org is 1,319 bytes. Something upstream was dropping DNS answers that large. Captures on both sides of the gateway showed the data never reached it, which cleared the gateway and everything behind it. Sending DNS over TLS got round it. The upstream fault itself wasn’t fixed.'],
-    ['Video wouldn’t start on 5G', 'A phone on mobile data could connect to a media server but never load anything. Its traffic was forwarded from a 1,500-byte network into a 1,280-byte tunnel, and nothing told either end to send smaller packets. Limiting the TCP segment size to 1,240 bytes fixed it for the same phone on the same network.'],
-    ['A 4 Mbps limit nobody meant to set', 'Traffic between sites was slow because a bandwidth cap had been copied from the setup used before the SD-WAN was licensed. A test sending 5 Mbps got 3.2 through. With the cap gone, the link carried the full 16 Mbps it was sent.'],
-    ['The fault I haven’t solved', 'Evening video between two sites buffered. Packet captures at both ends put the loss on the internet between them, with up to 271 packets in a row going missing. Forward error correction recovered only a small share of them. Six later tests found the path quiet, so recorders now run all the time, waiting for it to happen again.'],
-    ['A server that sent its own network into a tunnel', 'On 12 August a server was unreachable for about nine hours. A network reload had wiped the rules that kept local traffic off the VPN. It now restores them within three seconds of a reload, with a check every minute behind that. The same protection was later turned into one tool for fixed machines and laptops. It checks the route the system really picks, not just that the rule exists.'],
-    ['The setting that didn’t need changing', 'On the day the new switch went in, an AI agent turned on support for unsupported optics, then turned it off again when told it wasn’t needed. It had been on by default. The uplink went dead and took the network behind the switch with it. It was put back over the console cable. Reading the server’s configuration before the swap had already caught two mistakes that would have taken it offline.'],
-    ['A light bulb and a USB port', 'A Zigbee bulb stopped responding in October. The radio controlling it failed 29 messages out of 29, even after a reset. An unused USB 3 Wi-Fi adapter was plugged into the same server. Taking it off the bus gave 25 out of 25. A rule now keeps it off.'],
-    ['Two Wi-Fi settings nobody asked for', 'After a Wi-Fi move, the HomePods kept dropping. The move had added broadcast filtering and a faster roaming mode that weren’t in the old setup or the plan. Taking both out stopped the failures. Moving a working network should mean copying it, not improving it on the way.'],
-    ['Slow Wi-Fi with a fast server', 'A phone managed 320 to 430 Mbps to a local speed test that could send far more. A saved profile had set the access point’s transmit power limits to zero, and the 6 GHz channel was only 80 MHz wide. Fixing both took it to about 1.6 Gbps. A 320 MHz channel gave this phone nothing, so that change was undone.']
+    ['Home broadband that kept dropping', 'It could have been the line, the provider’s hub or my own network. Testing each part at the same time showed it was the hub, and the provider replaced it.'],
+    ['Websites that couldn’t be found', 'Packet captures showed that large DNS replies were being lost before they reached my network. Sending lookups over an encrypted connection got round it.'],
+    ['Video that wouldn’t play over a VPN', 'The packets were too big for the tunnel. Limiting their size fixed it.'],
+    ['Smart lights that stopped responding', 'An unused USB adapter in the server was disrupting the radio that controls them.']
 ];
 export const steps: Entry[] = [
-    ['Record it', 'NetBox holds what should exist: machines, addresses and how they connect. A fixed address is allocated there before anything uses it.'],
-    ['Propose it', 'The change goes into Git as a pull request. An agent isn’t allowed to merge its own work.'],
-    ['Check it', 'Automated checks run on a pool of eight virtual machines at home. Each takes a single job, then goes back to a clean snapshot. A separate AI reviewer reads the change.'],
-    ['Merge it', 'GitHub won’t merge a change into the main branch until the required check passes.'],
-    ['Read it back', 'The live system is checked against what was meant to happen, and anything not tested is written down.']
+    ['Record it', 'NetBox holds what should exist and how it connects.'],
+    ['Propose it', 'The change goes into Git as a pull request.'],
+    ['Check it', 'Automated checks run, and a second AI reviews it.'],
+    ['Merge it', 'Nothing merges until the required check passes.'],
+    ['Read it back', 'The live system is compared with the plan.']
 ];
-export const changes: Entry[] = [
-    ['One that went fix first', 'In October a private certificate expired and nothing warned me. It was renewed in November, and a server outside my network now watches five certificates. It warns when one has fewer than 25 days left, and again under 10. The pull request was merged afterwards.'],
-    ['When the build machines stopped', 'In September the pool sat at zero capacity for almost 11 hours and nothing raised an alert. Automatic updates inside the machines were restarting them in the middle of jobs. The updates now stay out of the image. A second failure later that month went unnoticed for days, so a watcher outside my network now raises the alarm and moves jobs to GitHub’s machines by itself.'],
-    ['From a 62-minute wait to seconds', 'The median job waited a minute and a half to start, and the worst waited 62 minutes. Four machines now wait ready. In the first burst after the change, four jobs started in 2, 14, 14 and 17 seconds.']
-];
+export const changesNote = 'The checks run on eight virtual machines at home. Each one is wiped after every job, and work moves to GitHub’s machines if mine are down.';
+export const changesLinks: Links = [['CME Tools API', '/projects/cme-tools-api/'], ['Infrastructure Policy Gateway', '/projects/policy-gateway/'], ['Takeback', TAKEBACK]];
 export const tools: [title: string, text: string, link?: string][] = [
-    ['Merge gate', 'Decides whether a pull request has the right checks and review for the exact version being merged. If the main branch moves on underneath, it proves the change itself is the same before it keeps the approval.'],
-    ['Inventory to monitoring', 'Reads NetBox every 15 minutes and makes the monitoring system match. It never deletes: anything retired is switched off and reported for a person to decide.'],
-    ['DNS and address check', 'Compares private DNS, NetBox and public DNS in one pass and prints where they disagree. It has no way to change anything. In August it showed the live systems agreed and my documentation was wrong.'],
-    ['Reachability check', 'Tests the name, the route and the port separately, because a name that doesn’t resolve kept being reported as a server being down. A refused connection counts as proof that the machine is up.'],
-    ['SSH password helper', 'The usual tools type a password as soon as the prompt appears, and SSH sometimes throws it away. That explained 18 failed logins out of 324 in a month. This one hands the password over without a terminal, so there’s no race to lose.'],
-    ['Agent workbench', 'A Linux machine with no credentials and no access to the rest of the network beyond DNS. Agents test there instead of on live systems. Scripts and firewall rules are checked on it before they’re copied anywhere.'],
-    ['Monitoring config checks', 'Catch mistakes that only show up when monitoring restarts, which is usually in the middle of an incident. One rule exists because the saved alert settings still had a placeholder mail server in them.'],
-    ['Incident collector', 'An alert opens a GitHub issue, and a temporary machine joins the network with read-only access, gathers evidence and disappears. In the August test, an AI agent with no access and no background worked out the fault from that evidence alone.'],
-    ['Phone console', 'Shows what each desk phone is doing and pushes wallpapers to them. It finds the phones from the phone system, with nothing hard-coded.'],
-    ['Private wiki', 'Built from the Git repository, so there’s one set of records to keep right. It can’t be edited directly.'],
-    ['UniFi for switches that aren’t UniFi', 'went live at another site on 9 December, showing an HPE switch inside UniFi without changing it. A private version for the core switch can make changes too. It reads each one back and undoes it if the switch didn’t do what was asked.', 'controller-sidecar']
+    ['Merge gate', 'Blocks a change until the exact version being merged has been checked and reviewed.'],
+    ['Inventory to monitoring', 'Keeps monitoring matched to NetBox, so new equipment gets watched without anyone adding it twice.'],
+    ['DNS and address check', 'Compares NetBox with private and public DNS and lists where they disagree.'],
+    ['Reachability check', 'Says whether the name, the route or the service is the problem when something can’t be reached.'],
+    ['Incident collector', 'Turns an alert into a GitHub issue with the evidence already gathered, using temporary read-only access.'],
+    ['Agent workbench', 'An isolated Linux machine where AI agents test scripts and firewall rules away from live systems.'],
+    ['Monitoring config checks', 'Catches mistakes in the monitoring settings before a restart does.'],
+    ['SSH password helper', 'Signs scripts in to equipment that uses passwords, more reliably than the usual tools.'],
+    ['Phone console', 'Shows what each desk phone is doing and changes its wallpaper.'],
+    ['Private wiki', 'Builds itself from the Git repository, so there’s only one set of documentation to maintain.'],
+    ['UniFi for other vendors’ switches', 'shows an HPE switch inside UniFi. My private version can change settings too, and undoes any the switch doesn’t accept.', 'controller-sidecar']
 ];
-export const signIn = ['Many of my services share one sign-in system. When a whole-site outage took it down in September, their logins went with it.', 'It now runs at two sites, with the database copied live between them. If one goes, the other takes over by itself, and the old one rejoins as the standby. Both directions were tested, at about six minutes each.', 'One test went wrong. A command failed, so a database that should have been stopped kept running. The standby saw it was still alive and refused to take over, which was the right answer. Sign-in was down for about 11 and a half minutes, and the rules for taking over were tightened because of it.'];
-export const monitoring: Entry[] = [
-    ['Everything looked healthy while nobody could reach it', 'During the nine-hour outage in August, the monitoring system was on the server that had gone missing. It kept polling through the VPN and reported no problems. A second machine now checks from the outside.'],
-    ['Outages with no alert', 'In the September outages most checks went red and nothing was sent, because each check had to be told to alert and most hadn’t been. Thirteen more now do, along with an alert for a whole site going down. That one has been tested but has never fired for real.'],
-    ['Outages that never happened', 'One access point logged 32 changes between up and down in 22 hours. Its own uptime counter had gone up by exactly the time that had passed, so it had never restarted. Single missed polls no longer send alerts.'],
-    ['A reload that changed nothing', 'An edit to the alert settings was followed by a log line saying they had loaded. They had, but the container was still reading the old file. Now the running settings are read back, not the log.'],
-    ['A check that broke when the network grew', 'Several health checks started failing at random. Each one stopped reading a status report as soon as it found its answer. That worked until the report grew past 64 KB, and then the early exit looked like a failure. The old version failed 8 runs in 40. The new one failed none.'],
-    ['A health check that couldn’t run', 'One service was marked unhealthy 59 times in a row while working perfectly. The check used a program that wasn’t in the container.'],
-    ['A sensor sitting on a server', 'Three HomePods feed room temperatures into the smart home. One kept reading warmer. Its error grew by 0.8°C in two hours while the others held steady, which ruled out its position in the room. It was sitting on top of the server, so it no longer counts towards the room temperature.']
+export const reliability: Entry[] = [
+    ['Sign-in that fails over', 'One sign-in system covers many of my services. It runs at two sites, and either can take over from the other by itself. I’ve tested it in both directions.'],
+    ['Backups I’ve restored', 'Backups are encrypted at each site and sent to a separate server. I’ve restored a container, a virtual machine and individual files to prove they work.'],
+    ['Monitoring from both sides', 'One system watches from inside the network. A second watches from outside, so I still hear about it when a whole site goes down.'],
+    ['Security updates', 'When a serious PHP flaw was published, I took the affected services offline the same day and brought them back once they were patched.']
 ];
-export const backups = {
-    text: ['Backup jobs at two sites had been failing since at least the summer. The place they were sending to no longer answered.', 'In November I built an off-site backup server. Each site encrypts its backups before they leave and holds its own key, and each can only reach its own area. The first scheduled run from the main site took 4 hours 40 minutes for nine machines.', 'A backup only counts once it has been restored. A container came back with matching checksums. A virtual machine was restored with its network card removed and booted. For file storage, all 2,604 files checked were in the backup, and the database copy and five files picked at random matched exactly. The largest machines haven’t been restored yet, and not everything is covered.'],
-    entries: [
-        ['A good backup of the wrong system', 'An earlier monitoring backup had been restored and tested. By the time the work around it was finished, it held 9 devices and the live system had 19. A restore test goes out of date when the system changes.'],
-        ['Testing the key as well as the data', 'Restoring one database with the wrong encryption file gave a login page that loaded normally and refused the correct password. That’s now part of the test.']
-    ] as Entry[]
-};
-export const incidents: Entry[] = [
-    ['A PHP flaw on a Wednesday', 'On 21 October a serious PHP vulnerability was published. File storage and monitoring were stopped the same day and came back only on fixed versions. Five days later a search for anything else running PHP found an old game panel I’d never written down. It was patched that morning, then retired. You can’t patch what isn’t in the inventory.'],
-    ['A power cut', 'One site lost power in October. The server and two desk phones in other houses came back without anyone touching them. One firewall rule had never been saved, so it had to be put back. Only a real restart was going to find that.'],
-    ['A network card that hung', 'In December the same site went quiet for about three days. The server was running, but its network card had locked up, and it took a power cycle on site to clear. A small guard now resets the link if it happens again, but only when the card reports a hang and the gateway has gone too. It hasn’t been tested against a real hang.'],
-    ['A phone that lost its way home', 'A remote phone died when a site’s public address changed, because the old address was written into its signed settings. It now uses a name that follows the address.']
-];
-export const phones = ['Three Cisco desk phones, two 7945Gs and a 7975G, run on an open-source phone system. Two are in other houses and connect over the phone’s own built-in VPN.', 'Getting them to sign in securely took one discovery. The phone works out its secure port by adding 443 to the normal one, and nothing in its settings says so. Calls themselves aren’t encrypted.', 'One of them has also answered a call from a Skype for Business lab. Building that lab turned up a firewall rule at another site that had silently dropped 150,082 packets, because nobody had told it about a new network.'];
+export const reliabilityLinks: Links = [['PBS Power Automation', '/projects/pbs-power-automation/'], ['walNUT', '/projects/walnut/'], ['Proxmox PCI Tools', '/projects/proxmox-pci-tools/'], ['iLO Control', '/projects/ilo-control/']];
+export const phones = ['Three Cisco desk phones run on an open-source phone system. Two are in other houses and connect through the VPN built into the phone.', 'One of them has also taken a call from a Skype for Business lab I built.'];
 export const games: Entry[] = [
-    ['Lag that wasn’t the server', 'Two friends found a Minecraft server unplayable while it was fine for me. Their round trips were over 500 milliseconds with hundreds of kilobytes queued, and a test client on the same VPN stayed at 40. So the delay was on their own connections, not the server or the shared path. The server now compresses smaller packets. I haven’t measured how much that helped.'],
-    ['An alert that cried wolf', 'The check that watches that VPN raised 45 alerts in two days. The VPN was fine. The monitoring server kept switching to a relay the other end couldn’t reach.'],
-    ['Twenty cannons', 'Printing a 373,880-block building with one of the game’s block cannons would have taken most of a day. Splitting it across twenty, with less delay between shots, made it about 28 times faster.']
+    ['Servers for friends', 'Minecraft and Satisfactory, hosted at home.'],
+    ['Building at scale', 'I got a 373,880-block building printed about 28 times faster by splitting the job across twenty of the game’s block cannons.']
 ];
