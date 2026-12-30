@@ -179,8 +179,10 @@ const createIdeas: { title: string; intro: string; mods: [string, string, string
         ]
     },
     {
-        title: 'Things that move', intro: 'Transport exists because we need to move ourselves and our resources. It does not have to become the main project.',
+        title: 'Things that move', intro: 'A priority for this world is a railway network that already exists as we explore. We can settle beside a station, visit other villages, and use the existing tracks for passengers and freight rather than building every line ourselves.',
         mods: [
+            ['Create: Infinite Railways', 'https://modrinth.com/mod/create-infinite-railways/', 'Priority addition: seed-generated main lines and branches connecting villages, with stations, signals, overhead wires, bridges and tunnels. Use a fresh world.'],
+            ['Railways Untold', 'https://modrinth.com/mod/railways-untold/', 'Required dependency for Infinite Railways. Pin mutually compatible versions and test generation with the chosen terrain and village mods.'],
             ['Aeronautics', 'https://www.curseforge.com/minecraft/mc-mods/create-aeronautics', 'Build working aircraft, airships and other physics-based vehicles.'],
             ['Deep Seas', 'https://www.curseforge.com/minecraft/mc-mods/create-deep-seas', 'Ships and submarines.'],
             ['Loconautics', 'https://modrinth.com/project/loconautics', 'Experimental physics-based trains.'],
@@ -245,7 +247,7 @@ export function CreatePlan({ path }: { path: string }) {
                     {text: 'Compare the existing packs and compile a list of Create add-ons, including the specialist ones above.'},
                     {text: 'Build one client and server pack with pinned versions. Remove or fix actual conflicts, not interesting mods just because there are lots of them.'},
                     {text: 'Load a disposable test world and try multiplayer, exploration, machinery, electricity, moving contraptions, saving and restarting.'},
-                    {text: 'Pick a fresh seed together and start in survival. The real world stays separate from the test world and Train 3.0.'},
+                    {text: 'Pick a fresh seed together, check that Infinite Railways connects villages and generates sensible routes, then start in survival. The real world stays separate from the test world and Train 3.0.'},
                     {text: 'Keep the world backed up and expand the pack as new compatible add-ons arrive.'}
                 ]}/></div>
                 <div className="side"><h3>Before we start</h3><p>Nothing has been installed or deployed yet. The mod list is a proposal for us to agree on, not a promise that every combination works.</p><h3>The only real question</h3><p>What do we fancy building first? A little village with mechanical farms sounds like a perfectly good start.</p></div>
