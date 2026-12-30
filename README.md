@@ -21,7 +21,9 @@ That builds the site, starts it on a local port, and checks every page, image, i
 
 ## Make changes
 
-- `src/site/projects.ts`: every project, in the order the sidebar shows them. Add an entry and its page, sidebar link and search all follow. Then add its slug to `scripts/check-site.mjs`.
+Adding a page? Run the site and open `/example/`. It shows every reusable block, and its code is in `src/site/example.tsx`. [AGENTS.md](AGENTS.md) has the steps.
+
+- `src/site/projects.ts`: every project, in the order the sidebar shows them. Add an entry and its page, sidebar link and search all follow.
 - `src/site/content.ts`: blog posts, the "Lately" list, infrastructure, and the RailwayLink page's text.
 - `src/site/media.ts`: screenshots and captions. Sources are in [docs/screenshots.md](docs/screenshots.md).
 - `src/site/home.tsx` and `src/site/pages.tsx`: page layouts.
