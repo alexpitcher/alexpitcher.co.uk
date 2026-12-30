@@ -144,6 +144,37 @@ export function NotFound() {
 /** Unlisted proposal for a separate Create survival server. */
 const createIdeas: { title: string; intro: string; mods: [string, string, string][] }[] = [
     {
+        title: 'A world already in motion', intro: 'Explore a world with infrastructure, trade and things happening around us. We should not have to build everything before there is somewhere interesting to go.',
+        mods: [
+            ['Create: Infinite Railways', 'https://modrinth.com/mod/create-infinite-railways/', 'Priority addition: generated railway main lines and branches connecting villages, with stations, signals, overhead wires, bridges and tunnels. Use a fresh world.'],
+            ['Railways Untold', 'https://modrinth.com/mod/railways-untold/', 'Required dependency for Infinite Railways. Pin mutually compatible versions.'],
+            ['Rota Roads: Shaper', 'https://www.curseforge.com/minecraft/mc-mods/rota-roads-shaper', 'Generated roads connecting settlements, with bridges, tunnels and mountain passes. Test alongside the railway generator.'],
+            ['Create Aeronautics Discovery', 'https://modrinth.com/mod/create-aeronautics-discovery', 'Naturally generated airships and balloons, passing trader aircraft and pilot NPCs. Flying structures become working physics contraptions nearby.'],
+            ['Currents of Trade', 'https://modrinth.com/mod/currents-of-trade', 'Village docks, visiting sailors, harbormasters, sailing boats and automated cargo shipping.'],
+            ['Better Caravans', 'https://modrinth.com/mod/better-caravans', 'Travelling merchant groups to trade with, or defend from raiders.'],
+            ['Trade Colonies', 'https://www.curseforge.com/minecraft/mc-mods/tradecolonies', 'Merchant ships, pirates and navies roaming the seas; hire crews and trade between ports. Candidate to test alongside the other maritime mods.'],
+            ['Create Aeronautics: AMBUSH', 'https://modrinth.com/mod/9sJ2Gcnx', 'Optional encounters with rival factions, airships, ground vehicles and naval battles. Keep this optional so exploration can still be peaceful.']
+        ]
+    },
+    {
+        title: 'Places worth discovering', intro: 'Find a village with a working mill or an interesting machine in the wilderness, rather than starting every expedition from an empty landscape.',
+        mods: [
+            ['Create: Structures', 'https://modrinth.com/mod/create-structures-nikrecs', 'Villages can generate with working windmills, watermills, granaries, sawmills and press houses.'],
+            ['Create: Structures Arise', 'https://modrinth.com/project/create-structures-arise', 'Generated Create-themed structures, machinery and mechanical puzzles to explore.'],
+            ['Towns and Towers', 'https://modrinth.com/mod/towns-and-towers', 'More varied villages, outposts and ships. Check compatibility with railway-linked village generation.']
+        ]
+    },
+    {
+        title: 'Settlements with lives of their own', intro: 'Imagine returning from an expedition to find that a nearby town has grown. These are alternative approaches to living NPC communities, not a list to install all at once.',
+        mods: [
+            ['Autonomous Colonies', 'https://www.curseforge.com/minecraft/mc-mods/autonomous-colonies', 'Independent MineColonies settlements with citizens, jobs, construction and development even when players are elsewhere. First candidate to trial; still in beta.'],
+            ['Better Than Village', 'https://www.curseforge.com/minecraft/mc-mods/better-than-village', 'Villagers gather resources, build, trade, collect taxes and establish new settlements.'],
+            ['Settlements', 'https://modrinth.com/project/settlements-breezesdev', 'Villagers with names, personalities, relationships, schedules and a shared economy. Early beta.'],
+            ['Millénaire (NeoForge port)', 'https://github.com/Leviaria/Millenaire', 'Seven cultures with distinct villages, economies, trading, quests and settlements that develop over time.'],
+            ['Better Villagers and Villages', 'https://www.curseforge.com/minecraft/mc-mods/better-villagers-and-villages', 'Villagers build and expand settlements, farm, mine, defend themselves and trade via rail. Check server support and interaction with Create railways.']
+        ]
+    },
+    {
         title: 'Power and utilities', intro: 'Start with waterwheels and windmills. Eventually build a shared power grid, rather than a generator in every building.',
         mods: [
             ['Geothermal', 'https://www.curseforge.com/minecraft/mc-mods/create-geothermal', 'Underground wells and steam turbines powered by hot rock.'],
@@ -179,10 +210,8 @@ const createIdeas: { title: string; intro: string; mods: [string, string, string
         ]
     },
     {
-        title: 'Things that move', intro: 'A priority for this world is a railway network that already exists as we explore. We can settle beside a station, visit other villages, and use the existing tracks for passengers and freight rather than building every line ourselves.',
+        title: 'Vehicles we can build', intro: 'Use the infrastructure we discover, or build our own trains, ships, aircraft and eventually spacecraft.',
         mods: [
-            ['Create: Infinite Railways', 'https://modrinth.com/mod/create-infinite-railways/', 'Priority addition: seed-generated main lines and branches connecting villages, with stations, signals, overhead wires, bridges and tunnels. Use a fresh world.'],
-            ['Railways Untold', 'https://modrinth.com/mod/railways-untold/', 'Required dependency for Infinite Railways. Pin mutually compatible versions and test generation with the chosen terrain and village mods.'],
             ['Aeronautics', 'https://www.curseforge.com/minecraft/mc-mods/create-aeronautics', 'Build working aircraft, airships and other physics-based vehicles.'],
             ['Deep Seas', 'https://www.curseforge.com/minecraft/mc-mods/create-deep-seas', 'Ships and submarines.'],
             ['Loconautics', 'https://modrinth.com/project/loconautics', 'Experimental physics-based trains.'],
@@ -203,23 +232,24 @@ export function CreatePlan({ path }: { path: string }) {
     return <>
         <Field small path={path} field={['#d7deeb', NAVY]} title="Create" lead="A second Minecraft server. Survival, exploration and as much Create as we can reasonably fit into one world."
             below={<nav className="jump w" aria-label="On this page"><a href="#world">The world</a><a href="#mods">The mods</a><a href="#pack">The pack</a><a href="#launch">Getting started</a></nav>}>
-            <a className="btn f" href="#mods">See what we could build</a>
+            <a className="btn f" href="#mods">Explore the mod ideas</a>
         </Field>
         <Facts facts={[[ 'Game mode', 'Survival' ], [ 'Players', 'The three of us' ], [ 'Proposed version', '1.21.1 / NeoForge' ], [ 'Train 3.0', 'Unchanged' ], [ 'Status', 'Proposal' ]]}/>
         <main id="main">
             <section className="what w" id="world">
                 <div className="body one" style={{ padding: 0 }}><div className="secs">
                     <section><h2>Find a village. Make it home.</h2><p>We start in a new survival world, find somewhere we like and settle down together. We build houses, farms and workshops, explore the surrounding world and bring things back. Over time the village becomes whatever we make of it.</p></section>
+                    <section><h2>A world that does things without us</h2><p>Railways and roads connect villages from the outset. Traders, ships and aircraft pass through, while nearby settlements can grow on their own. We can explore, trade, find machinery and bring interesting discoveries home, without needing to build it all first.</p></section>
                     <section><h2>Nothing we have to finish</h2><p>There is no assigned city, mandatory railway, economy to manage or quest line we have to complete. If someone wants to spend an evening making a bakery and someone else wants to build a geothermal power station, both are valid.</p></section>
                 </div></div>
                 <div className="plus">
                     <div><h3>Survival first</h3><p>Gather materials, automate what becomes tedious, and earn the machinery we build.</p></div>
-                    <div><h3>Exploration matters</h3><p>Better villages, varied terrain, caves, structures, oceans and eventually other worlds. Go out, discover things, come back.</p></div>
+                    <div><h3>Exploration matters</h3><p>Follow a railway to another town, find working machinery, meet travelling merchants or explore the ocean. Go out, discover things, come back.</p></div>
                     <div><h3>Separate from Train</h3><p>Train 3.0 continues as our creative railway and city project. Its world and mods are not affected.</p></div>
                 </div>
             </section>
             <section className="inf lab" id="mods"><div className="w">
-                <h2>What we could build</h2><p style={{ marginTop: 12, maxWidth: '55em' }}>These are real mod projects, not a confirmed installation list. We want the unusual specialist expansions as well as the familiar Create machinery. The links go to the authors’ pages, with screenshots and more about each mod.</p>
+                <h2>What we could discover and build</h2><p style={{ marginTop: 12, maxWidth: '55em' }}>These are real mod projects, not a confirmed installation list. First, the mods that make the world interesting on its own; then the specialist Create expansions for things we can build. Some are very new and need compatibility testing. The links go to the authors’ pages.</p>
                 <ul className="lay" style={{ marginTop: 30 }}>
                     {createIdeas.map(group => <li key={group.title}><h3>{group.title}</h3><div><p>{group.intro}</p><div style={{ display: 'grid', gap: 12, marginTop: 16 }}>{group.mods.map(([name, url, detail]) => <div key={name}><strong><A href={url}>{name}</A></strong><p>{detail}</p></div>)}</div></div><p className="d">{group.mods.length} references</p></li>)}
                 </ul>
@@ -240,17 +270,17 @@ export function CreatePlan({ path }: { path: string }) {
                 <div><h3>Keep the mechanical gameplay</h3><p>Other mods should support exploration, building and Create, not make entire production lines redundant.</p></div>
                 <div><h3>Make the world nice to live in</h3><p>Improved world generation and villages, furniture, decoration, maps, recipe lookup and quality-of-life features.</p></div>
                 <div><h3>One install</h3><p>A versioned pack for clients and a matching dedicated server build. No hunting for individual JARs.</p></div>
-                <div><h3>Keep it playable</h3><p>Test duplicate resources, power compatibility, recipes and experimental mods. Measure performance, back up the world and only update once the next version works.</p></div>
+                <div><h3>Keep it playable</h3><p>Test duplicate resources, power compatibility, recipes and experimental mods. Test railway and road generation together, and trial settlement overhauls individually. Measure performance, back up the world and only update once the next version works.</p></div>
             </div></div></section>
             <section className="inst" id="launch"><div className="w g">
                 <div><h2>Getting started</h2><Steps steps={[
                     {text: 'Compare the existing packs and compile a list of Create add-ons, including the specialist ones above.'},
                     {text: 'Build one client and server pack with pinned versions. Remove or fix actual conflicts, not interesting mods just because there are lots of them.'},
-                    {text: 'Load a disposable test world and try multiplayer, exploration, machinery, electricity, moving contraptions, saving and restarting.'},
-                    {text: 'Pick a fresh seed together, check that Infinite Railways connects villages and generates sensible routes, then start in survival. The real world stays separate from the test world and Train 3.0.'},
+                    {text: 'Load a disposable test world and try multiplayer, generated infrastructure, moving traders and aircraft, autonomous villages, machinery, electricity, saving and restarting.'},
+                    {text: 'Pick a fresh seed together, check that Infinite Railways connects villages, roads and structures coexist, and the chosen settlement system behaves sensibly, then start in survival. The real world stays separate from the test world and Train 3.0.'},
                     {text: 'Keep the world backed up and expand the pack as new compatible add-ons arrive.'}
                 ]}/></div>
-                <div className="side"><h3>Before we start</h3><p>Nothing has been installed or deployed yet. The mod list is a proposal for us to agree on, not a promise that every combination works.</p><h3>The only real question</h3><p>What do we fancy building first? A little village with mechanical farms sounds like a perfectly good start.</p></div>
+                <div className="side"><h3>Before we start</h3><p>Nothing has been installed or deployed yet. The mod list is a proposal for us to agree on, not a promise that every combination works.</p><h3>The only real question</h3><p>Find a village with a station, take a trip along the railway and see what we discover. A little workshop and a mechanical farm sound like a perfectly good start.</p></div>
             </div></section>
         </main>
     </>;
