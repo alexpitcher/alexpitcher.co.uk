@@ -1,11 +1,16 @@
 import React from 'react';
 import Head from 'next/head';
+import dynamic from 'next/dynamic';
 import { allProjects } from '../site/projects';
 import { SITE, posts } from '../site/content';
 import { Home } from '../site/home';
 import { About, Blog, BlogPost, Contact, Lab, ProjectPage, Projects, RailwayPage, Screenshots, Services, Work } from '../site/pages';
 
-type Entry = { title: string; description: string; render: (path: string) => React.ReactNode; type?: string; image?: string };
+// loaded on its own, so visitors to other pages don't download it
+const Example = dynamic(() => import('../site/example').then(m => m.Example));
+
+/** `hidden` pages ask search engines to skip them. Leave them out of the sitemap, and add them to `hidden` in scripts/check-site.mjs. */
+type Entry = { title: string; description: string; render: (path: string) => React.ReactNode; type?: string; image?: string; hidden?: boolean };
 const routes: Record<string, Entry> = {
     '/': { title: 'Alex Pitcher', description: 'Alex Pitcher is a Networking Systems Engineer at HPE Networking, and makes network tools, self-hosted software and infrastructure automation.', render: () => <Home/> },
     '/projects/': { title: 'Projects', description: `All ${allProjects.length} of Alex Pitcher’s own projects: network tools, software for AI agents, homelab utilities and Minecraft mods.`, render: path => <Projects path={path}/> },
@@ -15,7 +20,9 @@ const routes: Record<string, Entry> = {
     '/work/': { title: 'Work', description: 'Alex Pitcher is a Networking Systems Engineer at HPE Networking, UK and Ireland.', render: path => <Work path={path}/> },
     '/about/': { title: 'About', description: 'Alex Pitcher is a networking systems engineer in the United Kingdom.', render: path => <About path={path}/> },
     '/contact/': { title: 'Contact', description: 'How to get in touch with Alex Pitcher.', render: path => <Contact path={path}/> },
-    '/services/': { title: 'Services', description: 'Links for people who already use my personal services.', render: path => <Services path={path}/> }
+    '/services/': { title: 'Services', description: 'Links for people who already use my personal services.', hidden: true, render: path => <Services path={path}/> },
+    // every reusable block, for whoever adds the next page
+    '/example/': { title: 'Every block on this site', description: 'The building blocks of this site, for whoever adds the next page.', hidden: true, render: path => <Example path={path}/> }
 };
 for (const p of allProjects) routes['/projects/' + p.slug + '/'] = {
     title: p.name, description: p.summary, image: p.shots && '/media/' + p.shots[0] + '.webp',
@@ -31,7 +38,7 @@ export default function Page({ path }: { path: string }) {
         <link rel="alternate" type="application/rss+xml" title="Alex Pitcher’s blog" href="/feed.xml"/>
         <meta property="og:site_name" content="Alex Pitcher"/><meta property="og:title" content={r.title}/><meta property="og:description" content={r.description}/><meta property="og:url" content={SITE + path}/><meta property="og:type" content={r.type || 'website'}/>
         <meta property="og:image" content={SITE + (r.image || '/images/share.jpg')}/><meta name="twitter:card" content="summary_large_image"/>
-        {path === '/services/' && <meta name="robots" content="noindex,follow"/>}
+        {r.hidden && <meta name="robots" content="noindex,follow"/>}
     </Head><React.Fragment key={path}>{r.render(path)}</React.Fragment></>;
 }
 export function getStaticPaths() {

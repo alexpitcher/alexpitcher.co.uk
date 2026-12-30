@@ -9,12 +9,13 @@ import { SidecarDrawing } from './art';
 import { Lately, PostList } from './home';
 import { LabMain } from './labpage';
 
-const NAVY = '#0b1733';
+export const NAVY = '#0b1733';
 /** Coloured page header. Every page except the homepage starts with one. */
-function Field({ path, field, title, lead, children, below, small }: { path: string; field: [string, string]; title: string; lead?: React.ReactNode; children?: React.ReactNode; below?: React.ReactNode; small?: boolean }) {
+export function Field({ path, field, title, lead, children, below, small }: { path: string; field: [string, string]; title: string; lead?: React.ReactNode; children?: React.ReactNode; below?: React.ReactNode; small?: boolean }) {
     return <div className={'sky' + (small ? ' sml' : '') + (field[1] !== NAVY ? ' dk' : '')} style={{ '--f1': field[0], '--fi1': field[1], '--f2': DARK[field[0]] } as React.CSSProperties}><Header path={path}/><div className="w hh"><div><h1>{title}</h1>{lead && <p className="lead">{lead}</p>}</div>{children && <div className="row">{children}</div>}</div>{below}</div>;
 }
-const Facts = ({ facts }: { facts: Project['facts'] }) => <div className="facts"><dl className="w">{facts.map(([k, v, href]) => <div key={k}><dt>{k}</dt><dd>{href ? <A href={href} arrow={false}>{v}</A> : v}</dd></div>)}</dl></div>;
+/** The dark strip of facts under a page header. */
+export const Facts = ({ facts }: { facts: Project['facts'] }) => <div className="facts"><dl className="w">{facts.map(([k, v, href]) => <div key={k}><dt>{k}</dt><dd>{href ? <A href={href} arrow={false}>{v}</A> : v}</dd></div>)}</dl></div>;
 
 function Around({ p }: { p: Project }) {
     const g = groupOf(p.slug), rest = g.projects.filter(x => x !== p);

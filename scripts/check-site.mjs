@@ -1,5 +1,6 @@
 import { spawn } from 'node:child_process';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { setTimeout as sleep } from 'node:timers/promises';
 
 const build = spawn(process.execPath, ['node_modules/next/dist/bin/next', 'build'], {stdio: 'inherit'});
@@ -15,10 +16,13 @@ try {
     }
     assert(ready, 'Production server started');
 
-    // Every page must exist. Any other internal link found on the way is followed too.
+    // Pages that ask search engines to skip them, and stay out of the sitemap.
+    const hidden = ['/services/', '/example/'];
+    // These pages must exist. Every other page that was built, and any internal link found on the way, is checked too.
     const projects = ['controller-sidecar', 'lanaudit', 'cxedit', 'cme-tools-api', 'netbox-cli', 'policy-gateway', 'railwaylink', 'borderlink', 'colony-caretaker', 'podbahn', 'stream-deck-daemon', 'walnut', 'ilo-control', 'idrac-fan', 'ilo-fan-control', 'proxmox-pci-tools', 'pbs-power-automation', 'project-takeback', 'peerforum', 'agentmail', 'cerebro', 'plex-stack-mcp', 'cinecollab-plex-sync', 'mealsplit', 'resilient-compute'];
     const posts = ['cross-vendor-control', 'human-operability', 'cooperative-recovery'];
     const routes = new Set(['/', '/work/', '/projects/', '/screenshots/', '/lab/', '/blog/', '/about/', '/contact/', '/services/', ...projects.map(p => '/projects/' + p + '/'), ...posts.map(p => '/blog/' + p + '/')]);
+    for (const built of Object.keys(JSON.parse(readFileSync('.next/prerender-manifest.json', 'utf8')).routes)) routes.add(built === '/' ? '/' : built + '/');
     const files = new Set();
     const ids = new Map();
     const anchors = [];
@@ -28,7 +32,7 @@ try {
         const html = await response.text();
         assert.equal(html.match(/<h1[ >]/g)?.length, 1, path + ' has one main heading');
         assert(html.includes(`<link rel="canonical" href="https://alexpitcher.co.uk${path}"`), path + ' canonical URL');
-        assert.equal(/name="robots" content="noindex/.test(html), path === '/services/', path + ' search indexing');
+        assert.equal(/name="robots" content="noindex/.test(html), hidden.includes(path), path + ' search indexing');
         assert.doesNotMatch(html, /Lorem ipsum|00000000000|this doesnt work|ColdAisle/i, path + ' placeholder or private content');
         assert.doesNotMatch(html, /href="[^"]*(undefined|\[object)/, path + ' broken link');
         ids.set(path, new Set([...html.matchAll(/ id="([^"]+)"/g)].map(m => m[1])));
@@ -46,7 +50,7 @@ try {
     // The sitemap lists every page that search engines may index, and the feed lists every post.
     const sitemap = await (await fetch(base + '/sitemap.xml')).text();
     const listed = [...sitemap.matchAll(/<loc>https:\/\/alexpitcher\.co\.uk([^<]+)<\/loc>/g)].map(m => m[1]).sort();
-    assert.deepEqual(listed, [...routes].filter(p => p !== '/services/').sort(), 'Sitemap');
+    assert.deepEqual(listed, [...routes].filter(p => !hidden.includes(p)).sort(), 'Sitemap');
     const feed = await (await fetch(base + '/feed.xml')).text();
     for (const p of posts) assert(feed.includes(`<link>https://alexpitcher.co.uk/blog/${p}/</link>`), p + ' in the feed');
     assert.match(await (await fetch(base + '/robots.txt')).text(), /Sitemap: https:\/\/alexpitcher\.co\.uk\/sitemap\.xml/);

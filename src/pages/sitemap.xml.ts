@@ -2,7 +2,7 @@ import type { GetServerSideProps } from 'next';
 import { allProjects } from '../site/projects';
 import { SITE, posts } from '../site/content';
 
-/** Every page except /services/, which asks search engines to skip it. */
+/** Every page except the hidden ones, /services/ and /example/, which ask search engines to skip them. */
 export const getServerSideProps: GetServerSideProps = async ({ res }) => {
     const paths = ['/', '/projects/', '/screenshots/', '/lab/', '/blog/', '/work/', '/about/', '/contact/', ...allProjects.map(p => '/projects/' + p.slug + '/'), ...posts.map(p => '/blog/' + p.slug + '/')];
     res.setHeader('Content-Type', 'application/xml; charset=utf-8');
