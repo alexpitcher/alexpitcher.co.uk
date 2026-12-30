@@ -53,7 +53,6 @@ export const layers: { name: string; detail: string; tools: string; projects: [s
     { name: 'Automation', detail: 'Changes live in version control, get checked before they run, and are deployed the same way each time.', tools: 'Git, CI/CD, infrastructure as code', projects: [['CME Tools API', '/projects/cme-tools-api/']] },
     { name: 'Monitoring and control', detail: 'Health checks, inventory, event reporting, and narrow, audited routes for anything automated.', tools: 'Monitoring, inventory, policy', projects: [['Infrastructure Policy Gateway', '/projects/policy-gateway/'], ['Takeback', TAKEBACK]] }
 ];
-export const pipeline: [string, string][] = [['Propose', 'Put the change in version control'], ['Validate', 'Run the checks and review it'], ['Provision', 'Apply it in a controlled way'], ['Verify', 'Read it back and check its health'], ['Operate', 'Monitor it, and recover it when it breaks']];
 
 const D = GH + '/railwaylink/blob/main/docs/';
 export const rail = {

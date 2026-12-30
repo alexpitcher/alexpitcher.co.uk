@@ -1,12 +1,13 @@
 import React from 'react';
 import Link from 'next/link';
 import { DARK, GH, TAKEBACK, allProjects, groupOf, groups, primaryLink, Project } from './projects';
-import { EMAIL, LINKEDIN, pipeline, Post, posts, rail } from './content';
+import { EMAIL, LINKEDIN, Post, posts, rail } from './content';
 import { shots, shotById } from './media';
 import { A, Out, Shot, Steps, Tested } from './ui';
 import { Header } from './shell';
 import { SidecarDrawing } from './art';
-import { Lately, PostList, Rack } from './home';
+import { Lately, PostList } from './home';
+import { LabMain } from './labpage';
 
 const NAVY = '#0b1733';
 /** Coloured page header. Every page except the homepage starts with one. */
@@ -75,11 +76,7 @@ export function Screenshots({ path }: { path: string }) {
 }
 
 export function Lab({ path }: { path: string }) {
-    return <><Field small path={path} field={['#cfe2fb', NAVY]} title="Infrastructure" lead="The infrastructure I run at home is a working environment, not a showroom. It’s where I try things before trusting them, and where many of these projects started."/>
-        <main id="main"><section className="inf lab"><div className="w"><Rack/><p className="gap">This is what each part is for. The private details stay private.</p></div></section>
-            <section className="shots"><div className="w"><h2>What some of it is for</h2><div className="gal">{['lab-viaduct', 'lab-htop'].map(id => <figure key={id}><Shot id={id} sizes="(max-width: 760px) 100vw, 45vw"/><figcaption>{shotById(id).caption}</figcaption></figure>)}</div></div></section>
-            <section className="pipe w"><h2>How a change gets made</h2><p>Changes can be repeated when checking, deploying and verifying them are all part of the same routine.</p><ol>{pipeline.map(([t, d]) => <li key={t}><h3>{t}</h3><p>{d}</p></li>)}</ol></section>
-            <section className="also w"><h2>Projects that came out of it</h2><ul>{['controller-sidecar', 'policy-gateway', 'resilient-compute', 'project-takeback'].map(s => { const p = allProjects.find(x => x.slug === s)!; return <li key={s} style={{ '--c': groupOf(s).colour } as React.CSSProperties}><A href={primaryLink(p)} arrow={false}>{p.name}</A><p>{p.summary}</p></li>; })}</ul></section></main></>;
+    return <><Field small path={path} field={['#cfe2fb', NAVY]} title="Infrastructure" lead="I run networks and servers across three sites, and this page is about what happens when they break. It’s where I try things before trusting them, and where many of my projects started. Each example below comes from the records I keep as I work, including the mistakes."/><LabMain/></>;
 }
 
 export function Blog({ path }: { path: string }) {

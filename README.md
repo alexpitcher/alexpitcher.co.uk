@@ -24,6 +24,7 @@ That builds the site, starts it on a local port, and checks every page, image, i
 - `src/site/projects.ts`: every project, in the order the sidebar shows them. Add an entry and its page, sidebar link and search all follow. Then add its slug to `scripts/check-site.mjs`.
 - `src/site/content.ts`: blog posts, the "Lately" list, infrastructure, and the RailwayLink page's text.
 - `src/site/media.ts`: screenshots and captions. Sources are in [docs/screenshots.md](docs/screenshots.md).
+- `src/site/lab.ts`: the words on the Infrastructure page, laid out by `src/site/labpage.tsx`.
 - `src/site/home.tsx` and `src/site/pages.tsx`: page layouts.
 - `src/site/shell.tsx`: the project sidebar, header and footer. Hiding the sidebar is remembered in the browser under `project-index`.
 - `src/site/coverflow.tsx`: the Cover Flow at the top of the homepage. Add a project by adding a sleeve. `src/site/flip.ts` turns the front sleeve over into the project's page.
