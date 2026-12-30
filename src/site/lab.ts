@@ -2,7 +2,7 @@ import { code } from './labcode';
 /** The words on the Infrastructure page. Say what was built, why, how it works and what it does for the people using it, with enough detail for an engineer. No blow-by-blow accounts of what broke. Alex wants lots of examples, so don't cut any to save space. The facts come from Alex's private records, so check those before changing one. */
 /** The third part is a piece of code to show under the words, from labcode.ts. */
 export type Entry = [title: string, text: string, code?: keyof typeof code];
-export const lead = 'I build and run the network and servers behind three sites, from switching and Wi-Fi to backups and monitoring. It’s where I try things before trusting them, and where many of my projects started.';
+export const lead = 'My home lab: the network and servers behind three sites, built and run in my own time, from switching and Wi-Fi to backups and monitoring. It’s where I try things before trusting them, and where many of my projects started.';
 /** The summary at the top. Rows with the same name as one in `layers` get its project links, and its words too if there are none here. */
 export const runs: [name: string, text?: string][] = [
     ['Networking', 'A gateway routes between separate networks for servers, clients, phones and smart-home devices. An Aruba CX 6300M does the access switching, with a 10G fibre uplink and 25G links to the main server. There’s 6 GHz Wi-Fi, and SD-WAN joins the three sites. Equipment from Aruba, Juniper and UniFi is tested together here before anything depends on it.'],
