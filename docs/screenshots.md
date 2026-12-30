@@ -20,7 +20,11 @@
 
 - `lab-ci`, `lab-phone-list`, `lab-phone-wallpaper`: captured in a cloud container on 2026-12-30 from the private infrastructure repository's own code. The phone console ran in its demo mode, which makes up the phones; the wallpaper is `lab-viaduct`. The dashboard page was rendered by its own templates from made-up example data. All three are cropped to leave out the product name, and `lab-ci` also leaves out a banner that only appeared because the example data had no health record.
 
-Some are trimmed to the part that matters: `border-stamps`, `side-*`, `lan-*`, `cx-desktop` and `peer-*`.
+- `rcf-*`: captured in a cloud container on 2026-12-30 from the private RCF repository's own build. Five example nodes ran on one machine, and one was stopped for `rcf-survey` and `rcf-peer`. `rcf-invite` and `rcf-paths` come from an earlier run with four. The side menu is cropped out of all but `rcf-survey`.
+- `audit-*`: captured in a cloud container on 2026-12-30 from the private auditor repository, using its own sample file `aruba_aoscx_run_insecure.txt`.
+- `side-metrics`, `peer-switch`, `border-ci`, `colony-log`: supplied by Alex, checked and redacted on 2026-12-29 before use. `side-metrics` and `colony-log` are real captured output drawn in a terminal font.
+
+Some are trimmed to the part that matters: `border-stamps`, `side-*`, `lan-*`, `cx-desktop` `peer-*` and `border-ci`.
 
 `<name>-sm.webp` is an 800 pixel copy for small screens. `bd-*` and `st-*` are details cut from the BorderLink board pictures.
 

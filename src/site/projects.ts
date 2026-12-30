@@ -54,6 +54,17 @@ export const groups: Group[] = [
             links: [['Supported models', g('controller-sidecar/blob/main/docs/24-support-matrix.md')], ['Evidence log', g('controller-sidecar/blob/main/docs/11-evidence-log.md')], ['Releases', g('controller-sidecar/releases')], ['Report a problem', g('controller-sidecar/issues')]]
         },
         {
+            slug: 'smb-security-auditor', name: 'SMB Network Security Auditor', tech: 'Python', field: ['#e4f4ef', '#0b1733'],
+            summary: 'Checks Cisco and Aruba switch configurations against a fixed set of security rules',
+            lead: 'Export a switch’s configuration, upload it, and find out what’s unsafe about it and how to fix it.',
+            facts: [['What it is', 'My final-year project'], ['Won', 'Best final project prize'], ['Reads', 'Cisco IOS, Aruba AOS-CX'], ['Built with', 'Python, Streamlit'], ['Source', 'Not published']],
+            shots: ['audit-findings', 'audit-config'],
+            sections: [
+                { h: 'Why it exists', p: ['Small businesses often have a managed switch and nobody whose job is to look after it. It was set up once, perhaps with a default password or Telnet left on, and it still works, so nobody looks.'] },
+                { h: 'What it does', p: ['It reads the text a switch prints when you ask for its configuration, and checks it against 19 rules. You get a list of what’s wrong, in order of severity, with the reason and the fix.', 'Everything runs on your own computer. It never connects to the switch.'] }
+            ]
+        },
+        {
             slug: 'lanaudit', name: 'LanAudit', tech: 'Go', repo: g('LanAudit'), field: ['#cfe2fb', '#0b1733'],
             summary: 'Terminal network diagnostics: link, DNS, VLANs, LLDP and a serial console',
             lead: 'Plug into an unknown port and find out what it is, from one terminal app.',
@@ -89,12 +100,12 @@ export const groups: Group[] = [
         },
         {
             slug: 'cme-tools-api', name: 'CME Tools API', tech: 'Python', repo: g('cme-tools-api'), field: ['#0b1733', '#fff'],
-            summary: 'Plan, validate, apply and roll back changes on a Cisco phone router',
+            summary: 'Plan, check and apply changes on a Cisco phone router, with a copy before and after',
             lead: 'Change a Cisco phone system through an API that has to plan the change before it makes it.',
             facts: [['Built for', 'Cisco Unified CME'], ['Router', 'Cisco 2901, IOS 15.7'], ['Built with', 'Python, FastAPI'], ['Last changed', 'February 2026']],
             sections: [
                 { h: 'Why it exists', p: ['It’s a safe back end for an AI agent looking after an old phone router. The agent can ask for a change, but it can’t type whatever it likes into the router.'] },
-                { h: 'How a change happens', p: ['A request to change a phone or a speed dial returns a plan. Nothing happens to the router until that plan has been validated and then applied.', 'The configuration is saved to Git before and after each change, and a change can be rolled back.'] },
+                { h: 'How a change happens', p: ['A request to change a phone or a speed dial returns a plan. Nothing happens to the router until that plan has been validated and then applied.', 'The configuration is saved to Git before and after each change, so there’s always a known copy to go back to.'] },
                 { h: 'The limits it enforces', list: ['Commands are checked against allow and deny lists', 'Every router endpoint needs an API key', 'SSH sessions are reused and locked, so two changes can’t overlap'] }
             ],
             install: { title: 'Run it', steps: [
@@ -120,8 +131,8 @@ export const groups: Group[] = [
             lead: 'An AI client shouldn’t need unchecked access to a network’s management tools to be useful.',
             facts: [['State', 'Working, partly tested live'], ['Built with', 'Python 3.12 or newer'], ['Speaks', 'Model Context Protocol']],
             sections: [
-                { h: 'Why it exists', p: ['An agent should not need unchecked access to vendor management APIs in order to help operate a network.'] },
-                { h: 'How it works', p: ['A gateway sits between outside AI clients and the management tools. It applies explicit rules to each tool and its arguments, keeps read and write permissions separate, validates changes and records how each operation went.', 'Credentials stay on the infrastructure side. The client never holds them.'] },
+                { h: 'Why it exists', p: ['There are now servers that let an AI client manage network equipment. They’re useful, and they tend to offer everything the login allows. An assistant that only needs to look up a port can also delete a wireless network.'] },
+                { h: 'How it works', p: ['A gateway sits between outside AI clients and the management tools. Each tool runs as its own process, and the client only ever talks to the gateway. It applies explicit rules to each tool and its arguments, keeps read and write permissions separate, validates changes and records how each operation went.', 'Credentials stay on the infrastructure side. The client never holds them.'] },
                 { h: 'What’s been shown', p: ['Reads and a selection of writes have been tested live, including rollback and reading the result back. Not every provider or write path has been validated.'] }
             ]
         }
@@ -280,13 +291,13 @@ export const groups: Group[] = [
         },
         {
             slug: 'walnut', name: 'walNUT', tech: 'Python', repo: 'https://github.com/walNUT-UPS/walnut-orchestrator', field: ['#d7deeb', '#0b1733'],
-            summary: 'Watches a UPS and shuts equipment down in order when the power goes',
-            lead: 'When the power goes, something has to decide what gets switched off first.',
-            facts: [['Built with', 'Python 3.12, FastAPI'], ['Reads', 'Network UPS Tools', 'https://networkupstools.org/'], ['State', 'Source available'], ['Last changed', 'August 2025']],
+            summary: 'Watches a UPS, with the parts for shutting equipment down in order',
+            lead: 'When the power goes, something has to decide what gets switched off first. This is the groundwork for that.',
+            facts: [['Built with', 'Python 3.12, FastAPI'], ['Reads', 'Network UPS Tools', 'https://networkupstools.org/'], ['State', 'Unfinished'], ['Last changed', 'August 2025']],
             sections: [
-                { h: 'How it works', p: ['walNUT asks a Network UPS Tools server about the UPS every five seconds. It notices when mains power is lost or returns and when the battery runs low, and records each one.', 'Policies then decide which machines to shut down. It can reach Proxmox, SSH hosts and Tapo smart plugs.'] },
+                { h: 'How it works', p: ['walNUT asks a Network UPS Tools server about the UPS every five seconds. It notices when mains power is lost or returns and when the battery runs low, and records each one.', 'It can also shut down hosts over SSH, manage virtual machines on Proxmox, and turn off Power over Ethernet on Aruba switches.'] },
                 { h: 'Looking after secrets', p: ['A tool that can switch everything off holds a lot of passwords, so its database is encrypted with SQLCipher.'] },
-                { h: 'What to know first', p: ['Try your policies as a dry run before trusting them with real machines.'] }
+                { h: 'What to know first', p: ['A power cut doesn’t trigger a shutdown by itself yet, so don’t depend on it to protect anything. You can write policies and rehearse them.'] }
             ],
             install: { title: 'Set it up', steps: [
                 { text: 'You’ll need Python 3.12 or newer and the SQLCipher development libraries. Get the source.', cmd: 'git clone https://github.com/walNUT-UPS/walnut-orchestrator.git' },
@@ -303,7 +314,7 @@ export const groups: Group[] = [
             facts: [['Works with', 'iLO 5 and iLO 6'], ['Built with', 'Python 3.6 or newer'], ['Last changed', 'February 2026']],
             sections: [
                 { h: 'What it does', list: ['Powers servers on, shuts them down gracefully, or forces them off', 'Shows power state, health, model and fan speeds', 'Handles several servers from one configuration file', 'Creates recurring power-on and power-off jobs with cron'] },
-                { h: 'What to know first', p: ['The scheduler won’t create a job until the computer’s clock is synchronised, so a wrong clock can’t switch a server off at the wrong time. The configuration file holds iLO passwords, so look after it.'] }
+                { h: 'What to know first', p: ['The scheduler checks that the computer’s clock is synchronised before it creates a job, and makes you type a word to go ahead if it isn’t. The configuration file holds iLO passwords, so look after it.'] }
             ],
             install: { title: 'Run it', steps: [
                 { text: 'Get the source and copy .env.example to .env with your servers.', cmd: 'git clone https://github.com/alexpitcher/ilo-control.git' },
@@ -366,11 +377,12 @@ export const groups: Group[] = [
             slug: 'resilient-compute', name: 'Resilient Compute Framework', tech: 'Rust', field: ['#c2ccdf', '#0b1733'],
             summary: 'Could homelab owners agree to recover each other’s services? A prototype, not a product',
             lead: 'Could people with homelabs agree to run each other’s services when one of them goes down?',
-            facts: [['Built with', 'Rust'], ['State', 'Research prototype'], ['Source', 'Not published']],
+            facts: [['Built with', 'Rust'], ['State', 'Research prototype'], ['Tried on', 'One machine, and in CI'], ['Source', 'Not published']],
+            shots: ['rcf-survey'],
             sections: [
-                { h: 'The question', p: ['Spare computers are scattered across independent homelabs. What would it take for people who trust each other to make reciprocal recovery arrangements?'] },
-                { h: 'What the prototype explores', p: ['Membership that both sides approve, signed discovery, noticing failures, rules about what each owner is willing to share, and an appliance to deploy it all.'] },
-                { h: 'What’s been shown', p: ['Identity, communication between peers and simulated admission have been prototyped and tested in controlled scenarios.'] },
+                { h: 'The question', p: ['When something in a homelab breaks, there’s usually no second site to move it to. Your friends have spare computers, and so do you. What would it take for people who trust each other to cover for one another?', 'The hard part isn’t copying files. It’s agreeing who may use what, telling a dead server from a broken link, and never ending up with two copies of the same service running.'] },
+                { h: 'What the prototype explores', p: ['Membership that both sides approve, signed discovery, noticing failures, rules about what each owner is willing to share, and an appliance to deploy it all.', 'It has its own web interface, so an owner can see their neighbours, what they’ve agreed to lend and what needs a decision.'] },
+                { h: 'What’s been shown', p: ['Identity, communication between peers, noticing a failure and simulated admission all work, and are tested in controlled scenarios.'] },
                 { h: 'What hasn’t', p: ['Real failover, protected data and recovering a workload aren’t implemented. This is research, not a disaster recovery product.'] }
             ]
         }

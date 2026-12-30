@@ -4,11 +4,11 @@ import { allProjects, groupOf, primaryLink } from './projects';
 import { shotById } from './media';
 import { A, Code, Shot } from './ui';
 import { layers } from './content';
-import { backups, changes, Entry, games, hub, monitoring, monitoringIntro, network, phones, recovery, runs, signIn, steps, tools } from './lab';
+import { backups, changes, games, hub, monitoring, monitoringIntro, network, phones, recovery, runs, signIn, steps, tools } from './lab';
 import { code } from './labcode';
 
-const Fig = ({ id, sizes = '(max-width: 760px) 100vw, 45vw', eager, caption = shotById(id).caption }: { id: string; sizes?: string; eager?: boolean; caption?: string }) => <figure><Shot id={id} sizes={sizes} eager={eager}/><figcaption>{caption}.</figcaption></figure>;
-const Entries = ({ list }: { list: Entry[] }) => <div className="ents">{list.map(([h, t, k]) => <article key={h} className={k && 'wide'}><h3>{h}</h3><p>{t}</p>{k && <Code {...code[k]}/>}</article>)}</div>;
+export const Fig = ({ id, sizes = '(max-width: 760px) 100vw, 45vw', eager, caption = shotById(id).caption }: { id: string; sizes?: string; eager?: boolean; caption?: string }) => <figure><Shot id={id} sizes={sizes} eager={eager}/><figcaption>{caption}.</figcaption></figure>;
+export const Entries = ({ list, from = code }: { list: [string, string, string?][]; from?: Record<string, Parameters<typeof Code>[0]> }) => <div className="ents">{list.map(([h, t, k]) => <article key={h} className={k && 'wide'}><h3>{h}</h3><p>{t}</p>{k && <Code {...from[k]}/>}</article>)}</div>;
 const Text = ({ list }: { list: string[] }) => <>{list.map(t => <p key={t}>{t}</p>)}</>;
 const contents: [string, string][] = [['network', 'The network'], ['sign-in', 'Sign-in that fails over'], ['backups', 'Backups I’ve restored'], ['faults', 'Line, hub or my own network?'], ['changes', 'How a change gets made'], ['tools', 'Tools I’ve built to run it'], ['code', 'Inside some of those tools'], ['monitoring', 'Monitoring I can rely on'], ['recovery', 'Ready for things to go wrong'], ['phones', 'Old Cisco phones'], ['hardware', 'More hardware I’ve worked on'], ['university', 'Cisco labs at university'], ['games', 'And the games']];
 /** One topic: its heading beside the words, or above them on a phone. */

@@ -4,7 +4,7 @@ Read [README.md](README.md) for where things live.
 
 ## Add a page
 
-- **A project:** add an entry to `src/site/projects.ts`. Its page, links and sitemap entry follow.
+- **A project:** add an entry to `src/site/projects.ts`. Its page, links and sitemap entry follow. Add its longer topics to `src/site/deep.ts`, and any code to `src/site/projectcode.ts`, copied word for word, with “…” where lines are left out.
 - **A blog post:** add an entry to `posts` in `src/site/content.ts`. Its page, links, feed and sitemap entry follow.
 - **Anything else:**
   1. Read `src/site/example.tsx`. It has every reusable block on the site, and each block's text says when to use it. Run `npm run dev` and open `/example/` to see them.

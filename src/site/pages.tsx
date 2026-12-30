@@ -3,12 +3,14 @@ import Link from 'next/link';
 import { DARK, GH, TAKEBACK, allProjects, groupOf, groups, primaryLink, Project } from './projects';
 import { EMAIL, LINKEDIN, Post, posts, rail } from './content';
 import { shots, shotById } from './media';
-import { A, Out, Shot, Steps, Tested } from './ui';
+import { A, Code, Out, Shot, Steps, Tested } from './ui';
 import { Header } from './shell';
 import { SidecarDrawing } from './art';
 import { Lately, PostList } from './home';
 import { lead } from './lab';
-import { LabMain } from './labpage';
+import { Entries, Fig, LabMain } from './labpage';
+import { snippets } from './projectcode';
+import { Block, deep } from './deep';
 
 export const NAVY = '#0b1733';
 /** Coloured page header. Every page except the homepage starts with one. */
@@ -24,8 +26,22 @@ function Around({ p }: { p: Project }) {
     return <section className="also w"><h2>{rest.length ? 'More in ' + g.name.toLowerCase().replace('ai', 'AI').replace('minecraft', 'Minecraft') : 'Related projects'}</h2><ul>{others.map(x => <li key={x.slug} style={{ '--c': (rest.length ? g : groupOf(x.slug)).colour } as React.CSSProperties}><A href={primaryLink(x)} arrow={false}>{x.name}</A><p>{x.summary}</p></li>)}</ul></section>;
 }
 
+const WIDE = '(max-width: 760px) 100vw, 60vw';
+function DeepBlock({ b }: { b: Block }) {
+    if (typeof b === 'string') return <p>{b}</p>;
+    if ('code' in b) return <Code {...snippets[b.code]}/>;
+    if ('shot' in b) return <div className="one"><Fig id={b.shot} sizes={WIDE}/></div>;
+    if ('ents' in b) return <Entries list={b.ents} from={snippets}/>;
+    if ('table' in b) return <div className="scroll" tabIndex={0} role="group" aria-label={b.table.head.join(', ')}><table><thead><tr>{b.table.head.map(h => <th key={h} scope="col">{h}</th>)}</tr></thead><tbody>{b.table.rows.map(([a, ...rest]) => <tr key={a}><th scope="row">{a}</th>{rest.map((t, i) => <td key={i}>{t}</td>)}</tr>)}</tbody></table></div>;
+    return <div className="pair">{b.pair.map(x => x.startsWith('code:') ? <Code key={x} {...snippets[x.slice(5) as keyof typeof snippets]}/> : <Fig key={x} id={x}/>)}</div>;
+}
+/** The longer part of a project page: the topics written for it in deep.ts. */
+export const Deep = ({ slug }: { slug: string }) => <>{deep[slug]?.map(t => <section className="topic" key={t.h}><div className="w"><h2>{t.h}</h2><div className="tx">{t.body.map((b, i) => <DeepBlock key={i} b={b}/>)}</div></div></section>)}</>;
+/** Screenshots already shown in the topics, so the gallery doesn’t repeat them. */
+const shown = (slug: string) => (deep[slug] || []).flatMap(t => t.body).flatMap(b => typeof b === 'string' ? [] : 'shot' in b ? [b.shot] : 'pair' in b ? b.pair : []);
+
 export function ProjectPage({ p, path }: { p: Project; path: string }) {
-    const [first, ...more] = p.shots || [];
+    const [first, ...others] = p.shots || [], more = others.filter(id => !shown(p.slug).includes(id));
     // blog posts about this project, then its own links, then where to report a problem
     const links: [string, string][] = [
         ...posts.filter(x => x.related[1] === primaryLink(p)).map((x): [string, string] => ['Blog: ' + x.title, '/blog/' + x.slug + '/']),
@@ -40,6 +56,7 @@ export function ProjectPage({ p, path }: { p: Project; path: string }) {
         <main id="main">
             <div className={'body w' + (p.tested || links.length ? '' : ' one')}><div className="secs">{p.sections.map(s => <section key={s.h}><h2>{s.h}</h2>{s.p?.map(t => <p key={t}>{t}</p>)}{s.list && <ul className="ticks">{s.list.map(t => <li key={t}>{t}</li>)}</ul>}</section>)}</div>
                 {(p.tested || links.length > 0) && <aside>{p.slug === 'controller-sidecar' && <div className="draw"><SidecarDrawing/></div>}{p.tested && <Tested {...p.tested}/>}{links.length > 0 && <><h2>Read more</h2><ul className="ln">{links.map(([t, h]) => <li key={h}><A href={h}>{t}</A></li>)}</ul></>}</aside>}</div>
+            <Deep slug={p.slug}/>
             {more.length > 0 && <section className="shots"><div className="w"><h2>Screenshots</h2><div className="gal">{more.map(id => { const s = shotById(id); return <figure key={id} className={s.w < s.h ? 'tall' : ''}><Shot id={id} sizes="(max-width: 760px) 100vw, 45vw"/><figcaption>{s.caption}</figcaption></figure>; })}</div></div></section>}
             {p.install && <section className="inst" id="install"><div className="w g"><div><h2>{p.install.title}</h2><Steps steps={p.install.steps}/></div><div className="side"><h3>Need the detail?</h3><p>The repository has every setting, the known limits and somewhere to report a problem.</p><div className="row"><a className="btn" href={p.install.more}>{p.install.moreLabel} <Out/></a></div></div></div></section>}
             <Around p={p}/>
@@ -55,6 +72,7 @@ export function RailwayPage({ p, path }: { p: Project; path: string }) {
                 <div className="wr"><Shot id="rail-studio"/><div><h2>{studio[0]}</h2><p>{studio[1]}</p></div></div>
                 <div className="plus two">{[boards, interchanges].map(([t, d]) => <div key={t}><h3>{t}</h3><p>{d}</p></div>)}</div></section>
             <section className="dec"><div className="w"><h2>Decisions that shaped it</h2><div className="g">{rail.decisions.map(d => <div key={d.title}><h3>{d.title}</h3><p>{d.text}</p><a href={d.href}>{d.label} notes&nbsp;<Out/></a></div>)}</div></div></section>
+            <Deep slug={p.slug}/>
             <section className="perm w"><h2>Who can do what</h2><p>Every action is checked on the server and written to an audit trail, including the ones that get refused. An agreement is a permission one company grants another, and can take back.</p><div className="scroll" tabIndex={0} role="group" aria-label="Permissions table"><table><thead><tr><th scope="col">Action</th>{rail.roles.map(r => <th scope="col" key={r}>{r}</th>)}</tr></thead><tbody>{rail.permissions.map(([a, v]) => <tr key={a}><th scope="row">{a}</th>{v.map((x, i) => <td key={i} className={x === 'No' ? 'no' : x === 'Yes' ? 'yes' : ''}>{x}</td>)}</tr>)}</tbody></table></div></section>
             <section className="shots"><div className="w"><h2>More screenshots</h2><div className="gal">{['rail-room', 'rail-platform', 'rail-train', 'rail-inside'].map(id => <figure key={id}><Shot id={id} sizes="(max-width: 760px) 100vw, 45vw"/><figcaption>{shotById(id).caption}</figcaption></figure>)}</div></div></section>
             <section className="inst" id="install"><div className="w g"><div><h2>Install it</h2><Steps steps={rail.steps}/></div><div className="side"><h3>Before you start</h3><p>Back up your world. This is early software, and there’s no web portal or ticketing yet. For now its licence is All Rights Reserved.</p><h3>Read more</h3><ul className="ln">{rail.docs.map(([t, h]) => <li key={h}><A href={h}>{t}</A></li>)}</ul><h3>What gets tested</h3><p>Unit tests and in-world tests on real railway data run on every change. The screens are also photographed in a real Minecraft client.</p><h3>Found a problem?</h3><p>Each build logs the exact commit it came from. Include that line and your latest.log. <a href={GH + '/railwaylink/blob/main/docs/reporting-a-problem.md'}>What to send&nbsp;<Out/></a></p><div className="row"><a className="btn" href={GH + '/railwaylink/issues'}>Report or pick up an issue <Out/></a></div><p className="gap">Built for <a href="https://github.com/Minecraft-Transit-Railway/Minecraft-Transit-Railway">Minecraft Transit Railway</a>, and adapts parts of <a href="https://github.com/DistrictOfJoban/TransitManager">TransitManager</a>.</p></div></div></section>
@@ -97,7 +115,7 @@ export function Work({ path }: { path: string }) {
         <main id="main" className="cv w">
             <section><p className="d">July 2026 to now, UK and Ireland</p><div><h2>Networking Systems Engineer, HPE Networking</h2><p>Customer-facing networking engineering at Hewlett Packard Enterprise: technical discovery, validating designs, delivering proofs of concept, and the lab that makes them possible.</p><ul className="ticks"><li>Enterprise switching, wireless and cloud-managed networking across HPE Networking platforms</li><li>Rebuilding the modular networking lab we use for demonstrations, engineering and validation</li><li>Working with customers and channel partners to turn requirements into something practical</li></ul></div></section>
             <section><p className="d">Placement year</p><div><h2>HPE Aruba Networking</h2><p>Proof-of-concept engineering, technical demonstrations and business development.</p></div></section>
-            <section><p className="d">Education</p><div><h2>BSc Computer Networks and Security</h2><p>First-class degree from De Montfort University.</p><p style={{ marginTop: 10 }}>I won the prize for best final project with SMB Network Security Auditor. It reads the output of Cisco and Aruba switches and checks it against a fixed set of security rules, for small businesses. Everything runs locally, with no connection to the live device.</p></div></section>
+            <section><p className="d">Education</p><div><h2>BSc Computer Networks and Security</h2><p>First-class degree from De Montfort University.</p><p style={{ marginTop: 10 }}>I won the prize for best final project with <Link href="/projects/smb-security-auditor/">SMB Network Security Auditor</Link>. It reads the output of Cisco and Aruba switches and checks it against a fixed set of security rules, for small businesses. Everything runs locally, with no connection to the live device.</p></div></section>
             <section><p className="d">Certification</p><div><h2>Aruba Certified Associate</h2></div></section>
             <section><p className="d">In my own time</p><div><h2>Network tools I’ve built</h2><p>These are personal projects, separate from my employer.</p><ul className="ln">{groups[0].projects.filter(p => p.repo && p.slug !== 'netbox-cli').map(p => <li key={p.slug}><Link href={primaryLink(p)}>{p.name}</Link>: {p.summary.charAt(0).toLowerCase() + p.summary.slice(1)}</li>)}</ul></div></section>
         </main></>;

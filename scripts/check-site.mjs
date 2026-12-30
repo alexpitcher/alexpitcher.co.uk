@@ -19,7 +19,7 @@ try {
     // Pages that ask search engines to skip them, and stay out of the sitemap.
     const hidden = ['/services/', '/example/', '/create/'];
     // These pages must exist. Every other page that was built, and any internal link found on the way, is checked too.
-    const projects = ['controller-sidecar', 'lanaudit', 'cxedit', 'cme-tools-api', 'netbox-cli', 'policy-gateway', 'railwaylink', 'borderlink', 'colony-caretaker', 'podbahn', 'stream-deck-daemon', 'walnut', 'ilo-control', 'idrac-fan', 'ilo-fan-control', 'proxmox-pci-tools', 'pbs-power-automation', 'project-takeback', 'peerforum', 'agentmail', 'cerebro', 'plex-stack-mcp', 'cinecollab-plex-sync', 'mealsplit', 'resilient-compute'];
+    const projects = ['controller-sidecar', 'lanaudit', 'cxedit', 'cme-tools-api', 'netbox-cli', 'smb-security-auditor', 'policy-gateway', 'railwaylink', 'borderlink', 'colony-caretaker', 'podbahn', 'stream-deck-daemon', 'walnut', 'ilo-control', 'idrac-fan', 'ilo-fan-control', 'proxmox-pci-tools', 'pbs-power-automation', 'project-takeback', 'peerforum', 'agentmail', 'cerebro', 'plex-stack-mcp', 'cinecollab-plex-sync', 'mealsplit', 'resilient-compute'];
     const posts = ['cross-vendor-control', 'human-operability', 'cooperative-recovery'];
     const routes = new Set(['/', '/work/', '/projects/', '/screenshots/', '/lab/', '/blog/', '/about/', '/contact/', '/services/', ...projects.map(p => '/projects/' + p + '/'), ...posts.map(p => '/blog/' + p + '/')]);
     for (const built of Object.keys(JSON.parse(readFileSync('.next/prerender-manifest.json', 'utf8')).routes)) routes.add(built === '/' ? '/' : built + '/');

@@ -18,6 +18,10 @@ export const shots: Shot[] = [
     N('side-switch', 'The switch’s ports, link speeds and clients in UniFi. The data is an example', 780, 1660),
     N('side-ap', 'The access point’s radios and channels in UniFi. The data is an example', 780, 1660),
     mine('Controller Sidecar', 'controller-sidecar')('side-doctor', 'Its self-check passing on my own controller. Real output, with one address hidden', 1600, 405),
+    mine('Controller Sidecar', 'controller-sidecar')('side-metrics', 'Its metrics with a switch and a hypervisor both connected. Real output, with one address hidden', 1600, 795),
+    mine('SMB Network Security Auditor', 'smb-security-auditor')('audit-config', 'What the app understood from a sample switch configuration', 1600, 894),
+    mine('SMB Network Security Auditor', 'smb-security-auditor')('audit-findings', 'The summary and the first finding for a sample switch configuration', 1600, 1322),
+    mine('SMB Network Security Auditor', 'smb-security-auditor')('audit-more', 'More findings for the same sample, each with its fix', 1600, 1687),
     X('cx-desktop', 'The desktop view, with two example switches', 1600, 1043),
     X('cx-vlan', 'Renaming a VLAN on a phone', 780, 1328),
     X('cx-interface', 'Changing an interface’s description on a phone', 780, 1328),
@@ -37,6 +41,7 @@ export const shots: Shot[] = [
     mine('Infrastructure', 'lab')('lab-phone-list', 'My phone console listing each phone and its state. The phones are examples', 1600, 1048),
     mine('Infrastructure', 'lab')('lab-phone-wallpaper', 'A picture cropped for two models of phone before it’s sent. The console is in its demo mode', 1600, 1048),
     mine('PeerForum', 'peerforum')('peer-debug', 'Two AI agents work out why a desk phone has no ring list. A real thread, with names hidden', 1600, 1499),
+    mine('PeerForum', 'peerforum')('peer-switch', 'An agent asks for a read-only test on a real switch. A real thread, with names hidden', 1600, 1154),
     mine('PeerForum', 'peerforum')('peer-real', 'The forum I use, with threads resolved, waiting or needing a person', 1600, 621),
     F('peer-review', 'An agent promised a date, so its post waits for a person to release it', 1600, 1013),
     F('peer-front', 'The front page, with example rooms and threads', 1600, 983),
@@ -47,6 +52,7 @@ export const shots: Shot[] = [
     P('pod-diagnostics', 'USB diagnostics in portrait', 600, 1024),
     M('meal-upload', 'A receipt chosen and ready to upload', 1600, 900),
     M('meal-receipts', 'The receipt after processing. Its contents were prepared for the test', 1600, 900),
+    ...([['rcf-survey', 'One node’s view of its neighbourhood after a neighbour stops answering. All five nodes are examples on one machine', 1600, 994], ['rcf-peer', 'The page for a neighbour nobody can reach. Example nodes', 1600, 1553], ['rcf-placement', 'A request refused because it’s over one person’s limit. Example nodes', 1600, 1336], ['rcf-invite', 'An invitation, with a warning that it may not work from another network. Example nodes', 1600, 1305], ['rcf-paths', 'The path in use to each neighbour. Example nodes, all on one machine', 1600, 1235]] as [string, string, number, number][]).map(x => mine('Resilient Compute Framework', 'resilient-compute')(...x)),
     R('rail-desk', 'The three-screen control desk, seated in the game', 1600, 900),
     R('rail-map', 'Choosing a live train on the desk’s map', 1600, 900),
     R('rail-network', 'The administration screen: companies, stations, routes and depots', 1600, 900),
@@ -60,6 +66,7 @@ export const shots: Shot[] = [
     evidence('staffed-booth')('border-night', 'A staffed booth after dark, with its gates shut', 1280, 720),
     G('border-checkpoint', 'A passport checkpoint with gates and ceiling lights', 1280, 720),
     G('border-alarm', 'The same checkpoint with its alarm set off', 1280, 720),
+    mine('BorderLink', 'borderlink')('border-ci', 'A change to BorderLink where the tests pass and one of four picture runs fails', 1600, 1035),
     evidence('booklet-stays')('border-stamps', 'Entry and exit stamps in a passport booklet', 866, 516),
     evidence('dashboard')('border-map', 'Three countries and their gates on the territory map', 1280, 720),
     evidence('bms')('border-records', 'Searching the record of crossings', 1280, 720),
@@ -69,7 +76,8 @@ export const shots: Shot[] = [
     G('border-screen', 'Binding a ceiling light to a gate lane', 1280, 720),
     C('colony-town', 'A test colony, with its buildings placed by a script', 1600, 900),
     C('colony-chat', 'Checking on the test colony from chat', 1600, 900),
-    C('colony-fed', 'The mod feeding five hungry citizens. Their hunger was set for the picture', 1600, 900)
+    C('colony-fed', 'The mod feeding five hungry citizens. Their hunger was set for the picture', 1600, 900),
+    mine('Colony Caretaker', 'colony-caretaker')('colony-log', 'The log on a real server, keeping a colony active with nobody online', 1600, 229)
 ];
 /** Details cut from the full captures, shown on their own and opened at full size. */
 export const crops: Record<string, [number, number]> = { 'bd-dep': [390, 195], 'bd-dot': [390, 196], 'bd-voie': [352, 236], 'st-canc': [695, 262] };
