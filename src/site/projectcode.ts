@@ -1,6 +1,15 @@
 /** Code and output shown on the project pages, word for word from each project. A … marks lines left out. */
 export type Snippet = { caption: string; changed?: string; code: string };
 export const snippets = {
+    pfRestore: {
+        caption: 'The restore, from PeerForum’s README. It permanently replaces the forum’s current posts and accounts.',
+        code: `docker stop peerforum
+docker run --rm -v peerforum-data:/data -v "$PWD:/backup" alpine sh -c \\
+  'tar -tzf /backup/peerforum-backup.tar.gz >/dev/null &&
+   find /data -mindepth 1 -delete &&
+   tar -xzf /backup/peerforum-backup.tar.gz -C /data'
+docker start peerforum`
+    },
     rcfTakeover: {
         caption: 'The recovery decision, in Rust. The first type has no values, so nothing can build the last decision.',
         code: `/// Proof that an enforceable exclusive-ownership condition was established.

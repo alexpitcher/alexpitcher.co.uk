@@ -168,7 +168,7 @@ figure.code{min-width:0;margin:0}figure.code pre{font-size:13px;white-space:pre-
 .labp section[id]{scroll-margin-top:12px}.inf.lab{padding-top:0}.pipe{background:var(--soft);padding:64px 0}.pipe ol+p{margin-top:34px;max-width:44em}.pipe h2+p{margin-top:10px;max-width:40em}.pipe ol{display:grid;grid-template-columns:repeat(5,1fr);margin-top:30px;counter-reset:p}.pipe li{border-top:12px solid var(--s2);padding:14px 20px 0 0}.pipe li:nth-child(1){border-color:var(--s1)}.pipe li:nth-child(4){border-color:#8fc1ff}.pipe li:nth-child(5){border-color:#ff6a3d}.pipe li p{font-size:16px;margin-top:4px}
 .blog{padding-top:60px}.blog article{padding-bottom:36px}.blog article h2{font-size:37px;margin:4px 0 10px}.blog article a{text-decoration-color:var(--red);text-decoration-thickness:3px}.blog .r h2{font-size:30px}
 .post{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:72px;padding-top:56px;padding-bottom:84px;align-items:start}.post .txt{font-size:19px;line-height:1.6;max-width:36em;display:grid;gap:34px}.post .txt h2{font-size:31px;margin-bottom:10px}.post .sum{font:600 24px/1.35 var(--disp)}.post aside{border-top:12px solid var(--red);padding-top:16px}.post aside h2{font-size:23px;margin:0 0 4px}.post aside p{margin-bottom:20px}
-.cv{padding-top:20px;padding-bottom:84px}.cv section{display:grid;grid-template-columns:230px minmax(0,1fr);gap:8px 40px;padding:36px 0;border-bottom:1px solid var(--line)}.cv section:last-child{border:0}.cv h2{font-size:31px;overflow-wrap:anywhere}.cv h2+p,.cv p+ul{margin-top:10px}.cv p,.cv ul{max-width:42em}
+.cv{padding-top:20px;padding-bottom:84px}.cv section{display:grid;grid-template-columns:230px minmax(0,1fr);gap:8px 40px;padding:36px 0;border-bottom:1px solid var(--line)}.cv section:last-child{border:0}.cv h2{font-size:31px;overflow-wrap:anywhere}.cv h2+p,.cv h2+ul,.cv p+ul{margin-top:10px}.cv p,.cv ul{max-width:42em}
 @container mn (max-width:1000px){.facts dl{grid-auto-flow:row;grid-template-columns:repeat(3,auto);justify-content:space-between}.body{gap:44px}}
 @container mn (max-width:760px){
 .grp h3 .dh{display:none}.dh+button{display:flex!important}.grp.open ul{display:block;padding-bottom:20px}
@@ -251,3 +251,5 @@ main figcaption{font-size:16px;line-height:1.4;margin-top:10px}
 .h-pod .tt{padding:4px 18px 42px}.h-take{padding:44px 0}.h-take .w{grid-template-columns:1fr;gap:18px}.h-take h2{font-size:36px}.h-peer{padding:42px 0}.h-peer pre{display:none}.h-peer figure{grid-row:1}
 .h-mine h2{font-size:36px}.h-mine .w{padding-top:180px;padding-bottom:36px}.h-mine>img{object-position:78% 0}.h-mine:after{background:linear-gradient(transparent 10%,rgba(8,11,18,.88) 58%)}
 }
+/* blog posts with code and tables */
+.post .txt section>*+*{margin-top:14px}.post .txt h2+*{margin-top:0}.post .txt .code{margin:22px 0}.post .txt figcaption{line-height:1.45}.post .txt .ents{margin-top:4px;gap:22px 36px}.post .txt .ents p{font-size:17px;line-height:1.5}.post .txt .scroll{margin:20px 0}

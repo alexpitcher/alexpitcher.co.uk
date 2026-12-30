@@ -21,7 +21,7 @@ export const matches = (q: string, ...text: (string | undefined)[]) => text.join
 function ProjectIndex({ path }: { path: string }) {
     const [q, setQ] = useState('');
     const found = groups.map(g => ({ ...g, projects: g.projects.filter(p => matches(q, p.name, p.summary, p.tech)) })).filter(g => g.projects.length);
-    return <aside className="ix" id="project-index"><nav className="in" aria-label="All projects">
+    return <aside className="ix" id="project-index" aria-label="Project list"><nav className="in" aria-label="All projects">
         <Brand/>
         <div className="fi"><label><Find/><input type="search" value={q} onChange={e => setQ(e.target.value)} placeholder="Search" aria-label="Find a project"/></label>
             <button type="button" className="tg" id="index-hide" onClick={() => setIndex(false)} aria-label="Hide the project list" title="Hide the project list"><Panel/></button></div>
